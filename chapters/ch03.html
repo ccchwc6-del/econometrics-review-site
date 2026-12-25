@@ -4164,50 +4164,43 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   var KEY_FOCUS = "warmfolio_focus_v1";
   var KEY_BACKUP = "warmfolio_backup_ts";
 
-  /* ---------- 1. 新版本提示 ---------- */
-  function mountSW() {
-    if (!("serviceWorker" in navigator)) return;
-    var KEY_PROMPT = "ux_sw_prompt";
-    var hadController = !!navigator.serviceWorker.controller;
+  /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
+  function mountVersion() {
+    var SITE_VERSION = "2026-12-25.5";
+    var KEY_SEEN = "ux_seen_ver";
     var box = document.createElement("div");
     box.className = "ux-toast";
     box.innerHTML = '<span class="ux-msg">站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
       '<button type="button" class="ux-x" aria-label="关闭">×</button>';
     document.body.appendChild(box);
-    function ask(w, msg) {
-      if (sessionStorage.getItem(KEY_PROMPT) === "1") return;   // 同一会话只提示一次，刷新后不再叨扰
-      sessionStorage.setItem(KEY_PROMPT, "1");
-      box.querySelector(".ux-msg").textContent = msg || "站点有新版本";
-      box.dataset.hasWorker = w ? "1" : "0";
-      box.classList.add("show");
-    }
     box.querySelector(".ux-x").addEventListener("click", function () { box.classList.remove("show"); });
-    box.querySelector(".ux-go").addEventListener("click", function () {
-      var done = false;
-      function reload() { if (done) return; done = true; location.reload(); }
-      navigator.serviceWorker.addEventListener("controllerchange", reload);
-      navigator.serviceWorker.getRegistration().then(function (reg) {
-        if (reg && reg.waiting) {
-          try { reg.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
-        }
-        setTimeout(reload, 1200);   // 兜底：即便没收到 controllerchange 也刷新一次
-      }).catch(function () { setTimeout(reload, 400); });
+    box.querySelector(".ux-go").addEventListener("click", function () { location.reload(); });
+
+    function base() {
+      return location.pathname.indexOf("/chapters/") !== -1 ? "../" : "./";
+    }
+    function check() {
+      if (!/^https?:$/.test(location.protocol)) return;
+      fetch(base() + "version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d || !d.v) return;
+          if (d.v === SITE_VERSION) { localStorage.removeItem(KEY_SEEN); return; }  // 已经是最新：清掉旧记录
+          if (localStorage.getItem(KEY_SEEN) === d.v) return;                        // 这个版本提示过一次就不再烦
+          localStorage.setItem(KEY_SEEN, d.v);
+          box.querySelector(".ux-msg").textContent = "站点有新版本（" + d.v + "）";
+          box.classList.add("show");
+        })
+        .catch(function () {});
+    }
+    check();
+    var last = Date.now();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - last < 180000) return;   // 3 分钟内不重复查
+      last = Date.now();
+      check();
     });
-    // 新版本已接管（skipWaiting 生效）时提示一次刷新；首次访问安装不提示
-    navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (hadController) ask(null, "站点已更新");
-    });
-    navigator.serviceWorker.getRegistration().then(function (reg) {
-      if (!reg) return;
-      if (reg.waiting && hadController) ask(reg.waiting, "站点有新版本");
-      reg.addEventListener("updatefound", function () {
-        var w = reg.installing;
-        if (!w) return;
-        w.addEventListener("statechange", function () {
-          if (w.state === "installed" && hadController) ask(w, "站点有新版本");
-        });
-      });
-    }).catch(function () {});
   }
 
   /* ---------- 3. 备份提醒 ---------- */
@@ -4357,7 +4350,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   }
 
   function boot() {
-    mountSW();
+    mountVersion();
     mountBackup();
     mountFocus();
   }

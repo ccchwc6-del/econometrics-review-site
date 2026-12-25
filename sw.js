@@ -1,6 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
-// econfolio-v6 · 2026-12-25 更新提示 / 单题模式 / 备份提醒
-const CACHE_NAME = "econfolio-v6";
+// econfolio-v7 · 2026-12-25 版本提示改为 version.json 比对
+const CACHE_NAME = "econfolio-v7";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -51,6 +51,9 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+
+  // 版本号文件必须每次走网络（不缓存、不拦截），否则「有新版本」判断会失真
+  if (url.pathname.endsWith("/version.json")) return;
 
   // HTML pages: network-first so updated chapters/index are never stuck on a stale cache.
   if (req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html")) {
