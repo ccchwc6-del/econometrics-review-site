@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
-<title>计量经济学 · 模拟考与变式练习</title>
+<title>计量经济学 · 刷题与变式练习</title>
 <style>
 :root {
   --canvas: #faf9f5; --surface-soft: #f5f0e8; --hairline: #e6dfd8; --hairline-soft: #ebe6df;
@@ -210,7 +210,7 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
 <header class="topbar">
   <div class="topbar-inner">
     <a class="back-index-link" data-wf-back="index" href="./index.html">← 目录</a>
-    <div class="brand">计量经济学 · <span>模拟考</span></div>
+    <div class="brand">计量经济学 · <span>刷题</span></div>
     <div class="tab-switch">
       <button type="button" class="tab-btn active" id="tabExam">限时模拟卷</button>
       <button type="button" class="tab-btn" id="tabQuiz">自测刷题</button>
@@ -222,8 +222,8 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
 </header>
 <main class="container">
   <section class="hero">
-    <h1>模拟考与变式练习</h1>
-    <div class="hero-en">Mock Exam &amp; Drill</div>
+    <h1>刷题与变式练习</h1>
+    <div class="hero-en">Practice &amp; Drill</div>
     <p class="hero-sub">限时模拟卷 · <strong>自测刷题</strong>（按章节组卷，做一题判一题、弹出解析）· 变式练习，离线可用。</p>
   </section>
 
@@ -563,7 +563,7 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
     let hist = []; try { hist = JSON.parse(lsGet(HIST_KEY)||"[]"); } catch(e){}
     document.getElementById("histWrap").innerHTML = hist.length ? `<table class="hist-table"><thead><tr><th>时间</th><th>得分</th><th>题数</th><th>用时</th></tr></thead><tbody>` + hist.map(h=>`<tr><td>${esc(h.date)}</td><td class="serif-num"><strong>${h.score}</strong> 分</td><td>${h.total}</td><td class="serif-num">${fmtSec(h.elapsedSec||0)}</td></tr>`).join("") + `</tbody></table>` : `<span style="font-size:13px;color:var(--muted);">暂无历史记录。</span>`;
   }
-  document.getElementById("btnClearHist").addEventListener("click", () => { if (confirm("确定清空模拟考历史？")) { lsDel(HIST_KEY); renderHist(); } });
+  document.getElementById("btnClearHist").addEventListener("click", () => { if (confirm("确定清空刷题记录？")) { lsDel(HIST_KEY); renderHist(); } });
   function doPrint(mode) {
     if (!sess) return;
     document.getElementById("printSheet").innerHTML = `<h2>计量经济学模拟卷（${mode==="blank"?"空白卷":"含解析"}）</h2>` + sess.items.map((it,i)=>`<div style="border-bottom:1px solid #ddd;padding:10px 0;"><strong>${i+1}.</strong> ${esc(it.stem)}<div class="p-ans">答案：${esc(it.answer)}<br>${esc(it.analysis||"")}</div></div>`).join("");
@@ -1266,6 +1266,7 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
 })();
 </script>
 <!-- HAT-FIX-END -->
+
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
 <script src="./assets/site-search.js" defer></script>

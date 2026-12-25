@@ -133,7 +133,7 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
   <section class="hero">
     <h1>学习看板</h1>
     <div class="en">Progress Dashboard</div>
-    <p class="sub">口径：各章题库作答记录（<code>warmfolio_qb_ch1–8</code>）+ 模拟考历史（<code>warmfolio_exam_history_v1</code>）。
+    <p class="sub">口径：各章题库作答记录（<code>warmfolio_qb_ch1–8</code>）+ 限时卷记录（<code>warmfolio_exam_history_v1</code>）。
       正确率按<strong>最近一次作答</strong>统计；数据只存在这台设备的浏览器里，不上传。</p>
   </section>
 
@@ -158,7 +158,7 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
   </section>
 
   <section class="panel">
-    <h2>模拟考记录</h2>
+    <h2>限时卷记录</h2>
     <p class="hint">最近 20 次限时模拟卷的得分与用时。</p>
     <div id="examBox"></div>
   </section>
@@ -247,7 +247,7 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
       '<small>道</small></div><div class="note">今日该复习 <b>' + d.due + '</b> 道 · ' +
       (d.due ? '<a href="./mistakes.html?due=1">去复习</a>' : '<a href="./mistakes.html">去错题本</a>') +
       ' · 收藏 ' + d.flagged + ' 道</div></div>';
-    html += '<div class="kpi"><div class="lab">最近模拟考</div><div class="val">' +
+    html += '<div class="kpi"><div class="lab">最近限时卷</div><div class="val">' +
       (last ? last.score + '<small>分</small>' : '—') + '</div><div class="note">' +
       (last ? esc(String(last.date || "")) + ' · ' + last.total + ' 题' : '还没做过限时卷') + '</div></div>';
     document.getElementById("kpis").innerHTML = html;
@@ -316,7 +316,7 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
     var hist = [];
     try { hist = JSON.parse(ls("warmfolio_exam_history_v1") || "[]") || []; } catch (e) { hist = []; }
     if (!hist.length) {
-      document.getElementById("examBox").innerHTML = '<div class="empty">还没有模拟考记录，<a href="./exam.html">去做一套限时卷</a>。</div>';
+      document.getElementById("examBox").innerHTML = '<div class="empty">还没有限时卷记录，<a href="./exam.html">去做一套限时卷</a>。</div>';
       return;
     }
     var html = "";
@@ -347,6 +347,7 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
   renderAll();
 })();
 </script>
+
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
 <script src="./assets/site-search.js" defer></script>
