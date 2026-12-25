@@ -2936,7 +2936,32 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   let filterType = "全部";
   let onlyRevised = false;
   let onlyFlagged = false;
+  let onlyTodo = false;
   let studyMode = "quiz";
+  let answeredAtBoot = null;
+  const FILTER_KEY = "warmfolio_qbfilter_ch" + QB_CHAPTER;
+  function saveFilter() {
+    try {
+      localStorage.setItem(FILTER_KEY, JSON.stringify({
+        type: filterType, rev: onlyRevised, flag: onlyFlagged, todo: onlyTodo
+      }));
+    } catch (e) {}
+  }
+  function loadFilter() {
+    try {
+      const raw = localStorage.getItem(FILTER_KEY);
+      if (!raw) return;
+      const o = JSON.parse(raw);
+      if (!o) return;
+      if (typeof o.type === "string") filterType = o.type;
+      onlyRevised = Boolean(o.rev);
+      onlyFlagged = Boolean(o.flag);
+      onlyTodo = Boolean(o.todo);
+    } catch (e) {}
+  }
+  function isTodo(q) {
+    return !(answeredAtBoot && answeredAtBoot.has(String(q.id)));
+  }
   const multiDraft = {};
   const subjOpen = {};
 
@@ -3010,6 +3035,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       if (filterType !== "全部" && q.type !== filterType) return false;
       if (onlyRevised && !q.is_revised) return false;
       if (onlyFlagged && !state.flagged[q.id]) return false;
+      if (onlyTodo && !isTodo(q)) return false;
       return true;
     });
   }
@@ -3038,6 +3064,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       if (q.is_revised) revQCount++;
     });
     const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    const todoCnt = QB_DATA.filter(q => isTodo(q)).length;
 
     let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
     TYPE_ORDER.forEach(t => {
@@ -3052,11 +3079,13 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
     specialBar.innerHTML =
       `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
-      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>` +
+      `<button type="button" class="qb-chip chip-todo${onlyTodo ? " active" : ""}" id="qbTodoBtn">只看未做 (${todoCnt})</button>`;
 
-    typeBar.querySelectorAll(".qb-chip").forEach(btn => btn.addEventListener("click", () => { filterType = btn.dataset.type; renderAll(); }));
-    document.getElementById("qbRevBtn").addEventListener("click", () => { onlyRevised = !onlyRevised; renderAll(); });
-    document.getElementById("qbFlagBtn").addEventListener("click", () => { onlyFlagged = !onlyFlagged; renderAll(); });
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => btn.addEventListener("click", () => { filterType = btn.dataset.type; saveFilter(); renderAll(); }));
+    document.getElementById("qbRevBtn").addEventListener("click", () => { onlyRevised = !onlyRevised; saveFilter(); renderAll(); });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => { onlyFlagged = !onlyFlagged; saveFilter(); renderAll(); });
+    document.getElementById("qbTodoBtn").addEventListener("click", () => { onlyTodo = !onlyTodo; saveFilter(); renderAll(); });
     modeQuizBtn.classList.toggle("active", studyMode === "quiz");
     modeMemoBtn.classList.toggle("active", studyMode === "memo");
   }
@@ -3368,7 +3397,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
   tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
 
-  loadState(); updateStats(); renderFilters();
+  loadState(); loadFilter(); answeredAtBoot = new Set(Object.keys(state.answers)); updateStats(); renderFilters();
 })();
 </script>
 <!-- === QB-INJECT-SCRIPT-END === -->
@@ -3431,6 +3460,254 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 </script>
 <!-- HAT-FIX-END -->
 
+<!-- UX2-START -->
+<style>
+.wf-resume{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 13px;
+  background:#fdf6ec;border:1px solid #eadfce;border-radius:8px;font-size:12.8px;color:#6c6a64;line-height:1.5}
+.wf-resume b{color:#141413;font-weight:600}
+.wf-resume .wf-resume-go{margin-left:auto;border:1px solid #cc785c;background:#cc785c;color:#fff;
+  border-radius:6px;padding:4px 12px;font-size:12.5px;cursor:pointer}
+.wf-resume .wf-resume-x{border:none;background:none;color:#9a968c;font-size:15px;line-height:1;cursor:pointer;padding:2px 4px}
+.wf-resume[hidden]{display:none}
+.wf-note-link{margin-left:auto;font-size:11.5px;color:#a8532f;text-decoration:none;white-space:nowrap;
+  border:1px solid #e2cfc2;border-radius:999px;padding:1px 9px;line-height:1.6}
+.wf-note-link:hover,.wf-note-link:active{background:#f7ece5}
+.wf-flash-h{background:#fff3c4 !important;transition:background .45s ease}
+.ux-flag{margin-left:2px}
+.wf-next{margin:26px 0 8px;padding:16px 14px;border:1px dashed #ddd3c6;border-radius:10px;
+  text-align:center;font-size:13px;color:#6c6a64;line-height:1.9}
+.wf-next-all{border-color:#9ec3a5;background:#f2f8f3}
+.wf-next-done b{color:#141413;font-weight:600}
+.wf-next-btn{display:inline-block;margin:0 6px;padding:5px 14px;border:1px solid #cc785c;background:#cc785c;
+  color:#fff;border-radius:999px;text-decoration:none;font-size:12.8px;white-space:nowrap}
+.wf-next-home{display:inline-block;margin-left:6px;color:#8e8b82;text-decoration:none;font-size:12px}
+</style>
+<script data-wf-ux="batch3">
+(function () {
+  var list = document.getElementById("qbList");
+  if (!list) return;
+  var m = location.pathname.match(/ch(\d{2}|app)\.html/);
+  var CH = m ? m[1] : "00";
+  var POS_KEY = "warmfolio_lastpos_ch" + CH;
+  var DISMISS_KEY = "wf_resume_hide_ch" + CH;
+  var notesBtn = document.getElementById("qbTabNotesBtn");
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function cards() { return Array.prototype.slice.call(list.querySelectorAll(".qb-card")); }
+
+  /* ---------- 看笔记：考点号 → 笔记小节 ---------- */
+  var SECTIONS = null;
+  function cmpCode(a, b) {
+    var x = a.split("."), y = b.split(".");
+    for (var i = 0; i < 3; i++) {
+      var d = (Number(x[i]) || 0) - (Number(y[i]) || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+  function sectionMap() {
+    if (SECTIONS) return SECTIONS;
+    SECTIONS = [];
+    var hs = document.querySelectorAll('#tabPanelNotes h3[id^="sec-"]');
+    Array.prototype.forEach.call(hs, function (h) {
+      var ref = h.querySelector(".kp-refs");
+      var txt = ref ? ref.textContent : h.textContent;
+      var codes = txt.match(/\d+\.\d+\.\d+/g) || [];
+      if (!codes.length) return;
+      SECTIONS.push({ id: h.id, from: codes[0], to: codes[codes.length - 1] });
+    });
+    return SECTIONS;
+  }
+  function secFor(code) {
+    var arr = sectionMap(), i;
+    for (i = 0; i < arr.length; i++) {
+      if (cmpCode(code, arr[i].from) >= 0 && cmpCode(code, arr[i].to) <= 0) return arr[i].id;
+    }
+    var pre = code.split(".").slice(0, 2).join(".") + ".";
+    for (i = 0; i < arr.length; i++) {
+      if (arr[i].from.indexOf(pre) === 0) return arr[i].id;
+    }
+    return null;
+  }
+  function gotoNotes(sid) {
+    if (notesBtn) notesBtn.click();
+    setTimeout(function () {
+      var el = document.getElementById(sid);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("wf-flash-h");
+      setTimeout(function () { el.classList.remove("wf-flash-h"); }, 1600);
+    }, 90);
+  }
+  function decorate() {
+    cards().forEach(function (c) {
+      if (c.querySelector(".wf-note-link")) return;
+      var kp = c.querySelector(".qb-kp");
+      var codeEl = c.querySelector(".qb-kp-code");
+      if (!kp || !codeEl) return;
+      var hit = (codeEl.textContent || "").match(/\d+\.\d+\.\d+/);
+      if (!hit) return;
+      var sid = secFor(hit[0]);
+      if (!sid) return;
+      var a = document.createElement("a");
+      a.className = "wf-note-link";
+      a.href = "#" + sid;
+      a.textContent = "看笔记";
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        gotoNotes(sid);
+      });
+      kp.appendChild(a);
+    });
+  }
+
+  /* ---------- 断点续做 ---------- */
+  function activeCard() {
+    var cs = cards();
+    if (!cs.length) return null;
+    var mid = window.innerHeight / 2, best = null, bestD = Infinity;
+    cs.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      var d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bestD) { bestD = d; best = c; }
+    });
+    return best;
+  }
+  function savePos(qid) { if (qid) lsSet(POS_KEY, String(qid)); }
+  function buildResume() {
+    var saved = lsGet(POS_KEY);
+    if (!saved) return;
+    if (ssGet(DISMISS_KEY) === saved) return;
+    if (document.querySelector(".wf-resume")) return;
+    var card = document.getElementById("qb-card-" + saved);
+    var wrap = document.createElement("div");
+    wrap.className = "wf-resume";
+    wrap.innerHTML = "上次停在 第 <b>" + saved + "</b> 题" +
+      '<button type="button" class="wf-resume-go">继续 →</button>' +
+      '<button type="button" class="wf-resume-x" aria-label="忽略">×</button>';
+    var anchor = document.getElementById("qbList");
+    if (!anchor || !anchor.parentNode) return;
+    anchor.parentNode.insertBefore(wrap, anchor);
+    wrap.querySelector(".wf-resume-go").addEventListener("click", function () {
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("wf-flash-h");
+        setTimeout(function () { card.classList.remove("wf-flash-h"); }, 1600);
+      } else {
+        location.href = location.pathname + "?q=" + encodeURIComponent(saved);
+      }
+    });
+    wrap.querySelector(".wf-resume-x").addEventListener("click", function () {
+      wrap.hidden = true;
+      ssSet(DISMISS_KEY, saved);
+    });
+  }
+
+  /* ---------- 给已有手机底栏（单题模式 ux-bar）补「标记」 ---------- */
+  function addFlagBtn() {
+    var bar = document.querySelector(".ux-bar");
+    if (!bar || bar.querySelector(".ux-flag")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ux-flag";
+    b.textContent = "标记";
+    b.addEventListener("click", function () {
+      var cur = activeCard();
+      if (!cur) return;
+      var flagBtn = cur.querySelector("[data-flag]");
+      if (flagBtn) {
+        flagBtn.click();
+        var id = cur.id.replace("qb-card-", "");
+        var flagged = flagBtn.classList.contains("flagged");
+        b.textContent = "标记";
+      }
+    });
+    var close = bar.querySelector(".ux-bar-close");
+    if (close) bar.insertBefore(b, close);
+    else bar.appendChild(b);
+  }
+
+  /* ---------- 跨章接续：列表末尾的「下一章」 ---------- */
+  var NEXT = {
+    "01": ["ch02.html", "第 2 章 · 简单线性回归"],
+    "02": ["ch03.html", "第 3 章 · 多元线性回归"],
+    "03": ["ch04.html", "第 4 章 · 虚拟变量回归"],
+    "04": ["ch05.html", "第 5 章 · 多重共线性"],
+    "05": ["ch06.html", "第 6 章 · 异方差"],
+    "06": ["ch07.html", "第 7 章 · 自相关"],
+    "07": ["ch08.html", "第 8 章 · 综合应用"]
+  };
+  function totalQuestions() {
+    var h = document.querySelector(".qb-header h2");
+    if (!h) return null;
+    var m = (h.textContent || "").match(/共\s*(\d+)\s*题/);
+    return m ? Number(m[1]) : null;
+  }
+  function doneCount() {
+    var k = "warmfolio_qb_ch" + (isNaN(Number(CH)) ? CH : Number(CH));
+    try {
+      var st = JSON.parse(localStorage.getItem(k) || "{}");
+      return st && st.answers ? Object.keys(st.answers).length : 0;
+    } catch (e) { return 0; }
+  }
+  function updateNext() {
+    var wrap = document.querySelector(".wf-next");
+    if (!wrap) return;
+    var total = totalQuestions(), done = doneCount();
+    var b = wrap.querySelector(".wf-next-done b");
+    if (b) b.textContent = done + (total ? " / " + total : "");
+    wrap.classList.toggle("wf-next-all", Boolean(total && done >= total));
+  }
+  function buildNext() {
+    if (document.querySelector(".wf-next")) return;
+    var anchor = document.getElementById("qbList");
+    if (!anchor || !anchor.parentNode) return;
+    var nxt = NEXT[CH];
+    var wrap = document.createElement("div");
+    wrap.className = "wf-next";
+    wrap.innerHTML = '<div class="wf-next-done">本章已做 <b>—</b></div>' +
+      (nxt
+        ? '<a class="wf-next-btn" href="' + nxt[0] + '">刷完接着做 ' + nxt[1] + ' ›</a>'
+        : '<a class="wf-next-btn" href="../index.html">八章全部结束，回目录 ›</a>') +
+      '<a class="wf-next-home" href="../index.html">目录</a>';
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+    updateNext();
+  }
+
+  list.addEventListener("pointerdown", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (card) savePos(card.id.replace("qb-card-", ""));
+  }, true);
+  list.addEventListener("click", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (card) savePos(card.id.replace("qb-card-", ""));
+    setTimeout(updateNext, 80);
+  }, true);
+
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () { decorate(); updateNext(); })
+      .observe(list, { childList: true });
+  }
+
+  function boot() { decorate(); buildResume(); buildNext(); updateNext(); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 60); });
+  } else {
+    setTimeout(boot, 60);
+  }
+  setTimeout(function () { boot(); addFlagBtn(); }, 900);
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    addFlagBtn();
+    if (tries > 12) clearInterval(timer);
+  }, 500);
+})();
+</script>
+<!-- UX2-END -->
 
 <!-- UX1-START -->
 <script src="../assets/search-index.js" defer></script>
@@ -3657,199 +3934,5 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
-<!-- UX2-START -->
-<style>
-.wf-resume{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 13px;
-  background:#fdf6ec;border:1px solid #eadfce;border-radius:8px;font-size:12.8px;color:#6c6a64;line-height:1.5}
-.wf-resume b{color:#141413;font-weight:600}
-.wf-resume .wf-resume-go{margin-left:auto;border:1px solid #cc785c;background:#cc785c;color:#fff;
-  border-radius:6px;padding:4px 12px;font-size:12.5px;cursor:pointer}
-.wf-resume .wf-resume-x{border:none;background:none;color:#9a968c;font-size:15px;line-height:1;cursor:pointer;padding:2px 4px}
-.wf-resume[hidden]{display:none}
-.wf-note-link{margin-left:auto;font-size:11.5px;color:#a8532f;text-decoration:none;white-space:nowrap;
-  border:1px solid #e2cfc2;border-radius:999px;padding:1px 9px;line-height:1.6}
-.wf-note-link:hover,.wf-note-link:active{background:#f7ece5}
-.wf-flash-h{background:#fff3c4 !important;transition:background .45s ease}
-.ux-flag{margin-left:2px}
-</style>
-<script data-wf-ux="batch3">
-(function () {
-  var list = document.getElementById("qbList");
-  if (!list) return;
-  var m = location.pathname.match(/ch(\d{2}|app)\.html/);
-  var CH = m ? m[1] : "00";
-  var POS_KEY = "warmfolio_lastpos_ch" + CH;
-  var DISMISS_KEY = "wf_resume_hide_ch" + CH;
-  var notesBtn = document.getElementById("qbTabNotesBtn");
-
-  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
-  function cards() { return Array.prototype.slice.call(list.querySelectorAll(".qb-card")); }
-
-  /* ---------- 看笔记：考点号 → 笔记小节 ---------- */
-  var SECTIONS = null;
-  function cmpCode(a, b) {
-    var x = a.split("."), y = b.split(".");
-    for (var i = 0; i < 3; i++) {
-      var d = (Number(x[i]) || 0) - (Number(y[i]) || 0);
-      if (d) return d;
-    }
-    return 0;
-  }
-  function sectionMap() {
-    if (SECTIONS) return SECTIONS;
-    SECTIONS = [];
-    var hs = document.querySelectorAll('#tabPanelNotes h3[id^="sec-"]');
-    Array.prototype.forEach.call(hs, function (h) {
-      var ref = h.querySelector(".kp-refs");
-      var txt = ref ? ref.textContent : h.textContent;
-      var codes = txt.match(/\d+\.\d+\.\d+/g) || [];
-      if (!codes.length) return;
-      SECTIONS.push({ id: h.id, from: codes[0], to: codes[codes.length - 1] });
-    });
-    return SECTIONS;
-  }
-  function secFor(code) {
-    var arr = sectionMap(), i;
-    for (i = 0; i < arr.length; i++) {
-      if (cmpCode(code, arr[i].from) >= 0 && cmpCode(code, arr[i].to) <= 0) return arr[i].id;
-    }
-    var pre = code.split(".").slice(0, 2).join(".") + ".";
-    for (i = 0; i < arr.length; i++) {
-      if (arr[i].from.indexOf(pre) === 0) return arr[i].id;
-    }
-    return null;
-  }
-  function gotoNotes(sid) {
-    if (notesBtn) notesBtn.click();
-    setTimeout(function () {
-      var el = document.getElementById(sid);
-      if (!el) return;
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      el.classList.add("wf-flash-h");
-      setTimeout(function () { el.classList.remove("wf-flash-h"); }, 1600);
-    }, 90);
-  }
-  function decorate() {
-    cards().forEach(function (c) {
-      if (c.querySelector(".wf-note-link")) return;
-      var kp = c.querySelector(".qb-kp");
-      var codeEl = c.querySelector(".qb-kp-code");
-      if (!kp || !codeEl) return;
-      var hit = (codeEl.textContent || "").match(/\d+\.\d+\.\d+/);
-      if (!hit) return;
-      var sid = secFor(hit[0]);
-      if (!sid) return;
-      var a = document.createElement("a");
-      a.className = "wf-note-link";
-      a.href = "#" + sid;
-      a.textContent = "看笔记";
-      a.addEventListener("click", function (ev) {
-        ev.preventDefault();
-        gotoNotes(sid);
-      });
-      kp.appendChild(a);
-    });
-  }
-
-  /* ---------- 断点续做 ---------- */
-  function activeCard() {
-    var cs = cards();
-    if (!cs.length) return null;
-    var mid = window.innerHeight / 2, best = null, bestD = Infinity;
-    cs.forEach(function (c) {
-      var r = c.getBoundingClientRect();
-      var d = Math.abs(r.top + r.height / 2 - mid);
-      if (d < bestD) { bestD = d; best = c; }
-    });
-    return best;
-  }
-  function savePos(qid) { if (qid) lsSet(POS_KEY, String(qid)); }
-  function buildResume() {
-    var saved = lsGet(POS_KEY);
-    if (!saved) return;
-    if (ssGet(DISMISS_KEY) === saved) return;
-    if (document.querySelector(".wf-resume")) return;
-    var card = document.getElementById("qb-card-" + saved);
-    var wrap = document.createElement("div");
-    wrap.className = "wf-resume";
-    wrap.innerHTML = "上次停在 第 <b>" + saved + "</b> 题" +
-      '<button type="button" class="wf-resume-go">继续 →</button>' +
-      '<button type="button" class="wf-resume-x" aria-label="忽略">×</button>';
-    var anchor = document.getElementById("qbList");
-    if (!anchor || !anchor.parentNode) return;
-    anchor.parentNode.insertBefore(wrap, anchor);
-    wrap.querySelector(".wf-resume-go").addEventListener("click", function () {
-      if (card) {
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
-        card.classList.add("wf-flash-h");
-        setTimeout(function () { card.classList.remove("wf-flash-h"); }, 1600);
-      } else {
-        location.href = location.pathname + "?q=" + encodeURIComponent(saved);
-      }
-    });
-    wrap.querySelector(".wf-resume-x").addEventListener("click", function () {
-      wrap.hidden = true;
-      ssSet(DISMISS_KEY, saved);
-    });
-  }
-
-  /* ---------- 给已有手机底栏（单题模式 ux-bar）补「标记」 ---------- */
-  function addFlagBtn() {
-    var bar = document.querySelector(".ux-bar");
-    if (!bar || bar.querySelector(".ux-flag")) return;
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "ux-flag";
-    b.textContent = "标记";
-    b.addEventListener("click", function () {
-      var cur = activeCard();
-      if (!cur) return;
-      var flagBtn = cur.querySelector("[data-flag]");
-      if (flagBtn) {
-        flagBtn.click();
-        var id = cur.id.replace("qb-card-", "");
-        var flagged = flagBtn.classList.contains("flagged");
-        b.textContent = "标记";
-      }
-    });
-    var close = bar.querySelector(".ux-bar-close");
-    if (close) bar.insertBefore(b, close);
-    else bar.appendChild(b);
-  }
-
-  list.addEventListener("pointerdown", function (e) {
-    var card = e.target.closest(".qb-card");
-    if (card) savePos(card.id.replace("qb-card-", ""));
-  }, true);
-  list.addEventListener("click", function (e) {
-    var card = e.target.closest(".qb-card");
-    if (card) savePos(card.id.replace("qb-card-", ""));
-  }, true);
-
-  if (typeof MutationObserver === "function") {
-    new MutationObserver(function () { decorate(); })
-      .observe(list, { childList: true });
-  }
-
-  function boot() { decorate(); buildResume(); }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 60); });
-  } else {
-    setTimeout(boot, 60);
-  }
-  setTimeout(function () { boot(); addFlagBtn(); }, 900);
-  var tries = 0;
-  var timer = setInterval(function () {
-    tries++;
-    addFlagBtn();
-    if (tries > 12) clearInterval(timer);
-  }, 500);
-})();
-</script>
-<!-- UX2-END -->
-
 </body>
 </html>
