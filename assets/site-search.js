@@ -98,10 +98,18 @@
   css.textContent = [
     ".ss-fab{position:fixed;right:18px;bottom:20px;z-index:940;width:46px;height:46px;border-radius:50%;border:none;",
     "background:#141413;color:#faf9f5;display:flex;align-items:center;justify-content:center;cursor:pointer;",
-    "box-shadow:0 8px 22px rgba(20,20,19,.22);transition:transform .18s ease,background .18s ease}",
+    "box-shadow:0 8px 22px rgba(20,20,19,.22);transition:transform .18s ease,background .18s ease,opacity .18s ease}",
     ".ss-fab:hover{transform:translateY(-2px);background:#a9583e}",
     ".ss-fab svg{width:20px;height:20px;display:block}",
     "body.ux-focus.mode-qb .ss-fab{bottom:96px}",
+    "body.ux-focus .ss-fab{bottom:calc(96px + env(safe-area-inset-bottom,0px))}",
+    /* 手指滚动时让位：半透明缩小，停手 0.5s 复原，避免压住正在点的行 */
+    ".ss-fab.tucked{opacity:.28;transform:scale(.86)}",
+    ".ss-fab.tucked:hover{opacity:.9;transform:scale(.92)}",
+    "@media (max-width:560px){",
+    ".ss-fab{width:42px;height:42px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px))}",
+    ".ss-fab svg{width:18px;height:18px}",
+    "}",
     "@media print{.ss-fab,.ss-ov{display:none!important}}",
     ".ss-ov{position:fixed;inset:0;z-index:1500;display:none;background:rgba(20,20,19,.38);",
     "-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);padding:10vh 16px 16px}",
@@ -138,6 +146,14 @@
   fab.setAttribute("aria-label", "全站搜索（Ctrl+K）");
   fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4.2-4.2"></path></svg>';
   document.body.appendChild(fab);
+
+  // 滚动时淡出缩小让位（避免压住下方可点行），停手 0.5s 复原
+  var tuckTimer = null, tucking = false;
+  window.addEventListener("scroll", function () {
+    if (!tucking) { fab.classList.add("tucked"); tucking = true; }
+    clearTimeout(tuckTimer);
+    tuckTimer = setTimeout(function () { fab.classList.remove("tucked"); tucking = false; }, 500);
+  }, { passive: true });
 
   var ov = document.createElement("div");
   ov.className = "ss-ov";
