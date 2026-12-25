@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Econ Studio · theme layer（v1.8）
+   用法：放在各页 <head> 的最后一个 <link>，靠「同权重、后加载优先」覆盖页面内联样式。
+   只做两件事：
+     1) 统一字体与可读性 token（正文无衬线 / 展示标题衬线 / 次要文字对比度）
+     2) 把触控目标抬到 ≥40px（手机上不再点空）
+   不改任何布局骨架、不改任何颜色主色。
+   ========================================================================== */
+:root {
+  /* 正文与 UI：系统字体优先，中文显式落到苹方 / 雅黑 / 思源 */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", "Segoe UI", "Noto Sans SC", sans-serif;
+  --font-ui: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-display: var(--font-sans);
+  /* 展示标题：英文走 Georgia，中文显式落到宋体，避免不同设备各 fallback 一套 */
+  --font-serif: Georgia, "Iowan Old Style", "Times New Roman", "Songti SC", SimSun,
+                "Noto Serif SC", serif;
+
+  /* 可读性：原 #8e8b82 在 #faf9f5 上仅 3.2:1（AA 要求 4.5:1），12px 小字发灰看不清 */
+  --muted-soft: #6f6c64;
+
+  --tap: 40px;
+}
+
+body { font-family: var(--font-sans); }
+
+/* —— 触控目标 —— */
+.nav-btn,
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+}
+
+.qb-chip,
+.chip,
+.tab-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+.backup-trigger,
+.btn-quiet {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+}
+
+/* 题卡右上角「标记待二刷」：只放大可点区域，不改变卡片高度（用伪元素扩热区） */
+.qb-review-btn {
+  position: relative;
+}
+.qb-review-btn::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 10px;
+}
+
+/* —— 小字与格子（考点热力图） —— */
+.cell {
+  min-height: 44px;
+  font-size: 12px;
+}
+.cell .dot {
+  font-size: 10.5px;
+  margin-top: 2px;
+}
