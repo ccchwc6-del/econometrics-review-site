@@ -1,6 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
 // econfolio-v10 · 2026-12-25 增加 review.html 与 assets/review-bank.js
-const CACHE_NAME = "econfolio-v15";
+const CACHE_NAME = "econfolio-v16";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

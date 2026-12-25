@@ -1248,7 +1248,22 @@ html.view-list .cf-sig-gallery { display: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="./assets/theme.css?v=1.11">
+  <link rel="stylesheet" href="./assets/theme.css?v=1.12">
+<style id="wf-rb-style">
+.wf-rb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 13px;background:#fdf6ec;
+  border:1px solid #eadfce;border-left:3px solid #cc785c;border-radius:8px;font-size:12.8px;color:#6c6a64;
+  text-decoration:none;line-height:1.5}
+.wf-rb:hover,.wf-rb:focus-visible{background:#faf0e3}
+.wf-rb b{color:#141413;font-weight:600}
+.wf-rb .wf-rb-tag{font-size:11px;letter-spacing:.06em;color:#a8532f;border:1px solid #e2cfc2;
+  border-radius:999px;padding:1px 8px;white-space:nowrap}
+.wf-rb .wf-rb-go{margin-left:auto;color:#cc785c;font-weight:600;white-space:nowrap}
+.wf-rb[hidden]{display:none !important}
+@media (max-width:560px){
+  .wf-rb{font-size:12.4px;padding:8px 11px;gap:8px}
+  .wf-rb .wf-rb-tag{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -1313,6 +1328,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
 <!-- VIEW 2: EDITORIAL FLAT LIST + A4 PRINT -->
 <section id="listView" aria-label="平铺目录视图">
+  <a class="wf-rb" id="wfRbList" hidden></a>
   <div class="list-search-bar">
     <input type="search" class="list-search-input" id="listSearchInput" placeholder="检索章节、考点或题号（如 OLS、R²、残差、Q6）…" aria-label="检索全书内容">
     <button type="button" class="search-clear" id="listSearchClear">清空</button>
@@ -1380,6 +1396,7 @@ html.view-list .cf-sig-gallery { display: none; }
 (function () {
   const DATA = {"chapters":[{"ch":1,"num":"01","title":"导论","en":"Introduction","category":"已就绪","spine":"#CC785C","stars":"★★★★★","summary":"真实题库已灌入：115 题（单选 40 / 多选 22 / 判断 31 / 简答与分析 22），逐题配答案与解析；覆盖学科定位、数据类型、变量性质、四类关系与模型检验四关。","keywords":"导论 计量经济学 实证分析 截面数据 时间序列 面板数据 混合数据 内生变量 外生变量 虚拟变量 一致性 经济意义检验 统计推断检验 结构分析 政策评价","key":"warmfolio_qb_ch1","href":"./chapters/ch01.html","total":115,"types":{"单选":40,"多选":22,"判断":31,"简答":22},"revQ":0,"revTags":0,"revLabel":""},{"ch":2,"num":"02","title":"简单线性回归","en":"Simple Linear Regression","category":"已就绪","spine":"#CC785C","stars":"★★★★★","summary":"真实题库已灌入：155 题（单选 51 / 多选 40 / 判断 24 / 填空与主观 40），逐题配答案与解析；覆盖相关分析、PRF/SRF 与随机扰动项、OLS 与代数性质、古典假定与 BLUE、平方和分解与拟合优度、t 检验与预测、函数形式与弹性七大模块 45 个考点。","keywords":"简单线性回归 相关分析 相关系数 总体回归函数 样本回归函数 随机扰动项 OLS 最小二乘 古典假定 高斯马尔可夫 BLUE 平方和分解 拟合优度 R2 t检验 置信区间 预测 弹性 对数模型","key":"warmfolio_qb_ch2","href":"./chapters/ch02.html","total":155,"types":{"单选":51,"多选":40,"判断":24,"简答":40},"revQ":0,"revTags":0,"revLabel":""},{"ch":3,"num":"03","title":"多元线性回归","en":"Multiple Linear Regression","category":"已就绪","spine":"#467353","stars":"★★★★★","summary":"真实题库已灌入：125 题（单选 30 / 多选 28 / 判断 29 / 简答与自评 38），逐题配答案与解析；覆盖模型与 OLS、平方和分解与拟合优度、F 检验、t 检验与预测、多重共线性、虚拟变量与设定偏误、应用分析、综合思考八大模块 59 个考点；含 7 道原题库残缺题补全与 8 道勘误题（含货运总量、家用汽车两题附件数据实算）。","keywords":"多元线性回归 偏回归系数 调整可决系数 R2 R̄2 F检验 t检验 自由度 n-k-1 预测区间 置信区间 多重共线性 VIF 偏决定系数 偏相关系数 标准化回归 虚拟变量 交互项 设定偏误 遗漏变量 预测 对数模型 弹性 趋势模型","key":"warmfolio_qb_ch3","href":"./chapters/ch03.html","total":125,"types":{"单选":30,"多选":28,"判断":29,"简答":38},"revQ":0,"revTags":0,"revLabel":""},{"ch":4,"num":"04","title":"虚拟变量回归","en":"Dummy Variable Regression","category":"已就绪","spine":"#CC785C","stars":"★★★★★","summary":"真实题库已灌入：73 题（单选 22 / 多选 22 / 判断 13 / 简答与自评 16），逐题配答案与解析；覆盖模型诊断与变量选取、虚拟变量概念与取值、设置个数与陷阱、加法形式、乘法与混合形式、分段回归与结构变化、应用分析七大模块 25 个考点。","keywords":"虚拟变量 虚拟变量陷阱 m-1法则 加法模型 乘法模型 交互项 混合形式 分段回归 结构断点 季节调整 异方差 DW检验 JB检验 Chow检验","key":"warmfolio_qb_ch4","href":"./chapters/ch04.html","total":73,"types":{"单选":22,"多选":22,"判断":13,"简答":16},"revQ":0,"revTags":0,"revLabel":""},{"ch":5,"num":"05","title":"多重共线性","en":"Multicollinearity","category":"已就绪","spine":"#CC785C","stars":"★★★★★","summary":"真实题库已灌入：122 题（单选 35 / 多选 33 / 判断 18 / 简答与自评 36），逐题配答案与解析；覆盖含义与分类、四大成因、后果与 BLUE 口径、检验诊断、克服方法与代价、实证案例六大模块 23 个考点。","keywords":"多重共线性 完全共线性 不完全共线性 VIF 方差膨胀因子 容忍度 相关系数矩阵 BLUE 高R2显著性陷阱 逐步回归 岭回归 差分法 变量变换 资料缺失","key":"warmfolio_qb_ch5","href":"./chapters/ch05.html","total":122,"types":{"单选":35,"多选":33,"判断":18,"简答":36},"revQ":0,"revTags":0,"revLabel":""},{"ch":6,"num":"06","title":"异方差","en":"Heteroskedasticity","category":"已就绪","spine":"#467353","stars":"★★★★★","summary":"真实题库已灌入：128 题（单选 41 / 多选 31 / 判断 25 / 简答与自评 31），逐题配答案与解析；覆盖含义类型与成因、对 OLS 估计量的后果、检验方法、修正方法、实证案例与大型应用题六大模块 28 个考点。","keywords":"异方差 同方差 方差齐性 White检验 Breusch-Pagan Glejser Park检验 加权最小二乘 模型变换 稳健标准误 异方差稳健标准误 方差膨胀","key":"warmfolio_qb_ch6","href":"./chapters/ch06.html","total":128,"types":{"单选":41,"多选":31,"判断":25,"简答":31},"revQ":0,"revTags":0,"revLabel":""},{"ch":7,"num":"07","title":"自相关","en":"Autocorrelation","category":"已就绪","spine":"#467353","stars":"★★★★★","summary":"真实题库已灌入：98 题（单选 36 / 多选 25 / 判断 12 / 简答与自评 25），逐题配答案与解析；覆盖含义类型与产生原因、对 OLS 估计量的后果、检验方法、ρ 的估计、修正方法与综合应用六大模块 28 个考点。","keywords":"自相关 序列相关 DW检验 杜宾沃森 dL dU Breusch-Godfrey LM检验 拉格朗日乘数 广义差分 Cochrane-Orcutt Durbin两步法 一阶差分 Newey-West 稳健标准误 虚假自相关 蛛网现象","key":"warmfolio_qb_ch7","href":"./chapters/ch07.html","total":98,"types":{"单选":36,"多选":25,"判断":12,"简答":25},"revQ":0,"revTags":0,"revLabel":""},{"ch":8,"num":"08","title":"综合应用","en":"Comprehensive Applications","category":"已就绪","spine":"#CC785C","stars":"★★★★★","summary":"真实题库已灌入：8 题（应用分析 8 题，全部按「简答」自评计分），逐题配参考答案与踩分点解析；覆盖研究方案设计与因果识别、EViews 读表诊断、附件型综合分析、CAPM 实证、分布滞后与长期乘数、虚拟变量＋自相关综合诊断六大模块 8 个考点。","keywords":"综合应用 研究设计 DID 双重差分 内生性 EViews 读表 White检验 DW检验 CAPM β 系统性风险 分布滞后 ARDL 长期乘数 虚拟变量 广义差分 稳健性检验","key":"warmfolio_qb_ch8","href":"./chapters/ch08.html","total":8,"types":{"简答":8},"revQ":0,"revTags":0,"revLabel":""}],"revisions":[],"supplements":[]};
   const CHAPTERS = DATA.chapters;
+  window.__WF_CHAPTERS = DATA.chapters; // 供「继续上次」条等外部小脚本读取
   const REVISIONS = DATA.revisions;
   const SUPPLEMENTS = DATA.supplements;
   const N = CHAPTERS.length; // 5
@@ -1521,11 +1538,14 @@ html.view-list .cf-sig-gallery { display: none; }
   // ==========================================================================
   let currentView = "gallery";
   const urlHasList = new URLSearchParams(window.location.search).has("list");
+  const NARROW_DEFAULT_LIST = window.matchMedia && window.matchMedia("(max-width: 819px)").matches;
   if (urlHasList) {
     currentView = "list";
   } else {
     const saved = lsGet(VIEW_KEY);
     if (saved === "list" || saved === "gallery") currentView = saved;
+    // 手机/窄屏且从没选过视图时，默认进列表（画廊的 3D 转盘在小屏上不好用）
+    else if (NARROW_DEFAULT_LIST) currentView = "list";
   }
 
   const navGallery = document.getElementById("navGallery");
@@ -2265,7 +2285,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.11" defer></script>
+<script src="./assets/site-search.js?v=1.12" defer></script>
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
@@ -2321,7 +2341,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.11";
+    var SITE_VERSION = "1.12";
     var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
     var box = document.createElement("div");
     box.className = "ux-toast";
@@ -2552,6 +2572,48 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+</script>
+<script data-wf-ux="resume-bar">
+(function () {
+  var KEY = "warmfolio_resume_v1";
+  var boxes = [document.getElementById("wfRbList")].filter(Boolean);
+  if (!boxes.length) return;
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var list = window.__WF_CHAPTERS || [];
+  function metaByCh(ch) {
+    for (var i = 0; i < list.length; i++) {
+      if (String(list[i].num).padStart(2, "0") === String(ch).padStart(2, "0")) return list[i];
+    }
+    return null;
+  }
+  function doneOf(m) {
+    if (!m) return 0;
+    try { var o = JSON.parse(ls(m.key) || "null"); return o && o.answers ? Object.keys(o.answers).length : 0; } catch (e) { return 0; }
+  }
+  var rec = null;
+  try { rec = JSON.parse(ls(KEY) || "null"); } catch (e) { rec = null; }
+  var ch = null, q = 0;
+  if (rec && rec.ch && metaByCh(rec.ch)) { ch = String(rec.ch); q = Number(rec.q) || 0; }
+  if (!ch) {
+    var best = null, bestDone = 0;
+    list.forEach(function (c) { var d = doneOf(c); if (d > bestDone) { bestDone = d; best = c; } });
+    if (best) ch = String(best.num);
+  }
+  var m = ch ? metaByCh(ch) : null;
+  if (!m) return;
+  var d = doneOf(m);
+  var label = q
+    ? ('第 <b>' + q + '</b> 题 · 已做 ' + d + '/' + m.total)
+    : ('已做 <b>' + d + '/' + m.total + '</b>');
+  var href = m.href + (q ? ('?q=' + q) : '');
+  boxes.forEach(function (b) {
+    b.href = href;
+    b.innerHTML = '<span class="wf-rb-tag">继续上次</span>' +
+      '<span>第 <b>' + m.ch + '</b> 章 ' + m.title + ' · ' + label + '</span>' +
+      '<span class="wf-rb-go">继续 →</span>';
+    b.hidden = false;
+  });
 })();
 </script>
 <!-- UX1-END -->

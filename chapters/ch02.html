@@ -1761,7 +1761,7 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="../assets/theme.css?v=1.11">
+  <link rel="stylesheet" href="../assets/theme.css?v=1.12">
 </head>
 <body>
 <header class="topbar">
@@ -3896,7 +3896,11 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     });
     return best;
   }
-  function savePos(qid) { if (qid) lsSet(POS_KEY, String(qid)); }
+  function savePos(qid) {
+    if (!qid) return;
+    lsSet(POS_KEY, String(qid));
+    try { localStorage.setItem("warmfolio_resume_v1", JSON.stringify({ ch: CH, q: Number(qid), t: Date.now() })); } catch (e) {}
+  }
   function buildResume() {
     var saved = lsGet(POS_KEY);
     if (!saved) return;
@@ -4031,7 +4035,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
 <!-- UX1-START -->
 <script src="../assets/search-index.js" defer></script>
-<script src="../assets/site-search.js?v=1.11" defer></script>
+<script src="../assets/site-search.js?v=1.12" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
