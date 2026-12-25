@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf9f5">
+<title>计量经济学 · 考点热力图</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
+<style>
+:root{
+  --canvas:#faf9f5; --surface:#fff; --soft:#f5f0e8; --hairline:#e6dfd8;
+  --ink:#141413; --body:#3d3d3a; --muted:#6c6a64; --muted-soft:#8e8b82;
+  --accent:#cc785c; --accent-dark:#a8532f;
+  --g:#467353; --g-bg:#eaf2ec; --y:#9a7420; --y-bg:#fbf2de; --r:#a83f36; --r-bg:#f9eae7; --n:#a9a69d; --n-bg:#f2f0ea;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{margin:0;padding:0}
+body{background:var(--canvas); color:var(--body); font-size:15px; line-height:1.7;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;}
+a{color:var(--accent-dark)}
+header{position:sticky; top:0; z-index:30; display:flex; align-items:center; gap:12px;
+  padding:12px 16px; background:rgba(250,249,245,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--hairline);}
+header .back{font-size:13px; color:var(--muted); text-decoration:none}
+header h1{font-size:15px; margin:0; font-weight:600; color:var(--ink)}
+main{max-width:760px; margin:0 auto; padding:18px 14px 120px}
+.card{background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:16px}
+.sum{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:10px}
+.sum div{background:var(--soft); border-radius:9px; padding:8px 6px; text-align:center}
+.sum b{display:block; font-size:18px; line-height:1.35; color:var(--ink)}
+.sum span{font-size:11.5px; color:var(--muted)}
+.legend{display:flex; gap:12px; flex-wrap:wrap; margin-top:12px; font-size:12px; color:var(--muted)}
+.legend i{display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:5px; vertical-align:1px}
+.chips{display:flex; gap:8px; margin:14px 0 4px; flex-wrap:wrap}
+.chip{border:1px solid var(--hairline); background:#fff; border-radius:99px; padding:5px 12px; font-size:13px; color:var(--body); cursor:pointer}
+.chip.on{background:var(--ink); color:#fff; border-color:var(--ink)}
+.ch{margin-top:14px; background:var(--surface); border:1px solid var(--hairline); border-radius:12px; padding:14px}
+.ch-head{display:flex; align-items:baseline; gap:10px; margin-bottom:4px}
+.ch-head h2{font-size:15px; margin:0; color:var(--ink)}
+.ch-head .n{margin-left:auto; font-size:12px; color:var(--muted); font-variant-numeric:tabular-nums}
+.ch-bar{height:3px; background:var(--soft); border-radius:99px; overflow:hidden; margin:6px 0 12px}
+.ch-bar i{display:block; height:100%; background:var(--accent)}
+.grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(56px,1fr)); gap:6px}
+.cell{border:none; border-radius:7px; padding:7px 2px; font-size:11.5px; font-variant-numeric:tabular-nums;
+  cursor:pointer; text-align:center; color:var(--ink); line-height:1.25; font-family:inherit}
+.cell.g{background:var(--g-bg); color:var(--g)}
+.cell.y{background:var(--y-bg); color:var(--y)}
+.cell.r{background:var(--r-bg); color:var(--r)}
+.cell.n{background:var(--n-bg); color:var(--n)}
+.cell .dot{display:block; font-size:9px; line-height:1.1; opacity:.8}
+.cell:active{transform:scale(.96)}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:40; max-height:82vh; overflow:auto;
+  background:var(--surface); border-top:1px solid var(--hairline); border-radius:16px 16px 0 0;
+  box-shadow:0 -8px 30px rgba(20,20,19,.12); padding:16px 16px 28px}
+.sheet-head{display:flex; align-items:flex-start; gap:10px}
+.sheet-head h3{margin:0; font-size:16px; color:var(--ink); line-height:1.5; flex:1}
+.sheet-head .x{border:none; background:var(--soft); color:var(--muted); border-radius:99px; width:28px; height:28px; font-size:15px; cursor:pointer; flex:none}
+.sheet .code{font-size:12px; color:var(--muted); margin-top:2px}
+.sheet .stat{display:flex; gap:14px; margin:10px 0 12px; font-size:12.5px; color:var(--muted)}
+.sheet .stat b{color:var(--ink)}
+.qrow{border-top:1px solid var(--hairline); padding:10px 0}
+.qrow-h{display:flex; gap:8px; align-items:center; font-size:13.5px; cursor:pointer; color:var(--body)}
+.qrow-h .t{color:var(--muted); font-size:12px}
+.qrow-h .st{margin-left:auto; font-size:11.5px; padding:1px 7px; border-radius:99px; background:var(--n-bg); color:var(--n)}
+.qrow-h .st.ok{background:var(--g-bg); color:var(--g)}
+.qrow-h .st.bad{background:var(--r-bg); color:var(--r)}
+.qrow-b{padding:8px 0 4px; font-size:13.5px; color:var(--body)}
+.qrow-b .stem{color:var(--ink); margin-bottom:8px; white-space:pre-wrap}
+.qrow-b .opt{padding:4px 0; color:var(--body)}
+.qrow-b .opt.right{color:var(--g); font-weight:600}
+.qrow-b .opt.wrong{color:var(--r); text-decoration:line-through}
+.qrow-b .ana{margin-top:8px; background:var(--soft); border-left:3px solid var(--accent); border-radius:0 8px 8px 0; padding:9px 11px; font-size:13px; white-space:pre-wrap}
+.btn{display:inline-block; text-align:center; border:none; border-radius:10px; padding:11px 14px; font-size:14px; cursor:pointer;
+  background:var(--accent); color:#fff; font-weight:600; text-decoration:none}
+.btn.ghost{background:#fff; color:var(--ink); border:1px solid var(--hairline); font-weight:500}
+.acts{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap}
+.acts .btn{flex:1; min-width:130px}
+.mask{position:fixed; inset:0; background:rgba(20,20,19,.28); z-index:39}
+.tip{margin-top:10px; font-size:12px; color:var(--muted-soft)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="./index.html">← 目录</a>
+  <h1>考点热力图</h1>
+</header>
+<main>
+  <section class="card">
+    <div style="display:flex;align-items:baseline;gap:10px">
+      <strong style="font-size:16px;color:var(--ink)">249 个考点，一眼看出哪块最虚</strong>
+    </div>
+    <p class="tip" style="margin:4px 0 0">颜色只看<b>该考点已经做过的客观题</b>：没做过是灰的，做过的按正确率上色。点任意一格看这一组的题和解析。</p>
+    <div class="sum">
+      <div><b id="sAll">–</b><span>考点总数</span></div>
+      <div><b id="sG">–</b><span>已掌握</span></div>
+      <div><b id="sY">–</b><span>待巩固</span></div>
+      <div><b id="sR">–</b><span>薄弱</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#cfe0d3"></i>掌握 ≥85%</span>
+      <span><i style="background:#f2e1bb"></i>待巩固 60–85%</span>
+      <span><i style="background:#eed4ce"></i>薄弱 &lt;60%</span>
+      <span><i style="background:#e7e4dc"></i>还没做</span>
+    </div>
+    <div class="chips" id="filters">
+      <button class="chip on" data-f="all">全部</button>
+      <button class="chip" data-f="r">只看薄弱</button>
+      <button class="chip" data-f="y">待巩固</button>
+      <button class="chip" data-f="n">还没做</button>
+    </div>
+    <div class="acts">
+      <a class="btn" href="./review.html">去今日复习卷</a>
+      <a class="btn ghost" href="./mistakes.html">错题本</a>
+    </div>
+  </section>
+  <div id="chapters"></div>
+</main>
+
+<div class="mask" id="mask" hidden></div>
+<section class="sheet" id="sheet" hidden></section>
+
+<script src="./assets/kp-index.js"></script>
+<script src="./assets/review-bank.js"></script>
+<script>
+(function () {
+  var IDX = (window.__KP_INDEX || { chapters: [] }).chapters || [];
+  var BANK = (window.__REVIEW_BANK || { qs: [] }).qs || [];
+  var QB = {};
+  BANK.forEach(function (q) { QB[q.ch + ":" + q.id] = q; });
+
+  function answeredIn(ch) {
+    try {
+      var st = JSON.parse(localStorage.getItem("warmfolio_qb_ch" + ch) || "{}");
+      return (st && st.answers) || {};
+    } catch (e) { return {}; }
+  }
+  function status(s) {
+    if (!s.done) return "n";
+    if (s.acc >= 0.85) return "g";
+    if (s.acc >= 0.6) return "y";
+    return "r";
+  }
+  function judgeLetter(q) {
+    var a = String(q.answer || "").trim(), keys = Object.keys(q.options || {});
+    if (keys.length === 2) {
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i], v = q.options[k];
+        if (a === "正确" && (v.indexOf("对") >= 0 || v.indexOf("正确") >= 0)) return k;
+        if (a === "错误" && v.indexOf("错") >= 0) return k;
+      }
+    }
+    if (a === "正确") return "A";
+    if (a === "错误") return "B";
+    return a;
+  }
+  function answerLetters(q) {
+    if (q.type === "判断") return judgeLetter(q);
+    return String(q.answer || "").toUpperCase().replace(/[^A-K]/g, "");
+  }
+
+  var MODELS = [];
+  var totals = { all: 0, g: 0, y: 0, r: 0, n: 0 };
+
+  IDX.forEach(function (chItem) {
+    var ans = answeredIn(chItem.ch);
+    var kps = chItem.kps.map(function (k) {
+      var done = 0, ok = 0;
+      k.qs.forEach(function (qq) {
+        if (qq.type === "简答" || qq.type === "填空" || qq.type === "主观") return;
+        var rec = ans[qq.id];
+        if (rec && typeof rec.correct === "boolean") { done++; if (rec.correct) ok++; }
+      });
+      var m = { ch: chItem.ch, code: k.code, title: k.title, total: k.objective, done: done, ok: ok,
+        acc: done ? ok / done : 0, qs: k.qs };
+      m.status = status(m);
+      totals.all++; totals[m.status]++;
+      return m;
+    });
+    var obj = kps.reduce(function (s, k) { return s + k.total; }, 0);
+    var dn = kps.reduce(function (s, k) { return s + k.done; }, 0);
+    var okn = kps.reduce(function (s, k) { return s + k.ok; }, 0);
+    MODELS.push({ ch: chItem.ch, name: chItem.name, kps: kps, obj: obj, done: dn, ok: okn,
+      acc: dn ? okn / dn : 0 });
+  });
+
+  document.getElementById("sAll").textContent = totals.all;
+  document.getElementById("sG").textContent = totals.g;
+  document.getElementById("sY").textContent = totals.y;
+  document.getElementById("sR").textContent = totals.r;
+
+  var filter = "all";
+  function render() {
+    var host = document.getElementById("chapters");
+    host.innerHTML = "";
+    MODELS.forEach(function (ch) {
+      var shown = ch.kps.filter(function (k) { return filter === "all" || k.status === filter; });
+      if (!shown.length) return;
+      var sec = document.createElement("section");
+      sec.className = "ch";
+      var head = document.createElement("div");
+      head.className = "ch-head";
+      head.innerHTML = "<h2>第 " + ch.ch + " 章 · " + ch.name + "</h2>" +
+        '<span class="n">' + ch.done + " / " + ch.obj + " 题" +
+        (ch.done ? " · 正确率 " + Math.round(ch.acc * 100) + "%" : "") + "</span>";
+      sec.appendChild(head);
+      var bar = document.createElement("div");
+      bar.className = "ch-bar";
+      bar.innerHTML = '<i style="width:' + (ch.obj ? Math.round(ch.done / ch.obj * 100) : 0) + '%"></i>';
+      sec.appendChild(bar);
+      var grid = document.createElement("div");
+      grid.className = "grid";
+      shown.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "cell " + k.status;
+        b.setAttribute("data-ch", k.ch);
+        b.setAttribute("data-code", k.code);
+        b.title = k.code + " " + k.title;
+        b.innerHTML = k.code + '<span class="dot">' +
+          (k.total ? (k.done ? Math.round(k.acc * 100) + "%" : "未做") : "简答") + "</span>";
+        b.addEventListener("click", function () { openSheet(k); });
+        grid.appendChild(b);
+      });
+      sec.appendChild(grid);
+      host.appendChild(sec);
+    });
+    if (!host.children.length) {
+      host.innerHTML = '<p class="tip" style="text-align:center;padding:24px 0">这个筛选下暂时没有考点。</p>';
+    }
+  }
+
+  document.getElementById("filters").addEventListener("click", function (e) {
+    var b = e.target.closest(".chip");
+    if (!b) return;
+    filter = b.getAttribute("data-f");
+    Array.prototype.forEach.call(this.querySelectorAll(".chip"), function (x) { x.classList.toggle("on", x === b); });
+    render();
+  });
+
+  var mask = document.getElementById("mask"), sheet = document.getElementById("sheet");
+  function closeSheet() { sheet.hidden = true; mask.hidden = true; document.body.style.overflow = ""; }
+
+  function firstTodo(k) {
+    var ans = answeredIn(k.ch);
+    var obj = k.qs.filter(function (q) { return q.type !== "简答" && q.type !== "填空" && q.type !== "主观"; });
+    for (var i = 0; i < obj.length; i++) if (!ans[obj[i].id]) return obj[i].id;
+    return (obj[0] || k.qs[0] || {}).id;
+  }
+
+  function openSheet(k) {
+    var ans = answeredIn(k.ch);
+    var statusText = { g: "已掌握", y: "待巩固", r: "薄弱", n: "还没做" }[k.status];
+    var rows = k.qs.map(function (qq) {
+      var rec = ans[qq.id];
+      var st = !rec ? "未做" : (rec.correct ? "对" : "错");
+      var stCls = !rec ? "" : (rec.correct ? "ok" : "bad");
+      var body = "";
+      var data = QB[k.ch + ":" + qq.id];
+      if (data) {
+        var letters = answerLetters(data);
+        var chosen = String((rec && rec.chosen) || "").toUpperCase();
+        var opts = Object.keys(data.options || {}).map(function (key) {
+          var cls = letters.indexOf(key) >= 0 ? "right" : (chosen.indexOf(key) >= 0 ? "wrong" : "");
+          return '<div class="opt ' + cls + '">' + key + ". " + data.options[key] + "</div>";
+        }).join("");
+        body = '<div class="qrow-b" hidden><div class="stem">' + data.stem + "</div>" + opts +
+          '<div class="ana">参考答案：' + letters + "\n" + (data.analysis || "暂无解析") + "</div></div>";
+      } else {
+        body = '<div class="qrow-b" hidden><div class="ana">这道是简答 / 主观题，去章节里看参考答案与解析。</div>' +
+          '<div style="margin-top:8px"><a class="btn ghost" href="./chapters/ch0' + k.ch + '.html?q=' + qq.id + '">在章节里打开 Q' + qq.id + " ›</a></div></div>";
+      }
+      return '<div class="qrow"><div class="qrow-h"><b>Q' + qq.id + '</b><span class="t">' + qq.type + '</span>' +
+        '<span class="st ' + stCls + '">' + st + "</span></div>" + body + "</div>";
+    }).join("");
+
+    sheet.innerHTML =
+      '<div class="sheet-head"><div style="flex:1"><h3>' + k.title + "</h3>" +
+      '<div class="code">第 ' + k.ch + " 章 · 考点 " + k.code + " · " + statusText + "</div></div>" +
+      '<button class="x" id="sheetX">✕</button></div>' +
+      '<div class="stat">' + (k.total
+        ? "<span>客观题 <b>" + k.total + "</b> 道</span><span>做过 <b>" + k.done + "</b></span>" +
+          "<span>答对 <b>" + k.ok + "</b></span>" + (k.done ? "<span>正确率 <b>" + Math.round(k.acc * 100) + "%</b></span>" : "")
+        : "<span>简答 / 主观题 <b>" + k.qs.length + "</b> 道</span><span>不计入正确率</span>") + "</div>" +
+      '<div class="acts" style="margin:0 0 6px">' +
+      '<a class="btn" href="./chapters/ch0' + k.ch + '.html?q=' + firstTodo(k) + '">去章节做这一组 ›</a>' +
+      '<a class="btn ghost" href="./review.html">今天先刷薄弱的 ›</a></div>' +
+      '<div class="tip">点任意一行展开题面与解析。</div>' + rows;
+
+    sheet.hidden = false; mask.hidden = false;
+    document.body.style.overflow = "hidden";
+    sheet.scrollTop = 0;
+    document.getElementById("sheetX").addEventListener("click", closeSheet);
+    Array.prototype.forEach.call(sheet.querySelectorAll(".qrow-h"), function (h) {
+      h.addEventListener("click", function () {
+        var b = h.nextElementSibling;
+        if (b) b.hidden = !b.hidden;
+      });
+    });
+  }
+
+  mask.addEventListener("click", closeSheet);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+  render();
+
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js").catch(function () {}); });
+  }
+})();
+</script>
+</body>
+</html>

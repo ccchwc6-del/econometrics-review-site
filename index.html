@@ -1303,6 +1303,7 @@ html.view-list .cf-sig-gallery { display: none; }
     </div>
     <div class="gallery-hint-row">
       <div class="gallery-hint">滚轮 / 拖拽 / ↑↓ 切换 · Enter 进入 · / 全站搜索</div>
+      <a class="backup-trigger" href="./heatmap.html">考点热力图</a>
       <button type="button" class="backup-trigger" data-open-backup="1">导出 / 导入进度</button>
     </div>
   </footer>
@@ -1318,6 +1319,7 @@ html.view-list .cf-sig-gallery { display: none; }
   <div class="list-summary-strip">
     <span id="listProgText">题库总览 <strong>824 题</strong></span>
     <span style="display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <a class="backup-trigger" href="./heatmap.html">考点热力图</a>
       <button type="button" class="backup-trigger" data-open-backup="1">导出 / 导入进度</button>
       <span id="listExamText" class="exam-countdown"></span>
     </span>
@@ -2318,7 +2320,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.6";
+    var SITE_VERSION = "1.7";
     var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
     var box = document.createElement("div");
     box.className = "ux-toast";
