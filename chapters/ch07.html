@@ -3435,21 +3435,6 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 <!-- HAT-FIX-END -->
 <!-- UX1-START -->
 <style>
-/* ===== 1. 新版本提示 ===== */
-.ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
-  z-index: 1200; display: flex; align-items: center; gap: 8px; width: max-content;
-  max-width: calc(100vw - 24px); box-sizing: border-box;
-  background: #141413; color: #FAF9F5; border-radius: 999px; padding: 8px 8px 8px 16px;
-  font-size: 13px; box-shadow: 0 10px 30px rgba(20,20,19,.24); transition: transform .28s ease; }
-.ux-toast.show { transform: translateX(-50%) translateY(0); }
-body.ux-focus .ux-toast { bottom: 84px; }
-.ux-toast .ux-msg { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ux-toast button { flex: 0 0 auto; border: none; background: #CC785C; color: #fff; border-radius: 999px;
-  padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-.ux-toast .ux-x { background: transparent; color: #C9C3B8; font-weight: 400; font-size: 18px;
-  line-height: 1; min-width: 34px; min-height: 34px; padding: 0; display: inline-flex;
-  align-items: center; justify-content: center; }
-
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
   border: 1px solid rgba(169,88,62,.28); background: rgba(204,120,92,.08); color: #5c3a2c;
@@ -3486,57 +3471,6 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   var KEY_FOCUS = "warmfolio_focus_v1";
   var KEY_BACKUP = "warmfolio_backup_ts";
   var REVISIT_MS = 180000;   // 回到页面时检查新版本的最小间隔（3 分钟）
-
-  /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
-  function mountVersion() {
-    var SITE_VERSION = "2026-12-25.6";
-    var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
-    var box = document.createElement("div");
-    box.className = "ux-toast";
-    box.innerHTML = '<span class="ux-msg">站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
-      '<button type="button" class="ux-x" aria-label="关闭提示">×</button>';
-    document.body.appendChild(box);
-    var msgEl = box.querySelector(".ux-msg");
-    function hide() { box.classList.remove("show"); }
-    box.querySelector(".ux-x").addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();
-      hide();
-    });
-    box.querySelector(".ux-go").addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();
-      location.reload();
-    });
-
-    function base() {
-      return location.pathname.indexOf("/chapters/") !== -1 ? "../" : "./";
-    }
-    // allowPrompt=false：仅用于「刚加载页面」时探测——页面本身是缓存的旧 HTML 也先不打扰，
-    // 因为用户下次打开自然就是新版；只有「页面已经开着、期间线上发了新版」才值得提醒。
-    function check(allowPrompt) {
-      if (!/^https?:$/.test(location.protocol)) return;
-      fetch(base() + "version.json?t=" + Date.now(), { cache: "no-store" })
-        .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (d) {
-          if (!d || !d.v) return;
-          if (d.v === SITE_VERSION) return;                      // 本地页面已是最新
-          if (!allowPrompt) return;                              // 刚打开就发现新旧混搭：静默，不弹
-          if (localStorage.getItem(KEY_ACK) === d.v) return;     // 这个版本提示过一次，永久不再弹
-          localStorage.setItem(KEY_ACK, d.v);
-          msgEl.textContent = "站点有新版本";
-          box.title = "当前页面 " + SITE_VERSION + " · 线上 " + d.v;
-          box.classList.add("show");
-        })
-        .catch(function () {});
-    }
-    check(false);
-    var last = Date.now();
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState !== "visible") return;
-      if (Date.now() - last < REVISIT_MS) return;   // 节流
-      last = Date.now();
-      check(true);
-    });
-  }
 
   /* ---------- 3. 备份提醒 ---------- */
   function progressCount() {
@@ -3690,7 +3624,6 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   }
 
   function boot() {
-    mountVersion();
     mountBackup();
     mountFocus();
   }

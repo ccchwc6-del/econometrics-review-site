@@ -1,6 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
-// econfolio-v7 · 2026-12-25 版本提示改为 version.json 比对
-const CACHE_NAME = "econfolio-v7";
+// econfolio-v8 · 2026-12-25 预缓存强制回源（cache:reload）；「有新版本」提示只在首页
+const CACHE_NAME = "econfolio-v8";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -23,8 +23,15 @@ const PRECACHE_ASSETS = [
 
 self.addEventListener("install", (event) => {
   // 新版本直接接管（等待中的 worker 不会长期滞留），页面通过 controllerchange 提示「已更新，点此刷新」
+  // 预缓存强制回源（cache:"reload"），避免拿到浏览器 HTTP 缓存里的旧 HTML
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(PRECACHE_ASSETS.map((u) =>
+        fetch(new Request(u, { cache: "reload" }))
+          .then((r) => (r && r.ok ? cache.put(u, r) : null))
+          .catch(() => null)
+      ))
+    )
   );
   self.skipWaiting();
 });
