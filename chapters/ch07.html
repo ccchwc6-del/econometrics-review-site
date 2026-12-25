@@ -3483,37 +3483,46 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   /* ---------- 1. 新版本提示 ---------- */
   function mountSW() {
     if (!("serviceWorker" in navigator)) return;
+    var KEY_PROMPT = "ux_sw_prompt";
+    var hadController = !!navigator.serviceWorker.controller;
     var box = document.createElement("div");
     box.className = "ux-toast";
-    box.innerHTML = '<span>站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
+    box.innerHTML = '<span class="ux-msg">站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
       '<button type="button" class="ux-x" aria-label="关闭">×</button>';
     document.body.appendChild(box);
-    var worker = null, reloading = false;
-    function ask(w) {
-      worker = w;
-      if (!box.classList.contains("show")) box.classList.add("show");
+    function ask(w, msg) {
+      if (sessionStorage.getItem(KEY_PROMPT) === "1") return;   // 同一会话只提示一次，刷新后不再叨扰
+      sessionStorage.setItem(KEY_PROMPT, "1");
+      box.querySelector(".ux-msg").textContent = msg || "站点有新版本";
+      box.dataset.hasWorker = w ? "1" : "0";
+      box.classList.add("show");
     }
     box.querySelector(".ux-x").addEventListener("click", function () { box.classList.remove("show"); });
     box.querySelector(".ux-go").addEventListener("click", function () {
-      reloading = true;
-      if (worker) { try { worker.postMessage({ type: "SKIP_WAITING" }); } catch (e) {} }
-      setTimeout(function () { location.reload(); }, 260);
+      var done = false;
+      function reload() { if (done) return; done = true; location.reload(); }
+      navigator.serviceWorker.addEventListener("controllerchange", reload);
+      navigator.serviceWorker.getRegistration().then(function (reg) {
+        if (reg && reg.waiting) {
+          try { reg.waiting.postMessage({ type: "SKIP_WAITING" }); } catch (e) {}
+        }
+        setTimeout(reload, 1200);   // 兜底：即便没收到 controllerchange 也刷新一次
+      }).catch(function () { setTimeout(reload, 400); });
     });
+    // 新版本已接管（skipWaiting 生效）时提示一次刷新；首次访问安装不提示
     navigator.serviceWorker.addEventListener("controllerchange", function () {
-      if (reloading) return;
-      if (box.classList.contains("show")) location.reload();
+      if (hadController) ask(null, "站点已更新");
     });
     navigator.serviceWorker.getRegistration().then(function (reg) {
       if (!reg) return;
-      if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
+      if (reg.waiting && hadController) ask(reg.waiting, "站点有新版本");
       reg.addEventListener("updatefound", function () {
         var w = reg.installing;
         if (!w) return;
         w.addEventListener("statechange", function () {
-          if (w.state === "installed" && navigator.serviceWorker.controller) ask(w);
+          if (w.state === "installed" && hadController) ask(w, "站点有新版本");
         });
       });
-      try { reg.update(); } catch (e) {}
     }).catch(function () {});
   }
 
