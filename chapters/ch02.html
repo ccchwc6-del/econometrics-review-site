@@ -1761,7 +1761,7 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="../assets/theme.css?v=1.13">
+  <link rel="stylesheet" href="../assets/theme.css?v=1.14">
 </head>
 <body>
 <header class="topbar">
@@ -3600,6 +3600,12 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       const after = listEl.querySelectorAll(".qb-card");
       const el = after[Math.min(before, after.length - 1)];
       if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "auto" });
+      Array.prototype.forEach.call(after, (card, i) => {
+        if (i < before) return;
+        card.style.setProperty("--qi", i - before);
+        card.classList.add("qb-new");
+        setTimeout(() => card.classList.remove("qb-new"), 800);
+      });
     }));
   }
 
@@ -4084,7 +4090,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
 <!-- UX1-START -->
 <script src="../assets/search-index.js" defer></script>
-<script src="../assets/site-search.js?v=1.13" defer></script>
+<script src="../assets/site-search.js?v=1.14" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;

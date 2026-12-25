@@ -86,3 +86,54 @@ body { font-family: var(--font-sans); }
   font-size: 10.5px;
   margin-top: 2px;
 }
+
+/* ===== v1.14 视觉打磨：状态色 / 层级 / 节奏 / 微交互 ===== */
+:root {
+  --state-ok: #467353;
+  --state-bad: #B4553F;
+  --state-warn: #C08A2E;
+  --card-ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+/* ① 题卡状态：左侧内嵌色条 + 极淡背景洗色（内阴影不占布局，卡片高度不变） */
+.qb-card { position: relative; transition: background .2s var(--card-ease); }
+.qb-card:has(.qb-feedback.ok) {
+  box-shadow: inset 3px 0 0 var(--state-ok);
+  background: linear-gradient(90deg, rgba(70, 115, 83, .055), rgba(70, 115, 83, 0) 34%);
+}
+.qb-card:has(.qb-feedback.bad) {
+  box-shadow: inset 3px 0 0 var(--state-bad);
+  background: linear-gradient(90deg, rgba(180, 85, 63, .06), rgba(180, 85, 63, 0) 34%);
+}
+.qb-card:has(.qb-review-btn.flagged):not(:has(.qb-feedback.ok)):not(:has(.qb-feedback.bad)) {
+  box-shadow: inset 3px 0 0 var(--state-warn);
+  background: linear-gradient(90deg, rgba(192, 138, 46, .05), rgba(192, 138, 46, 0) 30%);
+}
+
+/* ② 层级与呼吸感：题干更重、选项更轻、考点标签退到背景 */
+.qb-card { padding: 24px 0 26px; }
+.qb-stem { font-size: 15.4px; line-height: 1.78; letter-spacing: .004em; margin-bottom: 13px; }
+.qb-options { gap: 9px; margin-bottom: 13px; }
+.qb-opt { border-radius: 9px; padding: 10px 13px; transition: border-color .14s, background .14s, transform .12s; }
+.qb-opt:active:not(:disabled) { transform: scale(.996); }
+.qb-kp { margin: -6px 0 14px; font-size: 12px; color: #797569; }
+.qb-kp-code { background: transparent; border-color: #e2dbd1; color: #8a8272; font-weight: 500; letter-spacing: .02em; }
+.qb-kp-title { color: #6f6c64; }
+.qb-feedback { border-radius: 0 10px 10px 0; }
+
+/* ④ 微交互：解析展开、加载更多批次淡入、按钮按压反馈 */
+@keyframes qbFbIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.qb-feedback.show { animation: qbFbIn .24s var(--card-ease) both; }
+
+@keyframes qbIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.qb-card.qb-new { animation: qbIn .34s var(--card-ease) both; animation-delay: calc(var(--qi, 0) * 18ms); }
+
+.qb-more-btn { transition: background .16s, border-color .16s, transform .12s; }
+.qb-more-btn:active { transform: scale(.975); }
+.qb-jump-chip:active { transform: scale(.97); }
+.qb-btn-sub, .qb-btn-primary, .qb-review-btn { transition: background .16s, border-color .16s, color .16s, transform .12s; }
+.qb-btn-sub:active, .qb-btn-primary:active, .qb-review-btn:active { transform: scale(.975); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qb-feedback.show, .qb-card.qb-new { animation: none !important; }
+}
