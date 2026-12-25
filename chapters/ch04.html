@@ -1,0 +1,3444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计量经济学 · 第 4 章 虚拟变量回归</title>
+<style>
+/* ============================================================================
+ * Econ Folio — Warm Paper Editorial Theme
+ * Refined v3:
+ *   - Warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & interactive slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Slider Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+.sandbox-svg-wrap {
+  margin-top: 16px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 12px 14px 8px;
+}
+.sandbox-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+
+/* wf-back-index */
+.topbar-inner { gap: 12px; }
+.topbar-inner .brand { margin-right: auto; flex-shrink: 0; white-space: nowrap; }
+.back-index-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 12px 4px 0;
+  border-right: 1px solid var(--hairline);
+  transition: color 0.16s ease;
+}
+.back-index-link:hover { color: var(--primary); }
+.topbar .nav-links { gap: 1px; }
+.topbar .nav-links a { padding: 5px 6px; }
+@media (max-width: 720px) {
+  .topbar-inner { gap: 8px; padding: 10px 12px; }
+  .topbar-inner .brand { font-size: 12.5px; }
+  .back-index-link { font-size: 12px; padding: 3px 8px 3px 0; }
+}
+@media print {
+  .back-index-link { display: none !important; }
+}
+
+/* wf-sig-author */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy { flex: 1 1 380px; min-width: 0; }
+.cf-sig-colophon { font-size: 13.5px; opacity: 0.85; margin-left: auto; line-height: 1.85; }
+@media print {
+  footer.cf-sig-footer { display: flex !important; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .cf-sig-colophon { display: inline !important; opacity: 1 !important; color: #666666 !important; }
+}
+
+/* wf-qb-ux */
+#qbList .qb-card {
+  padding-left: 14px;
+  padding-right: 12px;
+  margin-left: -14px;
+  margin-right: -12px;
+  border-left: 2px solid transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#qbList .qb-card.wf-kbd-focus {
+  border-left-color: var(--primary, #cc785c);
+  background: rgba(204, 120, 92, 0.035);
+}
+.wf-kbd-hint {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted-soft, #8e8b82);
+  letter-spacing: 0.02em;
+}
+.wf-kbd-pop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 95;
+  display: none;
+  width: min(300px, calc(100vw - 40px));
+  background: rgba(250, 249, 245, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.12);
+  font-size: 12.5px;
+  color: var(--body, #3d3d3a);
+}
+.wf-kbd-pop.open { display: block; }
+.wf-kbd-pop-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 8px;
+}
+.wf-kbd-pop-close {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: none;
+  color: var(--muted, #6c6a64);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.wf-kbd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--hairline-soft, #ebe6df);
+}
+.wf-kbd-row:last-child { border-bottom: none; }
+.wf-kbd-pop kbd {
+  font-family: var(--font-mono, Consolas, monospace);
+  font-size: 11px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 3px;
+  padding: 0 5px;
+  color: var(--ink, #141413);
+}
+@media (max-width: 720px) {
+  .wf-kbd-hint, .wf-kbd-pop { display: none !important; }
+}
+@media print {
+  .wf-kbd-hint, .wf-kbd-pop { display: none !important; }
+  #qbList .qb-card.wf-kbd-focus { background: none !important; border-left-color: transparent !important; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover { color: var(--ink, #141413); }
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links { display: none; }
+body.mode-qb #tabPanelNotes { display: none; }
+#tabPanelQB { display: none; }
+body.mode-qb #tabPanelQB { display: block; }
+
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle { font-size: 13.5px; color: var(--muted, #6c6a64); }
+
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-chip.active { background: var(--ink, #141413); border-color: var(--ink, #141413); color: var(--canvas, #faf9f5); }
+.qb-chip.chip-accent.active { background: var(--primary, #cc785c); border-color: var(--primary, #cc785c); color: #ffffff; }
+.qb-chip.chip-rev.active { background: var(--accent-success, #467353); border-color: var(--accent-success, #467353); color: #ffffff; }
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active { background: var(--primary, #cc785c); color: #ffffff; }
+.qb-stats-line { font-size: 13px; color: var(--body, #3d3d3a); font-variant-numeric: tabular-nums; }
+.qb-stats-line strong { color: var(--ink, #141413); font-weight: 600; }
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover { border-color: var(--accent-error, #9c4242); color: var(--accent-error, #9c4242); }
+
+.qb-card { border-bottom: 1px solid var(--hairline, #e6dfd8); padding: 22px 0 24px; }
+.qb-card:last-child { border-bottom: none; }
+.qb-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.qb-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.qb-qid { font-family: var(--font-mono, monospace); font-size: 13px; font-weight: 600; color: var(--ink, #141413); }
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem { font-size: 15px; line-height: 1.82; color: var(--body-strong, #252523); margin-bottom: 12px; }
+.qb-md-table { width: 100%; border-collapse: collapse; margin: 12px 0 14px; font-size: 13px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.qb-md-table th, .qb-md-table td { border: 1px solid var(--hairline, #e6dfd8); padding: 6px 9px; text-align: left; vertical-align: top; }
+.qb-md-table th { background: rgba(0, 0, 0, 0.025); font-weight: 600; color: var(--body-strong, #252523); }
+.qb-md-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.012); }
+.qb-md-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.qb-kp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -5px 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted, #6c6a64); }
+.qb-kp-code { font-family: var(--font-mono, monospace); font-size: 11.5px; font-weight: 600; color: var(--primary-active, #a9583e); background: rgba(204, 120, 92, 0.10); border: 1px solid rgba(204, 120, 92, 0.22); border-radius: 999px; padding: 1px 8px; letter-spacing: 0; white-space: nowrap; }
+.qb-kp-title { color: var(--body, #3d3d3a); }
+.qb-card.mm-flash { animation: mmFlash 1.8s ease; border-radius: 8px; }
+
+.qb-options { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) { border-color: var(--primary, #cc785c); background: var(--primary-tint, rgba(204, 120, 92, 0.06)); }
+.qb-opt-key { font-family: var(--font-mono, monospace); font-size: 12.5px; font-weight: 600; color: var(--muted, #6c6a64); min-width: 18px; flex-shrink: 0; padding-top: 1px; }
+.qb-opt.selected { border-color: var(--primary, #cc785c); background: var(--primary-tint, rgba(204, 120, 92, 0.08)); color: var(--ink, #141413); }
+.qb-opt.selected .qb-opt-key { color: var(--primary-active, #a9583e); }
+.qb-opt.correct { border-color: #467353; background: #f2f7f3; color: #1f3d28; }
+.qb-opt.correct .qb-opt-key { color: #467353; }
+.qb-opt.wrong { border-color: #9c4242; background: #fbf3f3; color: #5e2222; }
+.qb-opt.wrong .qb-opt-key { color: #9c4242; }
+.qb-opt:disabled { cursor: default; }
+
+.qb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); }
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-btn-sub.active-ok { background: #f2f7f3; border-color: #467353; color: #2c5238; }
+.qb-btn-sub.active-bad { background: rgba(204, 120, 92, 0.12); border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show { display: block; }
+.qb-feedback.ok { border-left-color: #467353; }
+.qb-feedback.bad { border-left-color: #9c4242; }
+.qb-ans-line { font-weight: 600; color: var(--ink, #141413); margin-bottom: 5px; }
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+/* 刷题总览（答题卡） */
+body.qb-ov-open { overflow: hidden; }
+.qb-ov-btn {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, border-color 0.14s;
+}
+.qb-ov-btn:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); }
+.qb-ov-btn:focus-visible { outline: 2px solid var(--primary, #cc785c); outline-offset: 2px; }
+.qb-ov-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px 9px 11px;
+  border: 1px solid var(--primary, #cc785c);
+  border-radius: 999px;
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(204, 120, 92, 0.32), 0 2px 6px rgba(20, 20, 19, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.qb-ov-fab:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); transform: translateY(-2px); }
+.qb-ov-fab:focus-visible { outline: 2px solid var(--ink, #141413); outline-offset: 3px; }
+body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
+.qb-ov-fab-ico { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; flex-shrink: 0; }
+.qb-ov-fab-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }
+.qb-ov-fab-main { font-size: 13px; font-weight: 700; }
+.qb-ov-fab-sub { font-size: 10.5px; opacity: 0.9; font-variant-numeric: tabular-nums; }
+.qb-ov-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+}
+.qb-ov-mask[hidden] { display: none; }
+.qb-ov-card {
+  width: min(760px, 100%);
+  max-height: min(84vh, 780px);
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas, #faf9f5);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(20, 20, 19, 0.28);
+  overflow: hidden;
+}
+.qb-ov-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-ov-head h3 {
+  margin: 0;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-ov-sub { margin-top: 3px; font-size: 12.5px; color: var(--muted, #6c6a64); }
+.qb-ov-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.qb-ov-close:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-ov-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 20px 10px;
+}
+.qb-ov-stat {
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 9px;
+  background: var(--surface-soft, #f5f0e8);
+  padding: 8px 4px;
+  text-align: center;
+}
+.qb-ov-stat strong { display: block; font-size: 17px; line-height: 1.35; font-weight: 700; color: var(--ink, #141413); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qb-ov-stat span { display: block; font-size: 11.5px; color: var(--muted, #6c6a64); margin-top: 1px; }
+.qb-ov-stat.is-ok strong { color: #2f6b45; }
+.qb-ov-stat.is-bad strong { color: #9c4242; }
+.qb-ov-stat.is-todo strong { color: var(--muted, #6c6a64); }
+.qb-ov-bar {
+  display: flex;
+  height: 8px;
+  margin: 0 20px;
+  border-radius: 999px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  overflow: hidden;
+}
+.qb-ov-bar i { display: block; height: 100%; transition: width 0.25s ease; }
+.qb-ov-bar .ok { background: #5b9b72; }
+.qb-ov-bar .bad { background: #c56a6a; }
+.qb-ov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px 12px;
+  font-size: 12px;
+  color: var(--muted, #6c6a64);
+}
+.qb-ov-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.qb-ov-dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid transparent; display: inline-block; }
+.qb-ov-dot.ok { background: #e3f2e8; border-color: #467353; }
+.qb-ov-dot.bad { background: #fbe9e9; border-color: #9c4242; }
+.qb-ov-dot.todo { background: #f5f0e8; border-color: #d8cfc4; }
+.qb-ov-dot.flag { background: transparent; border: none; position: relative; }
+.qb-ov-dot.flag::after { content: ""; position: absolute; right: 0; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--primary, #cc785c); }
+.qb-ov-dot.cur { background: transparent; border: 2px solid var(--ink, #141413); }
+.qb-ov-legend-tip { margin-left: auto; }
+.qb-ov-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 20px 20px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-ov-group { padding-top: 14px; }
+.qb-ov-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.qb-ov-group-title { font-size: 13.5px; font-weight: 700; color: var(--ink, #141413); }
+.qb-ov-group-meta { font-size: 12px; color: var(--muted, #6c6a64); font-variant-numeric: tabular-nums; }
+.qb-ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 7px; padding-top: 8px; }
+.qb-ov-cell {
+  position: relative;
+  border: 1px solid #d8cfc4;
+  background: #f5f0e8;
+  color: var(--muted, #6c6a64);
+  border-radius: 7px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 6px 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.qb-ov-cell:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(20, 20, 19, 0.12); border-color: var(--primary, #cc785c); }
+.qb-ov-cell:focus-visible { outline: 2px solid var(--primary, #cc785c); outline-offset: 2px; }
+.qb-ov-cell.is-ok { background: #e3f2e8; border-color: #5b9b72; color: #1f4d30; }
+.qb-ov-cell.is-bad { background: #fbe9e9; border-color: #c56a6a; color: #6b2323; }
+.qb-ov-cell.is-current { z-index: 1; outline: 2px solid var(--ink, #141413); outline-offset: 1px; box-shadow: 0 0 0 5px rgba(204, 120, 92, 0.24); font-weight: 800; }
+.qb-ov-cell.is-current::before { content: "当前"; position: absolute; left: 50%; top: -9px; transform: translateX(-50%); background: var(--ink, #141413); color: var(--canvas, #faf9f5); font-family: var(--font-body, "Microsoft YaHei", sans-serif); font-size: 9px; font-weight: 600; line-height: 1.5; padding: 0 4px; border-radius: 4px; white-space: nowrap; pointer-events: none; }
+.qb-ov-cell.has-flag::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary, #cc785c);
+}
+.qb-ov-empty { padding: 26px 0 8px; text-align: center; font-size: 13px; color: var(--muted, #6c6a64); }
+.qb-card.qb-flash { animation: qbCardFlash 1.7s ease; border-radius: 8px; }
+@keyframes qbCardFlash { 0% { background: rgba(204, 120, 92, 0.20); } 100% { background: transparent; } }
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+  .qb-ov-mask { padding: 10px; align-items: flex-end; }
+  .qb-ov-card { max-height: 88vh; }
+  .qb-ov-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qb-ov-grid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  .qb-ov-fab { right: 12px; bottom: 14px; padding: 8px 13px 8px 9px; }
+}
+/* === QB-INJECT-STYLE-END === */
+</style>
+<meta name="author" content="我的学习站">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-index-link" data-wf-back="index" href="../index.html" title="返回总目录">← 目录</a>
+    <div class="brand">计量经济学 · <span>第 4 章</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(73)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">导图</a>
+      <a href="#concepts">核心概念</a>
+      <a href="#formulas">公式速查</a>
+      <a href="#practice">练习自测</a>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+
+
+
+<style>
+.kp-refs { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--hairline); border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; vertical-align: middle; letter-spacing: 0; }
+#formulas .formula-row .col-name { min-width: 150px; white-space: normal; }
+#formulas .formula-row .col-formula { min-width: 0; white-space: normal; }
+#formulas .formula-row .col-alt { min-width: 0; white-space: normal; }
+#formulas .formula-row .fname { white-space: normal; }
+#concepts table td, #concepts table th { font-size: 13px; }
+/* CH04-MINDMAP-CSS-START */
+#mindmap { padding-bottom: 30px; }
+#mindmap .mm-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+#mindmap .mm-top h2 { margin-bottom: 4px; }
+#mindmap .mm-lead { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 640px; }
+#mindmap .mm-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+#mindmap .mm-tool { border: 1px solid var(--hairline); background: var(--canvas); color: var(--muted); font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+#mindmap .mm-tool:hover { border-color: var(--primary); color: var(--primary-active); }
+#mindmap .mm-tool.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+#mindmap .mm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 18px; }
+#mindmap .mm-pill { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--hairline); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+#mindmap .mm-pill strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+#mindmap .mm-pill-ok { color: var(--accent-success); border-color: rgba(70, 115, 83, .28); background: rgba(70, 115, 83, .08); font-weight: 600; }
+#mindmap .mm-tip { display: none; font-size: 12px; color: var(--primary-active); margin-left: auto; }
+#mindmap.mask-on .mm-tip { display: inline; }
+#mindmap .mm-root { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 0; padding: 10px 16px; background: var(--ink); color: var(--canvas); border-radius: 12px; box-shadow: 0 8px 20px rgba(20, 20, 19, .12); max-width: 100%; }
+#mindmap .mm-root-tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; opacity: .68; }
+#mindmap .mm-root-title { font-size: 19px; font-weight: 700; letter-spacing: .04em; line-height: 1.3; }
+#mindmap .mm-root-sub { font-size: 12px; opacity: .72; line-height: 1.5; }
+#mindmap .mm-stem { width: 2px; height: 14px; background: var(--hairline); margin-left: 23px; }
+#mindmap .mm-branches { margin-left: 24px; padding-left: 22px; border-left: 2px solid var(--hairline); display: flex; flex-direction: column; gap: 12px; }
+#mindmap .mm-branch { position: relative; }
+#mindmap .mm-branch::before { content: ""; position: absolute; left: -22px; top: 23px; width: 22px; height: 2px; background: var(--hairline); }
+#mindmap .mm-branch-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--hairline); border-radius: 11px; background: linear-gradient(90deg, var(--surface-soft), var(--canvas) 78%); cursor: pointer; text-align: left; font-family: var(--font-body); transition: border-color .15s, box-shadow .15s; }
+#mindmap .mm-branch-head:hover { border-color: #d8c3b5; box-shadow: 0 4px 12px rgba(20, 20, 19, .05); }
+#mindmap .mm-bno { flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 700; line-height: 1.55; color: #ffffff; background: var(--primary); border-radius: 7px; padding: 1px 7px; }
+#mindmap .mm-btxt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+#mindmap .mm-btitle { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+#mindmap .mm-bkey { font-size: 12px; color: var(--muted); line-height: 1.55; }
+#mindmap .mm-bmeta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+#mindmap .mm-bcnt { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.5; }
+#mindmap .mm-caret { font-size: 11px; color: var(--muted-soft); line-height: 1; transition: transform .18s; }
+#mindmap .mm-branch.collapsed .mm-caret { transform: rotate(-90deg); }
+#mindmap .mm-branch.collapsed .mm-leaves { display: none; }
+#mindmap .mm-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 9px 0 2px 12px; padding-left: 14px; border-left: 2px dotted #e2d8cb; }
+#mindmap .mm-item { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 10px; transition: border-color .16s, box-shadow .16s; overflow: hidden; }
+#mindmap .mm-item:hover { border-color: #d8c3b5; }
+#mindmap .mm-item.open { grid-column: 1 / -1; border-color: #d8b6a5; box-shadow: 0 8px 20px rgba(20, 20, 19, .07); }
+#mindmap .mm-kp { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 9px 11px; border: none; background: transparent; text-align: left; cursor: pointer; font-family: var(--font-body); }
+#mindmap .mm-kp:hover { background: var(--primary-tint); }
+#mindmap .mm-kp:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 10px; }
+#mindmap .mm-code { flex-shrink: 0; margin-top: 1px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1.65; color: var(--primary-active); background: var(--primary-tint-strong); border-radius: 5px; padding: 0 5px; }
+#mindmap .mm-kp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#mindmap .mm-title { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.5; transition: filter .18s, opacity .18s; }
+#mindmap .mm-mnem { font-size: 12px; color: var(--muted); line-height: 1.55; transition: filter .18s, opacity .18s; }
+#mindmap .mm-qcnt { flex-shrink: 0; margin-top: 1px; font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.7; }
+#mindmap .mm-item.open .mm-qcnt { color: var(--primary-active); }
+#mindmap .mm-detail { display: none; padding: 0 11px 11px; }
+#mindmap .mm-item.open .mm-detail { display: block; }
+#mindmap .mm-detail ul { margin: 0 0 8px; padding: 10px 0 0 17px; border-top: 1px dashed var(--hairline); }
+#mindmap .mm-detail li { font-size: 13px; line-height: 1.78; color: var(--body); margin: 4px 0; }
+#mindmap .mm-detail li::marker { color: var(--primary); }
+#mindmap .mm-qids { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 8px; border-top: 1px dashed var(--hairline); }
+#mindmap .mm-qids-label { font-size: 11.5px; color: var(--muted); margin-right: 1px; }
+#mindmap .mm-q { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; padding: 1px 7px; border: 1px solid var(--hairline); border-radius: 6px; background: var(--surface-soft); color: var(--body); cursor: pointer; transition: border-color .14s, color .14s, background .14s; }
+#mindmap .mm-q:hover { border-color: var(--primary); background: var(--primary-tint); color: var(--primary-active); }
+#mindmap .mm-ref { margin-left: auto; font-size: 12px; color: var(--primary-active); text-decoration: none; white-space: nowrap; }
+#mindmap .mm-ref:hover { text-decoration: underline; }
+#mindmap.mask-on .mm-title,
+#mindmap.mask-on .mm-mnem { filter: blur(5px); opacity: .5; }
+#mindmap.mask-on .mm-item.revealed .mm-title,
+#mindmap.mask-on .mm-item.revealed .mm-mnem { filter: none; opacity: 1; }
+#mindmap.mask-on .mm-item.open .mm-detail { display: none; }
+/* 要点强调：加粗关键词 / 荧光公式；整行公式单独成块 */
+#mindmap .mm-detail li strong { font-weight: 700; color: var(--ink); }
+#mindmap .mm-detail li mark.mm-f { background: linear-gradient(180deg, transparent 52%, rgba(246, 202, 96, .58) 52%); color: var(--ink); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; padding: 0 2px; border-radius: 2px; }
+#mindmap .mm-detail li.mm-fb { list-style: none; margin-left: -17px; }
+#mindmap .mm-detail li.mm-fb mark.mm-f { display: block; text-align: center; padding: 8px 12px; margin: 3px 0; background: rgba(246, 202, 96, .22); border: 1px solid rgba(204, 120, 92, .22); border-radius: 8px; font-size: 13px; line-height: 1.7; }
+/* 公式速查表里的公式与导图统一样式 */
+.formula-row .m { font-family: var(--font-mono); font-size: 12.5px; }
+#formulas .formula-row .m { background: rgba(246, 202, 96, .16); padding: 1px 5px; border-radius: 4px; }
+@keyframes mmFlash { 0% { background: rgba(204, 120, 92, .18); } 100% { background: transparent; } }
+.qb-card.mm-flash { animation: mmFlash 1.8s ease; border-radius: 8px; }
+@media (max-width: 640px) {
+  #mindmap .mm-leaves { grid-template-columns: 1fr; margin-left: 8px; padding-left: 12px; }
+  #mindmap .mm-branches { margin-left: 10px; padding-left: 14px; }
+  #mindmap .mm-branch::before { left: -14px; width: 14px; }
+  #mindmap .mm-stem { margin-left: 9px; }
+  #mindmap .mm-tip { margin-left: 0; }
+}
+/* CH04-MINDMAP-CSS-END */
+</style>
+<div id="tabPanelNotes">
+<main class="container">
+<section class="hero">
+    <h1>第 4 章 · 虚拟变量回归</h1>
+    <div class="hero-meta">Econometrics · 配套真实题库 73 题 · 单选 22 / 多选 22 / 判断 13 / 填空与主观 16</div>
+    <p>电脑只认数字，不认“男/女”“城/乡”“春夏秋冬”——<strong>虚拟变量就是把定性信息翻译成 0 和 1 的开关</strong>。记住三件事：① 含截距时 m 类只放 m−1 个，否则掉进「虚拟变量陷阱」；② 只放 D 是<b>平移截距</b>（加法），放 D·X 是<b>改变斜率</b>（乘法），两者都放叫混合形式；③ 本章前若干题还覆盖异方差、自相关、正态性与系数稳定性等诊断检验。主线：<strong>诊断基础 → 概念与取值 → 设置个数与陷阱 → 加法形式 → 乘法与混合 → 分段与结构变化 → 应用分析</strong>。</p>
+  </section>
+
+  <!-- CH04-MINDMAP-START -->
+<section id="mindmap" class="section-card section-wide">
+  <div class="mm-top">
+    <div>
+      <h2><span class="sec-num">00</span>章节鸟瞰 · 思维导图</h2>
+      <p class="mm-lead">一张图记全章：七个模块 → 25 个考点。先背粗枝口诀，再点考点看要点；展开后点题号可直接跳到对应题目。编号与「核心概念」的考点编号一致；要点里加粗是关键词、荧光是公式。</p>
+    </div>
+    <div class="mm-tools" role="group" aria-label="导图显示控制">
+      <button type="button" class="mm-tool" id="mmExpandAll">全部展开</button>
+      <button type="button" class="mm-tool" id="mmCollapseAll">全部收起</button>
+      <button type="button" class="mm-tool" id="mmMaskToggle">遮盖自测</button>
+    </div>
+  </div>
+  <div class="mm-legend">
+    <span class="mm-pill"><strong>7</strong> 大模块</span>
+    <span class="mm-pill"><strong>25</strong> 个考点</span>
+    <span class="mm-pill"><strong>73</strong> 题全覆盖</span>
+    <span class="mm-pill mm-pill-ok">缺口 0</span>
+    <span class="mm-tip">遮盖已开：先回忆口诀，单击考点揭晓；退出后可看要点。</span>
+  </div>
+  <div class="mm-canvas">
+    <div class="mm-root">
+      <span class="mm-root-tag">CH.04</span>
+      <span class="mm-root-title">虚拟变量回归</span>
+      <span class="mm-root-sub">诊断基础 → 概念与取值 → 设置个数与陷阱 → 加法形式 → 乘法与混合 → 分段与结构变化 → 应用分析</span>
+    </div>
+    <div class="mm-stem" aria-hidden="true"></div>
+    <div class="mm-branches">
+      <section class="mm-branch" data-branch="4.1">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">4.1</span>
+          <span class="mm-btxt"><span class="mm-btitle">模型诊断与变量选取基础</span><span class="mm-bkey">先诊断再下结论：异方差、自相关、正态性、稳定性各查各的</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">6 考点 · 20 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="4.1.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.1.1</span>
+              <span class="mm-kp-body"><span class="mm-title">异方差的后果与修正</span><span class="mm-mnem">无偏不有效，标准误失真；WLS 或稳健标准误来救</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>异方差指 <mark class="mm-f">Var(ui|Xi)</mark> 非常数，不破坏零均值与外生性，故 OLS <strong>仍无偏、一致</strong>，但<strong>不再是 BLUE</strong>（无最小方差）。</li><li>异方差使常规标准误有偏，<strong>t 检验、F 检验与置信区间失效</strong>，预测区间不可靠；检验常用 White、BP 检验与残差图。</li><li>修正：已知方差结构时用<strong>加权最小二乘 WLS</strong>（如 <mark class="mm-f">σi²∝Zi</mark> 时除以 <mark class="mm-f">√Zi</mark>）；实用做法是<strong>怀特稳健标准误</strong>，不改系数只修正标准误。</li><li>White 检验把残差平方 <mark class="mm-f">êi²</mark> 对解释变量、平方项与交叉项做辅助回归，<strong>显著即提示异方差</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="1">Q1</button><button type="button" class="mm-q" data-qid="48">Q48</button><button type="button" class="mm-q" data-qid="65">Q65</button><a class="mm-ref" href="#sec-41">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.1.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.1.2</span>
+              <span class="mm-kp-body"><span class="mm-title">自相关与 DW 检验</span><span class="mm-mnem">DW≈2 无、趋 0 正、趋 4 负</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>一阶自相关 <mark class="mm-f">ut=ρut−1+vt</mark> 下，<mark class="mm-f">DW≈2(1−ρ̂)</mark>，取值 <strong>0 到 4</strong>；<mark class="mm-f">DW≈2</mark> 对应 <mark class="mm-f">ρ̂≈0</mark>，趋近 0 为正自相关，趋近 4 为负自相关。</li><li>自相关下 OLS <strong>仍无偏、一致</strong>，但不有效，常规标准误与 t、F 检验失效；DW 接近 0 时易高估 t 值、误判显著。</li><li>DW 局限：<strong>只检验一阶</strong>、要求含截距与严格外生解释变量、存在<strong>不确定区域</strong>、不给出 ρ 的一致估计；高阶自相关用 LM（Breusch–Godfrey）检验。</li><li>修正可用<strong>科克伦-奥克特迭代、广义差分</strong>或 Newey–West 稳健标准误；与异方差对比，两者都是<strong>无偏但非有效</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="4">Q4</button><button type="button" class="mm-q" data-qid="49">Q49</button><button type="button" class="mm-q" data-qid="52">Q52</button><button type="button" class="mm-q" data-qid="66">Q66</button><a class="mm-ref" href="#sec-41">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.1.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.1.3</span>
+              <span class="mm-kp-body"><span class="mm-title">残差正态性检验与 JB 统计量</span><span class="mm-mnem">JB 看偏度与峰度，原假设是正态</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>JB 检验利用样本<strong>偏度 S 与峰度 K</strong> 构造 <mark class="mm-f">JB=n[S²/6+(K−3)²/24]</mark>，<strong>原假设 H0：残差服从正态分布</strong>；正态时 S=0、K=3，JB=0。</li><li>正态性是<strong>小样本精确 t、F 检验与置信区间</strong>所需假定，不是 OLS 无偏性所需；大样本下由中心极限定理影响减弱。</li><li>正态性与同方差是<strong>两条独立假定</strong>：残差正态仍可能存在异方差，需用 White 等另行检验；JB 检验也不检验系数稳定性。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="3">Q3</button><button type="button" class="mm-q" data-qid="25">Q25</button><button type="button" class="mm-q" data-qid="46">Q46</button><a class="mm-ref" href="#sec-41">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.1.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.1.4</span>
+              <span class="mm-kp-body"><span class="mm-title">系数稳定性检验与 Chow 检验</span><span class="mm-mnem">稳定性查系数变不变，正态性查误差分布</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>Chow 检验</strong>比较全样本与分组/前后子样本残差平方和，构造 F 统计量检验两组<strong>回归系数是否全部相等</strong>，用于识别结构断点。</li><li>常用稳定性方法还有<strong>递归残差检验</strong>与 <strong>CUSUM 检验</strong>；JB 检验属于正态性检验，<strong>不</strong>用于系数稳定性。</li><li>分工：稳定性检验回答「<strong>参数稳不稳</strong>」，正态性检验回答「<strong>误差分布正不正</strong>」，二者互不替代。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="24">Q24</button><button type="button" class="mm-q" data-qid="51">Q51</button><button type="button" class="mm-q" data-qid="67">Q67</button><a class="mm-ref" href="#sec-41">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.1.5">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.1.5</span>
+              <span class="mm-kp-body"><span class="mm-title">变量选取、多重共线性与模型选择准则</span><span class="mm-mnem">R² 只增不减，选模型看 R̄² 更稳</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>嵌套模型要兼顾拟合与复杂度，应选<strong>调整后的 R̄²</strong> <mark class="mm-f">1−(1−R²)(n−1)/(n−k−1)</mark>：R² 随变量增加<strong>只增不减</strong>，R̄² 对新增变量扣分。</li><li>变量选取原则：<strong>理论因果</strong>、<strong>避免严重多重共线性</strong>、<strong>兼顾简洁与解释力</strong>；不是「所有可得变量都放进去」。</li><li>解释变量高度相关导致<strong>多重共线性</strong>：OLS 仍无偏但方差增大、标准误变大、t 变小、置信区间变宽，符号可能反常；可用 VIF/容忍度诊断。</li><li><strong>不能只凭 R² 选模型</strong>：不同变量个数或不同因变量的 R² 不可直接比；R² 高不证明设定正确，还须看 t/F、符号、经济意义与残差诊断。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="2">Q2</button><button type="button" class="mm-q" data-qid="26">Q26</button><button type="button" class="mm-q" data-qid="47">Q47</button><button type="button" class="mm-q" data-qid="53">Q53</button><button type="button" class="mm-q" data-qid="68">Q68</button><a class="mm-ref" href="#sec-41">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.1.6">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.1.6</span>
+              <span class="mm-kp-body"><span class="mm-title">异方差与自相关的综合辨析</span><span class="mm-mnem">两者都无偏非有效，但病因与检验不同</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>异方差使 OLS <strong>不再是最优线性无偏估计量（非 BLUE）</strong>，且常规 t、F 检验失效；自相关使 OLS <strong>通常仍无偏</strong>但不有效、常规检验同样失效。</li><li>「<strong>自相关使 OLS 产生偏误</strong>」是错的：自相关只破坏有效性，除非同时存在遗漏变量或内生性才会偏。</li><li>White 检验查异方差、DW/LM 查自相关、JB 查正态性、Chow/CUSUM 查系数稳定性，诊断要<strong>对症下药</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="23">Q23</button><button type="button" class="mm-q" data-qid="50">Q50</button><a class="mm-ref" href="#sec-41">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="4.2">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">4.2</span>
+          <span class="mm-btxt"><span class="mm-btitle">虚拟变量的概念、取值与作用</span><span class="mm-bkey">0/1 是定性到定量的桥梁，不测大小只标归属</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">4 考点 · 17 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="4.2.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.2.1</span>
+              <span class="mm-kp-body"><span class="mm-title">虚拟变量的定义、别名与 0/1 取值原则</span><span class="mm-mnem">不测大小只标归属：0 为非，1 为是</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>虚拟变量（dummy variable）是<strong>人工构造、取 0 和 1</strong>、代表属性因素的变量，又称<strong>二元变量、哑元变量、属性变量、双值变量</strong>。</li><li>取值原则：<strong>通常只取 0 和 1</strong>；1 表示具备该属性，0 表示基础类别/否定类型（基准组）。多类别用<strong>多个 0–1 变量</strong>，不能把一个变量取 1、2、3、4。</li><li>取 1、2、3 等整数会<strong>人为强加类别间等距数量关系</strong>（如「研究生=3 是本科=2 的 1.5 倍」），扭曲经济含义；课件 P25 对此专门提问。</li><li>课件 P13、P17：虚拟变量是「定性到定量的桥梁」，<strong>0/1 的哲学是不测量大小、只标识归属</strong>，用于组间比较与截距移动。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="12">Q12</button><button type="button" class="mm-q" data-qid="36">Q36</button><button type="button" class="mm-q" data-qid="55">Q55</button><button type="button" class="mm-q" data-qid="56">Q56</button><button type="button" class="mm-q" data-qid="69">Q69</button><a class="mm-ref" href="#sec-42">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.2.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.2.2</span>
+              <span class="mm-kp-body"><span class="mm-title">虚拟变量的作用与适用对象</span><span class="mm-mnem">定性、政策、季节、分段四大用途</span></span>
+              <span class="mm-qcnt">6 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>虚拟变量主要代表<strong>定性因素</strong>（性别、城乡、学历、地区、所有制），也可代表<strong>非精确计量的数量因素</strong>（文化程度、管理者素质）与偶然/政策因素（战争、金融危机、疫情、改革前后）。</li><li>在时间序列中代表<strong>季节/月份</strong>做季节调整；与节点项结合实现<strong>分段回归与结构断点</strong>分析；与连续变量相乘做<strong>交互效应</strong>分析。</li><li>可反映<strong>截距变动、斜率变动、两者同时变动</strong>；单方程中做解释变量时可直接用 OLS，估计检验方法与定量变量相同。</li><li>课件 P5–8 引例：《世界经济》房地产投资与教育论文用 <mark class="mm-f">Highschool</mark>（是否完成高中）等 0–1 变量作被解释变量、<mark class="mm-f">postCohort</mark> 作政策/队列虚拟变量，构造<strong>出生队列双重差分</strong>模型。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="9">Q9</button><button type="button" class="mm-q" data-qid="19">Q19</button><button type="button" class="mm-q" data-qid="32">Q32</button><button type="button" class="mm-q" data-qid="33">Q33</button><button type="button" class="mm-q" data-qid="34">Q34</button><button type="button" class="mm-q" data-qid="72">Q72</button><a class="mm-ref" href="#sec-42">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.2.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.2.3</span>
+              <span class="mm-kp-body"><span class="mm-title">基准组、编码与 0/1 互换</span><span class="mm-mnem">换基准只改系数符号，不改拟合与预测</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>取值为 0 的类别称<strong>基础类别/基准组/比较类别</strong>，其他虚拟变量系数都解释为相对基准组的平均差额；基准组应选有现实意义、样本充足的类别。</li><li>0/1 互换相当于令 <mark class="mm-f">D′=1−D</mark>：系数变号（β2′=−β2，截距同步调整）、标准误不变、<strong>t 值绝对值不变</strong>，故显著性检验结论与被解释变量预测值<strong>都不变</strong>。</li><li>多分类变量编码成 1、2、3 与「设 <mark class="mm-f">m−1</mark> 个 0–1 虚拟变量」不等价：前者<strong>强加顺序与等距</strong>，后者只做类别对照。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="31">Q31</button><button type="button" class="mm-q" data-qid="60">Q60</button><button type="button" class="mm-q" data-qid="61">Q61</button><a class="mm-ref" href="#sec-42">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.2.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.2.4</span>
+              <span class="mm-kp-body"><span class="mm-title">虚拟变量作为解释变量与被解释变量</span><span class="mm-mnem">单方程解释变量可直接 OLS；0–1 因变量走专门模型</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>虚拟变量既可作<strong>解释变量</strong>（绝大多数情形），也可作<strong>被解释变量</strong>（如是否就业、是否购房、是否完成高中教育），后者常用 Logit/Probit 等 0–1 模型。</li><li>在单方程中作解释变量时，它是普通 0/1 数值变量，其<strong>系数估计、标准误与 t 检验方法与定量变量完全相同</strong>，可直接用 OLS。</li><li>课件 P16 <strong>三类模型</strong>：①解释变量只含虚拟变量；②定量与虚拟变量混合；③被解释变量本身为虚拟变量。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="29">Q29</button><button type="button" class="mm-q" data-qid="54">Q54</button><button type="button" class="mm-q" data-qid="58">Q58</button><a class="mm-ref" href="#sec-42">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="4.3">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">4.3</span>
+          <span class="mm-btxt"><span class="mm-btitle">设置个数与虚拟变量陷阱</span><span class="mm-bkey">有截距 m−1 个，无截距 m 个，千万别让虚拟变量之和撞上截距</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">4 考点 · 13 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="4.3.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.3.1</span>
+              <span class="mm-kp-body"><span class="mm-title">m−1 法则：含截距与不含截距</span><span class="mm-mnem">含截距 m−1，无截距 m</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>某定性因素有 m 个互斥类别：<strong>含截距项引入 m−1 个虚拟变量</strong>（留 1 类作基准组）；<strong>不含截距项可引入 m 个</strong>。</li><li>二分类（m=2）含截距只需 <strong>1 个</strong>；3 类需 2 个；4 季需 3 个；m 个二分类因素含截距各放 1 个，共 <mark class="mm-f">m</mark> 个。</li><li>课件 P26「<strong>m−1 黄金法则</strong>」：这是铁律而非建议；基准组「消失」的那一类正是所有比较的参照。</li><li>【口径注】不含截距时 m 个二分类因素，严格只需 <mark class="mm-f">m+1</mark> 个即可避免完全共线；题库按「每个因素两类各设 1 个 = <mark class="mm-f">2m</mark>」的独立设置口径命题（Q38），<strong>两套口径需留意</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="7">Q7</button><button type="button" class="mm-q" data-qid="13">Q13</button><button type="button" class="mm-q" data-qid="14">Q14</button><button type="button" class="mm-q" data-qid="27">Q27</button><button type="button" class="mm-q" data-qid="38">Q38</button><a class="mm-ref" href="#sec-43">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.3.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.3.2</span>
+              <span class="mm-kp-body"><span class="mm-title">多因素与季节虚拟变量个数</span><span class="mm-mnem">各因素分别 m−1，个数相加</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>同时引入多个定性因素时，<strong>每个因素各自按 mi−1 计</strong>，再相加：季节 4 类（3 个）+ 城乡 2 类（1 个）= <strong>4 个虚拟变量</strong>（Q15）。</li><li>注意区分「<strong>定性因素个数</strong>」与「<strong>虚拟变量个数</strong>」：入校时间是一个定性因素、含 4 个学年类别，用 3 个虚拟变量表示（Q6）。</li><li>课件 P31–34 季节调整模型 <mark class="mm-f">Y=α0+α1X+β1D1+β2D2+β3D3+μ</mark>，D1/D2/D3 表示第 1/2/3 季度，<strong>第 4 季度为基准组</strong>；系数是各季相对第 4 季度的平均级差。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="6">Q6</button><button type="button" class="mm-q" data-qid="15">Q15</button><button type="button" class="mm-q" data-qid="21">Q21</button><a class="mm-ref" href="#sec-43">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.3.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.3.3</span>
+              <span class="mm-kp-body"><span class="mm-title">虚拟变量陷阱的成因与后果</span><span class="mm-mnem">D1+…+Dm≡1 撞上截距列，估计量不存在</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>含截距模型对 m 类引入 m 个虚拟变量时，每个观测恰属一类，<strong>D1+D2+…+Dm≡1</strong>，与截距列完全线性相关，即<strong>虚拟变量陷阱</strong>。</li><li>本质是<strong>信息冗余/完全多重共线性</strong>，<mark class="mm-f">X′X</mark> 奇异、参数<strong>无法唯一估计</strong>（不是有偏、不是非一致，更谈不上 BLUE），软件会报 <mark class="mm-f">Near singular matrix error</mark>（课件 P19）。</li><li>课件 P22–23 古扎拉蒂周收入例子：性别 D1（男）与 D2（女）同时入模触发该报错；改为只放 D1、以女性为基准组后，模型正常估计出 <mark class="mm-f">D1</mark> 系数 −0.6158（t=−4.218）。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="5">Q5</button><button type="button" class="mm-q" data-qid="8">Q8</button><button type="button" class="mm-q" data-qid="17">Q17</button><button type="button" class="mm-q" data-qid="28">Q28</button><a class="mm-ref" href="#sec-43">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.3.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.3.4</span>
+              <span class="mm-kp-body"><span class="mm-title">虚拟变量陷阱的避免</span><span class="mm-mnem">留基准组或去截距，二选一</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>避免方法：①<strong>保留截距</strong>，只放 m−1 个虚拟变量（留 1 类作基准组，最常用）；②<strong>引入全部 m 个虚拟变量，同时去掉截距项</strong>。</li><li><strong>两者只能留其一</strong>：截距列与「所有类别虚拟变量之和」携带同一份常数信息，重复放入即<strong>完全共线</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="70">Q70</button><a class="mm-ref" href="#sec-43">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="4.4">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">4.4</span>
+          <span class="mm-btxt"><span class="mm-btitle">加法形式与截距差异</span><span class="mm-bkey">只放 D 平移截距，各组 X 的边际影响相同</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">2 考点 · 7 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="4.4.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.4.1</span>
+              <span class="mm-kp-body"><span class="mm-title">加法形式模型与系数含义</span><span class="mm-mnem">只放 D，平移截距、斜率不变</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>加法形式 <mark class="mm-f">Yi=β0+β1Xi+β2Di+μi</mark>：D=0 基准组 <mark class="mm-f">E(Y|X,D=0)=β0+β1X</mark>；D=1 对比组 <mark class="mm-f">E(Y|X,D=1)=(β0+β2)+β1X</mark>。</li><li><strong>β2 是控制 X 后两组在 Y 上的平均水平差异（截距差）</strong>；隐含假设两组 X 的<strong>边际影响相同</strong>（斜率都是 β1），对应平行回归。</li><li>代入具体数：Q22 的 <mark class="mm-f">Ŷ=120.55+0.56X+86.72D</mark>，城镇（D=1）为 <mark class="mm-f">207.27+0.56X</mark>，非城镇为 <mark class="mm-f">120.55+0.56X</mark>，两条线斜率相同、截距差 86.72。</li><li>课件 P14 高管工资例 <mark class="mm-f">Salaryi=β1+β2Lengemi+β3D+μi</mark>：D=1 为高管，截距从 β1 变为 β1+β3，入职年限斜率仍是 β2。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="10">Q10</button><button type="button" class="mm-q" data-qid="18">Q18</button><button type="button" class="mm-q" data-qid="22">Q22</button><button type="button" class="mm-q" data-qid="59">Q59</button><button type="button" class="mm-q" data-qid="73">Q73</button><a class="mm-ref" href="#sec-44">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.4.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.4.2</span>
+              <span class="mm-kp-body"><span class="mm-title">两组回归方程的结构比较</span><span class="mm-mnem">重合、共点、平行、相异四种</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>两模型 <mark class="mm-f">Yi=α0+α1Xi+μi</mark> 与 <mark class="mm-f">Yi=β0+β1Xi+μi</mark> 的结构比较：<strong>α0=β0、α1=β1 重合回归</strong>；<strong>α0=β0、α1≠β1 共点回归</strong>（X=0 处相交）；<strong>α0≠β0、α1=β1 平行回归</strong>；<strong>α0≠β0、α1≠β1 相异回归</strong>。</li><li>若检验 <mark class="mm-f">β2=0</mark>（加法模型中两组截距相等），则两组方程完全重合（Q11）；若 <mark class="mm-f">β2≠0</mark> 而斜率相同，则为平行回归。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="11">Q11</button><button type="button" class="mm-q" data-qid="42">Q42</button><a class="mm-ref" href="#sec-44">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="4.5">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">4.5</span>
+          <span class="mm-btxt"><span class="mm-btitle">乘法形式、交互效应与混合形式</span><span class="mm-bkey">交互项改斜率，混合形式既平移又旋转</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">5 考点 · 12 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="4.5.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.5.1</span>
+              <span class="mm-kp-body"><span class="mm-title">引入虚拟变量的三种基本方式</span><span class="mm-mnem">加法改截距、乘法改斜率、混合两者都改</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>加法形式</strong> <mark class="mm-f">Y=β0+β1X+β2D+μ</mark>：只改变截距（上下平移）；<strong>乘法形式</strong> <mark class="mm-f">Y=β0+β1X+β3(D·X)+μ</mark>：改变斜率（旋转）；<strong>混合形式</strong>同时含 D 与 D·X，截距与斜率都变（课件 P43）。</li><li>按层次建模原则，引入交互项 <mark class="mm-f">D·X</mark> 时<strong>通常要保留主效应项 D 与 X</strong>，避免把截距差异硬塞进斜率里。</li><li>虚拟变量还可与另一虚拟变量相乘形成 <mark class="mm-f">D2·D3</mark>，刻画两个属性同时发生的交互效应。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="35">Q35</button><button type="button" class="mm-q" data-qid="57">Q57</button><button type="button" class="mm-q" data-qid="71">Q71</button><a class="mm-ref" href="#sec-45">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.5.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.5.2</span>
+              <span class="mm-kp-body"><span class="mm-title">乘法形式与交互项的系数含义</span><span class="mm-mnem">交互项系数就是两组斜率之差</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>检验「X 的边际效应是否随组别变化」（如男女教育回报率是否不同、政策前后趋势是否改变），须引入<strong>交互项 <mark class="mm-f">X×D</mark></strong>，其系数是对比组与基准组的<strong>斜率差</strong>。</li><li>混合形式 <mark class="mm-f">Wage=β0+β1Edu+β2Female+β3(Edu×Female)+ε</mark>：基准组（男）斜率 β1，女性斜率 <mark class="mm-f">β1+β3</mark>；<strong>β3 是女性与男性教育回报率之差</strong>，β2 是截距差。</li><li>只放一个「女性」虚拟变量（加法项）只能检验<strong>起薪水平</strong>差异，不能检验<strong>教育回报率</strong>差异（Q16）。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="16">Q16</button><button type="button" class="mm-q" data-qid="39">Q39</button><button type="button" class="mm-q" data-qid="64">Q64</button><a class="mm-ref" href="#sec-45">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.5.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.5.3</span>
+              <span class="mm-kp-body"><span class="mm-title">混合形式：截距与斜率同时变动</span><span class="mm-mnem">D 管截距，D·X 管斜率，分别 t 检验</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>混合形式 <mark class="mm-f">Yi=β0+β1Xi+β2Di+β3(Xi·Di)+μi</mark>：D=0 为 <mark class="mm-f">β0+β1X</mark>，D=1 为 <mark class="mm-f">(β0+β2)+(β1+β3)X</mark>。</li><li><strong>β2 是截距差异，β3 是斜率差异</strong>；分别对 β2、β3 做 t 检验可判断截距差异与斜率差异是否显著，也可做联合 F 检验。</li><li>按规范保留主效应 D 后，D=1 组截距变成 <mark class="mm-f">β0+β2</mark>，所以「乘法形式不会改变截距」笼统说法是错的。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="20">Q20</button><button type="button" class="mm-q" data-qid="62">Q62</button><a class="mm-ref" href="#sec-45">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.5.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.5.4</span>
+              <span class="mm-kp-body"><span class="mm-title">双虚拟变量交互模型</span><span class="mm-mnem">β2、β3 是主效应，β4 是额外交互，总差要相加</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>模型 <mark class="mm-f">Y=β0+β1X+β2D2+β3D3+β4(D2·D3)+μ</mark> 中，D2、D3 及其乘积都是 0/1 变量，<strong>β2~β4 全部只反映截距差异</strong>，没有与连续变量 X 相乘就不会改变斜率。</li><li>以 D2=0、D3=0 为基准：β2 是「D3=0 时」D2 的截距差；β3 是「D2=0 时」D3 的截距差；β4 是两者同时发生时的<strong>额外交互效应</strong>，不是「D2=1,D3=1 与基准组的总差额」。</li><li>总差额为 <mark class="mm-f">β2+β3+β4</mark>（Q41 的 D 错在把总差当成 β4，B/C 错在漏掉另一个变量取 0 的前提）。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="30">Q30</button><button type="button" class="mm-q" data-qid="37">Q37</button><button type="button" class="mm-q" data-qid="41">Q41</button><a class="mm-ref" href="#sec-45">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.5.5">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.5.5</span>
+              <span class="mm-kp-body"><span class="mm-title">含交互项的模型选择与设定偏误</span><span class="mm-mnem">斜率交互项显著就不能硬用只含截距的模型</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>若真实模型含斜率交互项（如 <mark class="mm-f">β4D2X+β5D3X</mark>）且显著，却选用只含加法项的模型 1，会把组别差异错压到截距上，造成<strong>设定偏误</strong>（遗漏变量偏误）。</li><li>【原题注明】Q43 选项 C 写「β4 和 β3 均统计显著」，而模型 2 的斜率交互项系数是 β4、β5（β3 是加法项），疑似<strong>笔误</strong>；若原意为 β4、β5 显著，则 C 成立，保留原题答案并注明。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="43">Q43</button><a class="mm-ref" href="#sec-45">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="4.6">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">4.6</span>
+          <span class="mm-btxt"><span class="mm-btitle">分段回归与结构变化</span><span class="mm-bkey">用虚拟变量与节点项刻画断点、政策冲击和分段斜率</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">3 考点 · 3 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="4.6.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.6.1</span>
+              <span class="mm-kp-body"><span class="mm-title">分段回归的虚拟变量个数与估计</span><span class="mm-mnem">K 段 K−1 个虚拟变量，可直接 OLS</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>分段回归按区间设虚拟变量区分各段：<strong>K 段需 K−1 个虚拟变量</strong>（两段 1 个）；分段模型对参数仍是线性的，<strong>可直接用 OLS 估计</strong>。</li><li>分段可以<strong>只变截距、只变斜率或两者都变</strong>，并非「节点前后截距和斜率必然都不同」。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="40">Q40</button><a class="mm-ref" href="#sec-46">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.6.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.6.2</span>
+              <span class="mm-kp-body"><span class="mm-title">连续节点分段模型</span><span class="mm-mnem">(Xi−X*)Di 保证节点处连续，只改斜率</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>连续节点模型 <mark class="mm-f">Yi=β0+β1Xi+β2(Xi−X*)Di+μi</mark>（Xi&gt;X* 时 Di=1）：D=0 段 <mark class="mm-f">β0+β1X</mark>；D=1 段 <mark class="mm-f">(β0−β2X*)+(β1+β2)X</mark>。</li><li>两段<strong>斜率相差 β2</strong>，外推截距相差 <mark class="mm-f">−β2X*</mark>；但代入 <mark class="mm-f">Xi=X*</mark> 时两段都等于 <mark class="mm-f">β0+β1X*</mark>，<strong>在节点处连续、不会断开</strong>（Q44 的 D 错）。</li><li>减去 <mark class="mm-f">X*</mark> 的关键是让交互项在节点处<strong>取 0</strong>，从而区分「<strong>连续转折</strong>」与「跳跃断点」。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="44">Q44</button><a class="mm-ref" href="#sec-46">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="4.6.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.6.3</span>
+              <span class="mm-kp-body"><span class="mm-title">政策评估与结构断点模型</span><span class="mm-mnem">D 捕瞬间跳跃，D×Time 捕趋势改变</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>中断时间序列/政策评估模型 <mark class="mm-f">Price=β0+β1Dpolicy+β2Time+β3(Dpolicy×Time)+μ</mark>：β0 是<strong>政策前基础水平</strong>，β1 是<strong>瞬间跳跃（截距变化）</strong>，β3 是<strong>上涨趋势的改变（斜率变化）</strong>。</li><li>课件 P38–39 移动电话用户数结构变化：<mark class="mm-f">Yt=α0+α1t+β1D1+β2(t·D1)+μt</mark>，D1=1 表示 2000 年 12 月后；估计结果显示断点前每月新增 <strong>210.5257 万户</strong>，断点后 `210.5257+292.1566=502.6823 万户**。</li><li>课件 P41–42：虚拟变量把主观趋势判断转化为<strong>客观统计检验</strong>，既度量瞬时效应，也量化增长路径的持续偏移。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="45">Q45</button><a class="mm-ref" href="#sec-46">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="4.7">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">4.7</span>
+          <span class="mm-btxt"><span class="mm-btitle">应用分析：分组交互模型</span><span class="mm-bkey">分两组写方程 → 检验交互项 → 辨清边际效应正负</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">1 考点 · 1 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="4.7.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">4.7.1</span>
+              <span class="mm-kp-body"><span class="mm-title">分组交互模型的计算、检验与结论辨析</span><span class="mm-mnem">分代入、算 t、看边际效应正负三步走</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>第一步分组代入：<mark class="mm-f">Profit̂=5.0+0.8RD+1.2West−0.3(RD×West)</mark>，东部（West=0）<mark class="mm-f">5.0+0.8RD</mark>，西部（West=1）<mark class="mm-f">6.2+0.5RD</mark>。</li><li>第二步检验斜率差异：H0：β3=0，<mark class="mm-f">t=−0.3/0.15=−2.0</mark>，|t|=2.0&lt;2.58（1% 临界值），<strong>1% 水平不拒绝</strong>；5% 水平（约 1.96）则显著，结论对显著性水平敏感。</li><li>第三步结论辨析：β3&lt;0 只表示西部边际回报比东部<strong>低 0.3</strong>，西部自身边际效应 <mark class="mm-f">0.8−0.3=0.5&gt;0</mark> 仍为正，不能据此说「西部应减少研发投入」——混淆了「回报较低」与「回报为负」。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="63">Q63</button><a class="mm-ref" href="#sec-47">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+<script>
+(function () {
+  var sec = document.getElementById("mindmap");
+  if (!sec) return;
+  var items = Array.prototype.slice.call(sec.querySelectorAll(".mm-item"));
+  var branches = Array.prototype.slice.call(sec.querySelectorAll(".mm-branch"));
+  var expandBtn = document.getElementById("mmExpandAll");
+  var collapseBtn = document.getElementById("mmCollapseAll");
+  var maskBtn = document.getElementById("mmMaskToggle");
+  var returnY = null;
+
+  function setItem(it, open) {
+    it.classList.toggle("open", open);
+    var kp = it.querySelector(".mm-kp");
+    if (kp) kp.setAttribute("aria-expanded", String(open));
+  }
+  function setBranch(br, open) {
+    br.classList.toggle("collapsed", !open);
+    var head = br.querySelector(".mm-branch-head");
+    if (head) head.setAttribute("aria-expanded", String(open));
+  }
+  branches.forEach(function (br) {
+    var head = br.querySelector(".mm-branch-head");
+    if (head) head.addEventListener("click", function () {
+      setBranch(br, br.classList.contains("collapsed"));
+    });
+  });
+  items.forEach(function (it) {
+    var kp = it.querySelector(".mm-kp");
+    if (!kp) return;
+    kp.addEventListener("click", function () {
+      if (sec.classList.contains("mask-on")) {
+        it.classList.toggle("revealed");
+        setItem(it, false);
+        return;
+      }
+      setItem(it, !it.classList.contains("open"));
+    });
+  });
+  if (expandBtn) expandBtn.addEventListener("click", function () {
+    branches.forEach(function (br) { setBranch(br, true); });
+    items.forEach(function (it) { setItem(it, true); });
+  });
+  if (collapseBtn) collapseBtn.addEventListener("click", function () {
+    branches.forEach(function (br) { setBranch(br, true); });
+    items.forEach(function (it) { setItem(it, false); });
+  });
+  if (maskBtn) maskBtn.addEventListener("click", function () {
+    var on = sec.classList.toggle("mask-on");
+    maskBtn.classList.toggle("active", on);
+    maskBtn.textContent = on ? "退出遮盖" : "遮盖自测";
+    items.forEach(function (it) {
+      it.classList.remove("revealed");
+      if (on) setItem(it, false);
+    });
+  });
+
+  function jump(qid) {
+    var bankBtn = document.getElementById("qbTabBankBtn");
+    if (!bankBtn) return;
+    returnY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    bankBtn.click();
+    var allChip = document.querySelector('#qbTypeBar [data-type="全部"]');
+    if (allChip && !allChip.classList.contains("active")) allChip.click();
+    ["qbRevBtn", "qbFlagBtn"].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b && b.classList.contains("active")) b.click();
+    });
+    window.requestAnimationFrame(function () {
+      var card = document.getElementById("qb-card-" + qid);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("mm-flash");
+      void card.offsetWidth;
+      card.classList.add("mm-flash");
+    });
+  }
+  sec.addEventListener("click", function (e) {
+    var q = e.target.closest ? e.target.closest(".mm-q") : null;
+    if (q) jump(Number(q.getAttribute("data-qid")));
+  });
+  var notesBtn = document.getElementById("qbTabNotesBtn");
+  if (notesBtn) notesBtn.addEventListener("click", function () {
+    if (returnY == null) return;
+    var y = returnY;
+    returnY = null;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        window.scrollTo(0, y);
+      });
+    });
+  });
+})();
+</script>
+</section>
+<!-- CH04-MINDMAP-END -->
+
+  <section id="concepts" class="section-card">
+    <h2><span class="sec-num">01</span>核心概念与对比</h2>
+    <div class="callout callout-idea">
+      <span class="callout-title">人话理解：</span>虚拟变量是一盏 0/1 的灯：1 表示「是」，0 表示「不是（基准组）」。它不测量大小，只标识归属。比如工资方程里加一个「是否高管」的 D，相当于把高管和非高管分成两条平行线：起薪差 β3，但每多干一年涨的工资一样。若再乘上工龄，就允许两条线斜率不同。
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-title">常见误区：</span>① 含截距时 m 类放 m 个虚拟变量会完全共线，参数根本估不出来（不是有偏）；② 别把「定性因素个数」当成「虚拟变量个数」（入校时间 1 个因素、4 个类别、3 个虚拟变量）；③ 多分类不能直接编码成 1、2、3、4 当连续变量；④ 加法形式假设斜率相同，要检验斜率差异须加交互项；⑤ 异方差、自相关都让 OLS 无偏但非有效，自相关本身不会产生偏误；⑥ 0/1 互换只改变系数符号，不改变显著性和预测值。
+    </div>
+
+    <h3 id="sec-41">4.1 模型诊断与变量选取基础<span class="kp-refs">考点 4.1.1–4.1.6</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>诊断对象</th><th>常用检验</th><th>对 OLS 的影响</th><th>处理思路</th></tr></thead>
+        <tbody>
+          <tr><td><strong>异方差</strong> Var(ui|Xi) 非常数</td><td>White 检验、BP 检验、残差图；White 把 êi² 对 X、X²、交叉项回归</td><td><strong>仍无偏、一致</strong>，但<strong>不再有效（非 BLUE）</strong>，常规标准误与 t/F 失效</td><td>怀特稳健标准误；已知结构用加权最小二乘 WLS；取对数或修正设定</td></tr>
+          <tr><td><strong>一阶自相关</strong> ut=ρut−1+vt</td><td>DW 检验（DW≈2(1−ρ̂)，取值 0–4）、LM 检验</td><td><strong>仍无偏、一致</strong>，但不有效，常规 t/F 失效；<strong>不会仅因自相关而偏误</strong></td><td>科克伦-奥克特迭代、广义差分、Newey–West 稳健标准误</td></tr>
+          <tr><td><strong>残差非正态</strong></td><td>JB 检验：JB=n[S²/6+(K−3)²/24]，原假设为服从正态分布</td><td>不影响无偏性；影响<strong>小样本</strong> t、F 与置信区间的精确性，大样本影响减弱</td><td>大样本可放宽；必要时变换变量或改用稳健/ bootstrap 推断</td></tr>
+          <tr><td><strong>系数不稳定</strong>（结构断点）</td><td>Chow 检验、递归残差、CUSUM 检验</td><td>不同子样本/时期系数不同，直接合并回归会产生设定偏误</td><td>分组回归、引入结构断点虚拟变量与交互项（见 4.6）</td></tr>
+          <tr><td><strong>多重共线性</strong></td><td>相关系数矩阵、VIF=1/(1−Rj²)、容忍度 TOL</td><td>非完全共线时 OLS <strong>仍无偏</strong>，但方差增大、t 变小、置信区间变宽、符号可能反常</td><td>增样本、按理论剔除/合并变量、岭回归；别机械删显著变量</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">DW 与 R̄² 两个必背结论：</span>DW≈2(1−ρ̂)：DW≈2 认为无一阶自相关，趋近 0 为正自相关，趋近 4 为负自相关；局限是<strong>只查一阶</strong>、要求含截距与严格外生解释变量、有不确定区域。R² 随变量增加<strong>只增不减</strong>，比较嵌套模型要看调整后的 R̄²=1−(1−R²)(n−1)/(n−k−1)；只有新变量 |t|&gt;1 时 R̄² 才上升。
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-title">四组「互不替代」：</span>① 残差正态 ≠ 无异方差；② 系数稳定 ≠ 残差正态；③ 自相关 ≠ 有偏；④ R² 高 ≠ 模型好（还要看 t/F、系数符号、经济意义与残差诊断）。变量选取遵循<strong>理论因果、避免严重共线、兼顾简洁与解释力</strong>，不是「所有能拿到的变量都放进去」。
+    </div>
+
+    <h3 id="sec-42">4.2 虚拟变量的概念、取值与作用<span class="kp-refs">考点 4.2.1–4.2.4</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>项目</th><th>内容</th></tr></thead>
+        <tbody>
+          <tr><td><strong>定义与别名</strong></td><td>人工构造、取值为 <strong>0 和 1</strong>、代表属性（定性）因素的变量，常用 D 表示；又称<strong>二元变量、哑元变量、属性变量、双值变量</strong>。</td></tr>
+          <tr><td><strong>取值原则</strong></td><td>1 表示具备该属性（比较组），0 表示不具备（基础类别/基准组/否定类型）。多类别用<strong>多个 0–1 虚拟变量</strong>表示，不能把单个变量取 1、2、3、4——那会人为强加类别间等距与大小关系（课件 P25 提问）。</td></tr>
+          <tr><td><strong>基准组与 0/1 互换</strong></td><td>0 对应的类别是基准组，其他系数都解释为相对基准组的平均差额；基准组选择任意。互换 0/1 相当于 D′=1−D，系数变号、t 值绝对值不变，<strong>显著性检验与预测值都不变</strong>。</td></tr>
+          <tr><td><strong>三类虚拟变量模型</strong>（课件 P16）</td><td>①解释变量只含虚拟变量（检验组间均值差异）；②定量与虚拟变量混合（最常见）；③被解释变量本身为虚拟变量（0–1 因变量，用 Logit/Probit 等）。</td></tr>
+          <tr><td><strong>估计与检验</strong></td><td>在单方程中作解释变量时，它就是普通 0/1 数值变量，<strong>可直接用 OLS</strong>，系数估计、标准误与 t 检验方法与定量变量完全相同；也可作被解释变量。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-idea">
+      <span class="callout-title">课件四大作用（P28）：</span>①<strong>属性因素代表</strong>（性别、所有制、城乡、学历）；②<strong>非精确计量的数量因素代表</strong>（文化程度、管理者素质）；③<strong>偶然/政策因素代表</strong>（战争、金融危机、改革前后、疫情）；④<strong>季节/月份</strong>与<strong>分段回归</strong>、结构差异比较、交互效应分析。课件 P5–8「房地产投资与教育」论文用 Highschool（是否完成高中）等 0–1 变量做被解释变量，用 postCohort 做队列虚拟变量，构造出生队列双重差分模型。
+    </div>
+    <p class="note-line"><strong>课件 P17 的总结：</strong>「虚拟变量是定性到定量的桥梁，0/1 的哲学是不测量大小、只标识归属」；几何上它先带来一次<strong>截距移动</strong>，与连续变量交互后才带来<strong>斜率旋转</strong>。</p>
+
+    <h3 id="sec-43">4.3 设置个数与虚拟变量陷阱<span class="kp-refs">考点 4.3.1–4.3.4</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>情形</th><th>虚拟变量个数</th><th>例子</th></tr></thead>
+        <tbody>
+          <tr><td><strong>含截距项</strong>，某因素 m 个互斥类别</td><td><strong>m − 1 个</strong>（留 1 类作基准组）</td><td>城乡 2 类→1 个；学历 3 类→2 个；季节 4 类→3 个</td></tr>
+          <tr><td><strong>不含截距项</strong>，某因素 m 个类别</td><td><strong>m 个</strong></td><td>无截距时用 m 个虚拟变量直接表示各类别水平</td></tr>
+          <tr><td><strong>多个定性因素同时引入</strong>（含截距）</td><td>各因素分别 <strong>mi − 1 个</strong>后相加</td><td>季节 4 类（3 个）+ 城乡 2 类（1 个）= <strong>4 个</strong>（Q15）</td></tr>
+          <tr><td><strong>含截距却放 m 个</strong></td><td>D1+…+Dm≡1 与截距列完全重合 → <strong>虚拟变量陷阱</strong></td><td>4 季放 4 个（Q5）、学历 3 类放 3 个（Q28）、城乡放 2 个（Q17）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-title">陷阱的真相：</span>本质是<strong>信息冗余导致完全多重共线性</strong>，X′X 奇异、参数<strong>无法唯一估计</strong>（不是有偏、不是非一致，更不是 BLUE）。软件会报 <strong>Near singular matrix error: Regressors may be perfectly collinear</strong>（课件 P19）。避免方法二选一：①<strong>保留截距，只放 m−1 个</strong>（留基准组）；②<strong>放 m 个，去掉截距</strong>。
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">课件古扎拉蒂周收入案例（P19–23）：</span>性别 D1（男）、D2（女）同时入模触发报错；只留 D1（以女性为基准组）后估计出 LnWI=3.6171+0.0328Age−0.6158D1，t(D1)=−4.218，说明控制年龄后男性周收入显著低 0.6158（对数点）。再加入教育程度 4 类时，只能设 D2（初等）、D3（中等）、D4（高等）3 个，以「初等教育以下」为基准组。
+    </div>
+    <div class="callout callout-idea">
+      <span class="callout-title">Q38 口径注明：</span>m 个二分类定性因素、含截距时各放 1 个共 m 个（A 对）；不含截距时题库按「每个因素两类各设 1 个 = 2m」命题（C 对）。严格从避免完全共线性出发，不含截距只需 m+1 个即可识别，两套口径并存，考试按授课口径作答并留意语境。
+    </div>
+
+    <h3 id="sec-44">4.4 加法形式与截距差异<span class="kp-refs">考点 4.4.1–4.4.2</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>组别</th><th>回归方程</th><th>系数含义</th></tr></thead>
+        <tbody>
+          <tr><td><strong>基准组 D=0</strong></td><td>E(Y | X, D=0) = β0 + β1X</td><td>截距 β0，斜率 β1</td></tr>
+          <tr><td><strong>对比组 D=1</strong></td><td>E(Y | X, D=1) = (β0+β2) + β1X</td><td>截距 β0+β2，斜率仍为 β1</td></tr>
+          <tr><td><strong>β2 的含义</strong></td><td>控制 X 后两组 Y 的平均水平差（<strong>截距差</strong>）</td><td>对 β2 做 t 检验（H0：β2=0）判断有无水平差异</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">加法形式 = 平行回归：</span>只放 D 不动斜率，隐含假设「其他变量不变时，X 对 Y 的边际影响在两组相同」。如 Q22 的 Ŷ=120.55+0.56X+86.72D，非城镇为 120.55+0.56X，城镇为 <strong>207.27+0.56X</strong>（120.55+86.72），两组斜率都是 0.56、截距差 86.72。课件 P14 高管工资模型 Salary=β1+β2Lengem+β3D+μ 同理。
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>两方程结构比较</th><th>截距关系</th><th>斜率关系</th><th>几何形态</th></tr></thead>
+        <tbody>
+          <tr><td><strong>重合回归</strong></td><td>α0 = β0</td><td>α1 = β1</td><td>同一条直线，无差异（β2=0）</td></tr>
+          <tr><td><strong>共点回归</strong></td><td>α0 = β0</td><td>α1 ≠ β1</td><td>在 X=0 处出发，角度不同</td></tr>
+          <tr><td><strong>平行回归</strong></td><td>α0 ≠ β0</td><td>α1 = β1</td><td>平行线，仅上下平移</td></tr>
+          <tr><td><strong>相异回归</strong></td><td>α0 ≠ β0</td><td>α1 ≠ β1</td><td>截距、斜率均不同</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-45">4.5 乘法形式、交互效应与混合形式<span class="kp-refs">考点 4.5.1–4.5.5</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>进入方式（课件 P43）</th><th>模型形式</th><th>捕捉的差异</th></tr></thead>
+        <tbody>
+          <tr><td><strong>加法形式</strong></td><td>Y = β0 + β1X + β2D + μ</td><td>只改变<strong>截距</strong>（水平跳跃，线平移）</td></tr>
+          <tr><td><strong>乘法形式</strong></td><td>Y = β0 + β1X + β3(D·X) + μ</td><td>改变<strong>斜率</strong>（边际效应随组别变化，线旋转）</td></tr>
+          <tr><td><strong>混合形式</strong></td><td>Y = β0 + β1X + β2D + β3(D·X) + μ</td><td><strong>截距与斜率同时变动</strong>（既平移又旋转）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>混合形式系数</th><th>经济含义</th><th>检验</th></tr></thead>
+        <tbody>
+          <tr><td><strong>β0、β1</strong></td><td>基准组（D=0）的截距与斜率</td><td>常规 t 检验</td></tr>
+          <tr><td><strong>β2</strong></td><td>对比组与基准组的<strong>截距差异</strong></td><td>H0：β2=0 的 t 检验</td></tr>
+          <tr><td><strong>β3</strong></td><td>对比组与基准组的<strong>斜率差异</strong>（X 边际效应之差）</td><td>H0：β3=0 的 t 检验</td></tr>
+          <tr><td><strong>D=1 方程</strong></td><td>E(Y|X,D=1) = (β0+β2) + (β1+β3)X</td><td>对比组 X 的边际效应为 β1+β3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">双虚拟变量交互模型（Q30、Q41）：</span>Y=β0+β1X+β2D2+β3D3+β4(D2·D3)+μ 中，D2、D3 及其乘积都是 0/1 变量、未与 X 相乘，所以 <strong>β2~β4 全部只反映截距差异</strong>。以 D2=0、D3=0 为基准：β2 是「D3=0 时」D2 的差额，β3 是「D2=0 时」D3 的差额，β4 是两者同时发生的<strong>额外交互效应</strong>；「D2=1 且 D3=1」相对基准的总差额是 <strong>β2+β3+β4</strong>，不是 β4。
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-title">建模规范与原题注明：</span>引入交互项 X·D 时<strong>通常要保留主效应 X 与 D</strong>（层次原则），因此 D=1 组的截距也会变，不能笼统说「乘法形式不改变截距」。Q43 选项 C 写「β4 和 β3 均统计显著」，而模型 2 的斜率交互项系数是 β4、β5（β3 是加法项），疑似笔误；原题答案与解析保留并注明。
+    </div>
+
+    <h3 id="sec-46">4.6 分段回归与结构变化<span class="kp-refs">考点 4.6.1–4.6.3</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>类型</th><th>模型形式</th><th>关键性质</th></tr></thead>
+        <tbody>
+          <tr><td><strong>K 段分段回归</strong></td><td>按区间设虚拟变量区分各段</td><td>需 <strong>K−1 个</strong>虚拟变量；可直接用 OLS；可只变截距、只变斜率或都变</td></tr>
+          <tr><td><strong>连续节点模型</strong></td><td>Yi = β0 + β1Xi + β2(Xi−X*)Di + μi（Xi&gt;X* 时 Di=1）</td><td>两线在 Xi=X* 处<strong>连续</strong>（均为 β0+β1X*），斜率相差 β2，外推截距相差 −β2X*</td></tr>
+          <tr><td><strong>政策/结构断点</strong></td><td>Price = β0 + β1Dpolicy + β2Time + β3(Dpolicy×Time) + μ</td><td>β0 政策前基础水平；β1 瞬间跳跃（截距变化）；β3 趋势改变（斜率变化）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-idea">
+      <span class="callout-title">课件案例 1 · 季节调整（P31–35）：</span>城镇居民人均交通通信消费支出 Y 对可支配收入 X，设 D1/D2/D3 为第 1/2/3 季度虚拟变量、<strong>第 4 季度为基准组</strong>，估计得 Ŷ=310.5545+0.065X−198.0519D1−113.5578D2−110.2679D3；加入季节虚拟变量后 R² 由 <strong>0.6500 升至 0.8824</strong>、回归标准误由 87.18 降至 52.66，系数即各季度相对第 4 季度的平均级差。
+    </div>
+    <div class="callout callout-idea">
+      <span class="callout-title">课件案例 2 · 移动电话用户结构断点（P38–39）：</span>Yt=α0+α1t+β1D1+β2(t·D1)+μt，D1=1 表示 2000 年 12 月以后。估计结果：断点前（D1=0）Ŷt=1996.9+210.5257t，断点后（D1=1）Ŷt=−3533.812+502.6823t，即每月平均新增用户由 <strong>210.5257 万户</strong>跃升为 <strong>502.6823 万户</strong>（=210.5257+292.1566），R²=0.999792。这就是「β1 捕瞬时跳跃、β2 捕斜率变化」的活教材。
+    </div>
+
+    <h3 id="sec-47">4.7 应用分析：分组交互模型<span class="kp-refs">考点 4.7.1–4.7.1</span></h3>
+    <div class="callout callout-key">
+      <span class="callout-title">Q63 三步解题模板：</span>模型 Profit̂=5.0+0.8RD+1.2West−0.3(RD×West)，括号内标准误 (0.5)(0.1)(0.7)(0.15)。
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>步骤</th><th>计算与结论</th></tr></thead>
+        <tbody>
+          <tr><td><strong>① 分两组写方程</strong></td><td>东部（West=0）：Profit̂=5.0+0.8RD；西部（West=1）：Profit̂=(5.0+1.2)+(0.8−0.3)RD=<strong>6.2+0.5RD</strong></td></tr>
+          <tr><td><strong>② 检验斜率无差异</strong></td><td>H0：β3=0，t=−0.3/0.15=<strong>−2.0</strong>；|t|=2.0&lt;2.58（1% 临界值）→ 1% 水平<strong>不拒绝 H0</strong>；若放宽到 5%（约 1.96）则显著，结论对显著性水平敏感</td></tr>
+          <tr><td><strong>③ 结论辨析</strong></td><td>不同意「西部应减少研发投入」：β3&lt;0 只说明西部边际回报比东部<strong>低 0.3</strong>，西部自身边际效应 0.8−0.3=<strong>0.5&gt;0</strong> 仍为正；混淆了「回报较低」与「回报为负」</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="formulas" class="section-card section-wide">
+    <div class="section-head-row">
+      <h2><span class="sec-num">02</span>公式速查 · 计算模板</h2>
+      <button type="button" class="btn-mask" id="btnMaskToggle">遮盖速查自测</button>
+    </div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">交互提示</span>
+      <span>开启「遮盖速查自测」后，单击表格中模糊的单元格即可逐个揭晓核对。</span>
+    </div>
+    <div class="mask-status">已开启遮盖模式：单击模糊单元格揭晓核对。</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>公式名</th><th>表达式</th><th>怎么用 / 条件</th></tr></thead>
+        <tbody>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">m−1 法则（含截距）</span></td>
+            <td class="col-formula"><span class="m">m 类 → m−1 个虚拟变量</span></td>
+            <td class="col-alt"><span class="m">无截距 → m 个；多因素分别 mi−1 后相加</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">虚拟变量陷阱条件</span></td>
+            <td class="col-formula"><span class="m">D1+D2+…+Dm ≡ 1（与截距列共线）</span></td>
+            <td class="col-alt"><span class="m">X′X 奇异、参数无法估计；留基准组或去截距</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">加法形式（截距差）</span></td>
+            <td class="col-formula"><span class="m">Y = β0 + β1X + β2D + μ</span></td>
+            <td class="col-alt"><span class="m">D=1： (β0+β2)+β1X；β2 为截距差，斜率相同</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">混合形式（截距+斜率差）</span></td>
+            <td class="col-formula"><span class="m">Y = β0 + β1X + β2D + β3(X·D) + μ</span></td>
+            <td class="col-alt"><span class="m">D=1： (β0+β2)+(β1+β3)X；β2 截距差，β3 斜率差</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">双虚拟变量交互模型</span></td>
+            <td class="col-formula"><span class="m">Y = β0+β1X+β2D2+β3D3+β4(D2·D3)+μ</span></td>
+            <td class="col-alt"><span class="m">β2~β4 均为截距差；两组同时发生总差 = β2+β3+β4</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">连续节点分段模型</span></td>
+            <td class="col-formula"><span class="m">Y = β0 + β1X + β2(X−X*)D + μ</span></td>
+            <td class="col-alt"><span class="m">节点 X* 处连续；两线斜率差 β2，可 OLS</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">政策评估 / 中断时间序列</span></td>
+            <td class="col-formula"><span class="m">Y = β0 + β1D + β2Time + β3(D×Time) + μ</span></td>
+            <td class="col-alt"><span class="m">β0 政策前基础，β1 瞬时跳跃，β3 趋势斜率变化</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">JB 正态性统计量</span></td>
+            <td class="col-formula"><span class="m">JB = n[S²/6 + (K−3)²/24]</span></td>
+            <td class="col-alt"><span class="m">S 偏度、K 峰度；H0：残差正态，正态时 S=0、K=3</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">DW 统计量</span></td>
+            <td class="col-formula"><span class="m">DW = Σ(et−et−1)² / Σet² ≈ 2(1−ρ̂)</span></td>
+            <td class="col-alt"><span class="m">取值 0–4；≈2 无一阶自相关，趋 0 正、趋 4 负</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">调整后可决系数 R̄²</span></td>
+            <td class="col-formula"><span class="m">R̄² = 1 − (1−R²)(n−1)/(n−k−1)</span></td>
+            <td class="col-alt"><span class="m">新增变量 |t|&gt;1 时上升、|t|&lt;1 时下降；比较嵌套模型</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">White 辅助回归</span></td>
+            <td class="col-formula"><span class="m">êi² = α0 + ΣαjXji + ΣγjXji² + ΣδjlXjiXli + vi</span></td>
+            <td class="col-alt"><span class="m">辅助回归显著 → 存在异方差；稳健标准误或 WLS 修正</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">0/1 互换的影响</span></td>
+            <td class="col-formula"><span class="m">D′ = 1−D ⇒ β̂2′ = −β̂2，β̂0′ = β̂0+β̂2</span></td>
+            <td class="col-alt"><span class="m">|t| 不变、显著性不变、预测值不变，仅系数符号与基准解释改变</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="practice" class="section-card">
+    <h2><span class="sec-num">03</span>高频易错自测</h2>
+    <div class="q-card">
+      <div class="q-head"><span>易错 1</span><span class="badge badge-scene">单选 · Q5/Q28</span></div>
+      <p class="q-stem">季节 4 类放进含截距模型时引入 4 个虚拟变量，后果是什么？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：参数无法估计（完全多重共线性 / 虚拟变量陷阱）</div>
+        <div>4 个虚拟变量之和恒等于 1，与截距列完全重合，X′X 不可逆，软件报 Near singular matrix error。注意不是「有偏」或「非一致」，而是估计量根本不存在；含截距只应放 3 个，留 1 个基准季。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 2</span><span class="badge badge-scene">单选 · Q6</span></div>
+      <p class="q-stem">消费模型用 D1、D2、D3 表示大二、大三、大四，题目问「考虑了几个定性因素的影响」。</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：1 个定性因素（不是 3 个）</div>
+        <div>「入校时间」是唯一的定性因素，4 个学年是它的 4 个类别，用 3 个虚拟变量、以大一为基准组表示。问「因素个数」答 1，问「虚拟变量个数」才答 3。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 3</span><span class="badge badge-scene">单选 · Q15/Q21</span></div>
+      <p class="q-stem">同时考虑季节因素与城乡差异，含截距模型共需几个虚拟变量？只考虑季节呢？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：4 个；只考虑季节需 3 个</div>
+        <div>各因素分别按 mi−1 再相加：季节 4−1=3，城乡 2−1=1，合计 4 个。只考虑季节时 3 个（Q21 选 C），Q5 故意引入 4 个正是陷阱。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 4</span><span class="badge badge-scene">单选 · Q22</span></div>
+      <p class="q-stem">Ŷ=120.55+0.56X+86.72D（D=1 城镇），城镇家庭消费函数是什么？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：Ŷ=207.27+0.56X</div>
+        <div>D=1 时代入得截距 120.55+86.72=207.27，斜率仍是 0.56。常见错误是把 86.72 加到斜率上（得 87.28X），那是把「截距差」误当「斜率差」。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 5</span><span class="badge badge-scene">单选 · Q10/Q18</span></div>
+      <p class="q-stem">Yi=β0+β1Di+μi，D=1 为男、0 为女，β1 表示什么？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：男、女高级工程师的平均年薪差额</div>
+        <div>β0 是女工程师（基准组）平均年薪，β0+β1 才是男工程师平均年薪，β1 是两者之差。说「β1 表示男工程师平均年薪」是错的（Q10 选 B）。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 6</span><span class="badge badge-scene">单选 · Q11/Q42</span></div>
+      <p class="q-stem">β2=0 时南北方消费函数称为什么？α0=β0、α1≠β1 又称为什么？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：重合回归；共点回归</div>
+        <div>截距、斜率都相同是重合回归；截距相同、斜率不同是共点回归；截距不同、斜率相同是平行回归；两者都不同是相异回归。四术语别记混。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 7</span><span class="badge badge-scene">多选 · Q30/Q41</span></div>
+      <p class="q-stem">Y=β0+β1X+β2D2+β3D3+β4(D2·D3)+μ 中，β4 是「城镇男性与非城镇女性的总差额」吗？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：不是；总差额为 β2+β3+β4</div>
+        <div>β2 是「D3=0 时」城乡差，β3 是「D2=0 时」性别差，β4 是两者同时发生的额外交互效应。由于 D2、D3、D2D3 都没乘 X，β2~β4 都只改变截距、不改变斜率。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 8</span><span class="badge badge-scene">多选 · Q44</span></div>
+      <p class="q-stem">Yi=β0+β1Xi+β2(Xi−X*)Di+μi 的两条分段线在节点 Xi=X* 处是否断开？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：不断开，节点处连续，只有斜率改变</div>
+        <div>代入 Xi=X*：D=0 与 D=1 都给出 β0+β1X*（因为 Xi−X*=0），所以两段在节点连续；D=1 斜率为 β1+β2，两段斜率差 β2，外推截距差 −β2X*，可直接 OLS 估计。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 9</span><span class="badge badge-scene">判断 · Q61</span></div>
+      <p class="q-stem">把虚拟变量的 0 和 1 互换，会影响系数估计、显著性检验和预测值吗？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：只改系数符号，不改显著性与预测值</div>
+        <div>令 D′=1−D，则 β̂2′=−β̂2、β̂0′=β̂0+β̂2，标准误不变、t 值仅变号而绝对值不变，代入后两组拟合值与残差完全一样，所以 R²、显著性、预测都不变（本题判断为「对」）。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 10</span><span class="badge badge-scene">应用 · Q63</span></div>
+      <p class="q-stem">交互项系数 β3=−0.3 显著为负，能得出「西部地区企业应减少研发投入」吗？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：不能</div>
+        <div>西部自身边际效应为 β1+β3=0.8−0.3=0.5&gt;0，增加研发仍提高利润率；β3&lt;0 只表示比东部的边际回报低 0.3。别把「回报较低」当成「回报为负」；另外 1% 水平 t=−2.0 未超过 2.58，差异本身在 1% 水平也不显著。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 11</span><span class="badge badge-scene">诊断 · Q23/Q66</span></div>
+      <p class="q-stem">异方差和自相关会使 OLS 估计量有偏吗？DW≈2 说明什么？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：都不会使 OLS 有偏；DW≈2 说明无一阶自相关</div>
+        <div>异方差与自相关只破坏有效性（不再是 BLUE）并使常规 t、F 检验失效，OLS 仍无偏、一致；「自相关导致偏误」是常见错误说法。DW≈2(1−ρ̂)，≈2 对应 ρ̂≈0。</div>
+      </div></details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 12</span><span class="badge badge-scene">多选 · Q38/Q43</span></div>
+      <p class="q-stem">Q38 不含截距时虚拟变量个数，与 Q43「β4 和 β3 显著」该如何看待？</p>
+      <details class="ans-box"><summary>点击核对答案与解析</summary><div class="ans-body">
+        <div class="ans-pill">答案：按题库口径 AC；Q43 疑似笔误（β3 应为 β5）</div>
+        <div>Q38 题库按「每个二分类因素两类各设 1 个 = 2m」命题（含截距为 m 个）；严格从避免完全共线性出发，不含截距只需 m+1 个即可识别，已在 4.3 与解析中注明。Q43 模型 2 的斜率交互项系数是 β4、β5，选项 C 写 β4 和 β3 属疑似笔误，保留原题并注明。</div>
+      </div></details>
+    </div>
+  </section>
+
+  <footer class="cf-sig-footer">
+    <div class="cf-footer-copy">口径说明：本页题库依据《计量经济学-4 虚拟变量回归题库》共 73 题（原始分节：单选 22 / 多选 22 / 填空 5 / 判断 13 / 应用分析 2 / 简答 9）。填空题、应用分析与简答在刷题系统中统一归入「简答」自评，故页面题型分布为 单选 22 / 多选 22 / 判断 13 / 简答 16；本套题目无残缺选项，但含跨章诊断检验题（异方差、自相关、正态性、系数稳定性），按题库原顺序保留、不重排题号。清洗说明：① 32 处 \_ 转义与 4 处 \* 转义已清理；② Q45 的 A/B/C 备选项排入题干以避免解析器并入最后一个选项，题意不变。两处口径/疑似笔误保留原题并注明：③ Q38 不含截距时 m 个二分类因素，题库按 2m 个命题，严格避免完全共线只需 m+1 个；④ Q43 选项 C 的「β4 和 β3 均统计显著」疑似应为「β4 和 β5」。知识点与讲解对照《g 计量经济学知识点笔记》第四章、教师课件《第4章 虚拟变量》（蔡玉兰，44 页扫描版，OCR 识别并核对原图 P19/P31/P34/P39）校准，融入高管工资、古扎拉蒂周收入、季节调整、移动电话结构断点等课件案例。考点体系共 7 个模块 25 个考点，与 73 题双向不重不漏（索引见 sample_data/ch04_kp_index.md）。练习进度保存在本机浏览器。</div>
+    <span class="cf-sig cf-sig-colophon" data-wf-sig="author">— 我的学习站</span>
+  </footer>
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 4 章 · 全量题库（共 73 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 73</strong></span>
+          <button type="button" class="qb-ov-btn" id="qbOverviewBtn" aria-haspopup="dialog" aria-expanded="false">刷题总览</button>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+    <div id="qbList"></div>
+  </div>
+  <button type="button" class="qb-ov-fab" id="qbOverviewFab" aria-haspopup="dialog" aria-expanded="false" aria-label="打开刷题总览">
+    <span class="qb-ov-fab-ico" aria-hidden="true">▦</span>
+    <span class="qb-ov-fab-txt"><span class="qb-ov-fab-main">刷题总览</span><span class="qb-ov-fab-sub" id="qbOvFabSub">已做 0 / 73</span></span>
+  </button>
+  <div class="qb-ov-mask" id="qbOverviewMask" hidden>
+    <div class="qb-ov-card" role="dialog" aria-modal="true" aria-labelledby="qbOverviewTitle">
+      <div class="qb-ov-head">
+        <div>
+          <h3 id="qbOverviewTitle">第 4 章 · 刷题总览</h3>
+          <div class="qb-ov-sub" id="qbOverviewSub">共 73 题</div>
+        </div>
+        <button type="button" class="qb-ov-close" id="qbOverviewClose" aria-label="关闭刷题总览">×</button>
+      </div>
+      <div class="qb-ov-stats" id="qbOverviewStats"></div>
+      <div class="qb-ov-bar" aria-hidden="true"><i class="ok" id="qbOvBarOk"></i><i class="bad" id="qbOvBarBad"></i></div>
+      <div class="qb-ov-legend">
+        <span><i class="qb-ov-dot ok"></i>答对</span>
+        <span><i class="qb-ov-dot bad"></i>答错 / 待二刷</span>
+        <span><i class="qb-ov-dot todo"></i>未做</span>
+        <span><i class="qb-ov-dot flag"></i>已标记待二刷</span>
+        <span><i class="qb-ov-dot cur"></i>当前题目</span>
+        <span class="qb-ov-legend-tip">点题号跳到对应题目</span>
+      </div>
+      <div class="qb-ov-body" id="qbOverviewBody"></div>
+    </div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function () {
+  const sec = document.getElementById("formulas");
+  const btn = document.getElementById("btnMaskToggle");
+  if (!btn || !sec) return;
+  btn.addEventListener("click", () => {
+    const on = sec.classList.toggle("mask-on");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "退出遮盖模式" : "遮盖速查自测";
+    if (!on) sec.querySelectorAll("td.revealed").forEach(td => td.classList.remove("revealed"));
+  });
+  sec.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", (e) => {
+      if (!sec.classList.contains("mask-on")) return;
+      const cell = e.target.closest("td.col-formula, td.col-alt");
+      if (cell) cell.classList.toggle("revealed");
+    });
+  });
+})();
+</script>
+
+<div class="wf-kbd-pop" id="wfKbdPop" data-wf-ux="kbd-help">
+  <div class="wf-kbd-pop-title"><span>题库快捷键</span><button type="button" class="wf-kbd-pop-close" id="wfKbdClose">ESC</button></div>
+  <div class="wf-kbd-row"><span>选择选项（判断 1/A=对，2/B=错）</span><span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd></span></div>
+  <div class="wf-kbd-row"><span>展开 / 收起当前题解析</span><span><kbd>Space</kbd></span></div>
+  <div class="wf-kbd-row"><span>提交多选 / 跳至下一题</span><span><kbd>Enter</kbd></span></div>
+  <div class="wf-kbd-row"><span>上一题 / 下一题</span><span><kbd>K</kbd>/<kbd>J</kbd> · <kbd>↑</kbd>/<kbd>↓</kbd></span></div>
+  <div class="wf-kbd-row"><span>开关此帮助</span><span><kbd>?</kbd></span></div>
+</div>
+<script data-wf-ux="kbd">
+(function () {
+  var listEl = document.getElementById("qbList");
+  var popEl = document.getElementById("wfKbdPop");
+  var closeBtn = document.getElementById("wfKbdClose");
+  if (!listEl) return;
+
+  var focusedId = null;
+
+  function getCards() { return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card")); }
+  function applyFocus(scroll) {
+    var cards = getCards();
+    if (!cards.length) return null;
+    var target = focusedId ? cards.find(function (c) { return c.id === focusedId; }) : null;
+    if (!target) { target = cards[0]; focusedId = target.id; }
+    cards.forEach(function (c) { c.classList.toggle("wf-kbd-focus", c === target); });
+    if (scroll) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    return target;
+  }
+  function stepFocus(delta) {
+    var cards = getCards();
+    if (!cards.length) return;
+    var idx = cards.findIndex(function (c) { return c.id === focusedId; });
+    idx = idx === -1 ? 0 : Math.max(0, Math.min(cards.length - 1, idx + delta));
+    focusedId = cards[idx].id;
+    applyFocus(true);
+  }
+
+  listEl.addEventListener("pointerdown", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (!card) return;
+    focusedId = card.id;
+    applyFocus(false);
+  });
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () {
+      if (document.body.classList.contains("mode-qb")) applyFocus(false);
+    }).observe(listEl, { childList: true });
+  }
+  if (closeBtn && popEl) closeBtn.addEventListener("click", function () { popEl.classList.remove("open"); });
+
+  window.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("mode-qb")) return;
+    var act = document.activeElement;
+    var tag = act && act.tagName ? act.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (act && act.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape") { if (popEl && popEl.classList.contains("open")) { popEl.classList.remove("open"); e.preventDefault(); } return; }
+    if (e.key === "?") { if (popEl) { e.preventDefault(); popEl.classList.toggle("open"); } return; }
+
+    var card = applyFocus(false);
+    if (!card) return;
+    var k = e.key.toLowerCase();
+    if (k === "j" || e.key === "ArrowDown") { e.preventDefault(); stepFocus(1); return; }
+    if (k === "k" || e.key === "ArrowUp") { e.preventDefault(); stepFocus(-1); return; }
+    if (e.key === " ") {
+      e.preventDefault();
+      var subj = card.querySelector("[data-toggle-subj]");
+      if (subj) subj.click();
+      else { var fb = card.querySelector(".qb-feedback"); if (fb) fb.classList.toggle("show"); }
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var mBtn = card.querySelector("[data-submit-multi]");
+      if (mBtn && card.querySelector(".qb-opt.selected")) mBtn.click();
+      else stepFocus(1);
+      return;
+    }
+    var numMap = { "1": "A", "2": "B", "3": "C", "4": "D" };
+    var letter = numMap[k] || (["a", "b", "c", "d"].indexOf(k) !== -1 ? k.toUpperCase() : null);
+    if (letter) {
+      var opts = Array.prototype.slice.call(card.querySelectorAll(".qb-opt:not(:disabled)"));
+      if (!opts.length) return;
+      var target = opts.length === 2
+        ? (letter === "A" ? opts.find(function (b) { return /对|正确/.test(b.textContent); }) || opts[0] : (letter === "B" ? opts.find(function (b) { return /错|错误/.test(b.textContent); }) || opts[1] : null))
+        : opts.find(function (b) { return b.dataset.opt === letter; }) || null;
+      if (target) { e.preventDefault(); target.click(); }
+    }
+  });
+})();
+</script>
+<script data-wf-pwa="sw">
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });
+}
+</script>
+
+
+
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 4;
+  const QB_STORAGE_KEY = "warmfolio_qb_ch4";
+  const QB_REV_TAGS = 0;
+  const QB_DATA = [{"id": 1, "type": "单选", "stem": "在多元线性回归模型中，若随机误差项存在异方差，则普通最小二乘估计量（ ）。", "options": {"A": "仍是无偏且有效的", "B": "仍是无偏的，但不再是有效的", "C": "是有偏的，但仍是有效的", "D": "既是有偏的，也是无效的"}, "answer": "B", "analysis": "选项 B 对：异方差只破坏同方差假定，OLS 估计量仍线性、无偏、一致，但不再满足最小方差（不是 BLUE），且常规标准误与 t、F 检验失效。选项 A 错在「有效」；C 错在「有偏」；D 两处都错。修正可用怀特稳健标准误或加权最小二乘（WLS）。", "is_revised": false, "kp": {"code": "4.1.1", "title": "异方差的后果与修正"}}, {"id": 2, "type": "单选", "stem": "在比较两个嵌套线性回归模型时，若希望同时考虑拟合优度与模型复杂度，较合适的准则通常是（ ）。", "options": {"A": "R²", "B": "调整后的R²", "C": "残差平方和", "D": "回归平方和"}, "answer": "B", "analysis": "选项 B 对：调整后的可决系数 R̄²=1−(1−R²)(n−1)/(n−k−1) 对新增解释变量用自由度扣分，兼顾拟合优度与模型复杂度，适合比较变量个数不同的嵌套模型。A（R²）随变量增加只增不减，C（RSS）与 D（ESS）受样本量、量纲与变量数影响，都不能直接权衡复杂度。", "is_revised": false, "kp": {"code": "4.1.5", "title": "变量选取、多重共线性与模型选择准则"}}, {"id": 3, "type": "单选", "stem": "检验回归模型残差是否服从正态分布时，下列方法中最常用的是（ ）。", "options": {"A": "White检验", "B": "DW检验", "C": "JB检验", "D": "Chow检验"}, "answer": "C", "analysis": "选项 C 对：JB（Jarque–Bera）检验同时利用样本偏度 S 与峰度 K，构造 JB=n[S²/6+(K−3)²/24]，原假设为残差服从正态分布，是大样本最常用的正态性检验。A（White）检验异方差，B（DW）检验一阶自相关，D（Chow）检验结构变动/系数稳定性。", "is_revised": false, "kp": {"code": "4.1.3", "title": "残差正态性检验与 JB 统计量"}}, {"id": 4, "type": "单选", "stem": "若随机误差项存在一阶自相关，且自相关系数ρ>0，则常用的DW统计量取值最可能接近（ ）。", "options": {"A": "4", "B": "2", "C": "0", "D": "-2"}, "answer": "C", "analysis": "选项 C 对：一阶自相关下 DW≈2(1−ρ)。ρ>0 时 DW<2，ρ 越接近 1，DW 越接近 0，故最可能接近 0。A 的 4 对应 ρ≈−1（负自相关）；B 的 2 对应 ρ=0（无自相关）；D 的 −2 根本不在 DW 的取值区间 [0,4] 内。", "is_revised": false, "kp": {"code": "4.1.2", "title": "自相关与 DW 检验"}}, {"id": 5, "type": "单选", "stem": "对于模型Yi=β0+β1Xi+μi，为了考虑季节因素的影响，引入4个虚拟变量，那么模型()。", "options": {"A": "参数将无法估计", "B": "参数估计量为有偏估计量", "C": "参数估计量为非一致估计量", "D": "参数估计量为无偏有效估计量"}, "answer": "A", "analysis": "选项 A 对：模型含截距，季节 4 个类别只需引入 3 个虚拟变量（留 1 个基准季）；若引入 4 个，则 D1+D2+D3+D4≡1 与截距列完全重合，造成完全多重共线性，X′X 不可逆、参数无法唯一估计。B、C 错在「有偏/非一致」——此时是估计量根本不存在，不是有偏；D 错在「无偏有效」。", "is_revised": false, "kp": {"code": "4.3.3", "title": "虚拟变量陷阱的成因与后果"}}, {"id": 6, "type": "单选", "stem": "为研究大学生入校时间对消费的影响，设消费模型为Yi=β0+β1D1i+β2D2i+β3D3i+μi，其中Yi是消费，D1=｛1，大二学年；0，其他学年｝，D2=｛1，大三学年；0，其他学年｝，D3=｛1，大四学年；0，其他学年｝。则模型考虑了()个定性因素的影响。", "options": {"A": "1", "B": "2", "C": "3", "D": "4"}, "answer": "A", "analysis": "选项 A 对：题目问的是「定性因素」的个数，不是虚拟变量个数。入校时间是唯一的定性因素，它有大一到大四 4 个类别，故用 D1、D2、D3 共 3 个虚拟变量，以大一为基准组。B、C、D 把虚拟变量个数或类别数误当成定性因素个数。", "is_revised": false, "kp": {"code": "4.3.2", "title": "多因素与季节虚拟变量个数"}}, {"id": 7, "type": "单选", "stem": "当有一个分类变量有3个类别时，应该设置多少个虚拟变量？", "options": {"A": "1个", "B": "2个", "C": "3个", "D": "4个"}, "answer": "B", "analysis": "选项 B 对：含截距时，m 个互斥类别应引入 m−1 个虚拟变量，m=3 → 2 个，留 1 类作基准组。A（1 个）只能区分 2 类；C（3 个）与截距列完全共线，掉入虚拟变量陷阱；D（4 个）无依据。", "is_revised": false, "kp": {"code": "4.3.1", "title": "m−1 法则：含截距与不含截距"}}, {"id": 8, "type": "单选", "stem": "虚拟变量陷阱是指()。", "options": {"A": "模型不可以引入虚拟变量", "B": "模型无法确定引入虚拟变量的个数", "C": "引入虚拟变量会导致模型异方差性", "D": "引入虚拟变量导致模型产生完全多重共线性"}, "answer": "D", "analysis": "选项 D 对：虚拟变量陷阱是指对含截距模型的 m 类定性因素引入了 m 个虚拟变量，使它们的和恒等于 1，与截距列完全线性相关（完全多重共线性），参数无法唯一估计。A 错（模型当然可以引入虚拟变量）；B 错（个数规则明确）；C 错（陷阱是完全共线性，不是异方差）。", "is_revised": false, "kp": {"code": "4.3.3", "title": "虚拟变量陷阱的成因与后果"}}, {"id": 9, "type": "单选", "stem": "虚拟变量在回归模型中的作用主要是什么？", "options": {"A": "表示连续变量的非线性关系", "B": "捕捉分类变量的影响", "C": "减少样本量", "D": "增加模型误差"}, "answer": "B", "analysis": "选项 B 对：虚拟变量是用 0/1 表示性别、城乡、季节等分类（属性）因素，使定性影响可以定量估计。A 是连续变量非线性关系（应用平方项或分段回归）；C（减少样本量）与 D（增加误差）都不是虚拟变量的作用。", "is_revised": false, "kp": {"code": "4.2.2", "title": "虚拟变量的作用与适用对象"}}, {"id": 10, "type": "单选", "stem": "对于模型Yi=β0+β1Di+μi，其中Y是某大型集团的高级工程师年薪，Di=｛1，男高级工程师；0，女高级工程师｝，则对于参数β0、β1的含义，下面解释不正确的是()", "options": {"A": "β0表示女高级工程师的平均年薪", "B": "β1表示男高级工程师的平均年薪", "C": "β0+β1表示男高级工程师的平均年薪", "D": "β1表示男、女高级工程师的平均年薪差额"}, "answer": "B", "analysis": "选项 B 不正确：D=0 为女工程师，故 β0 是女工程师平均年薪（A 对）；β1 是男女年薪差额（D 对）；β0+β1 才是男工程师平均年薪（C 对）。B 把差额 β1 误当成男工程师的平均年薪，所以选 B。", "is_revised": false, "kp": {"code": "4.4.1", "title": "加法形式模型与系数含义"}}, {"id": 11, "type": "单选", "stem": "设消费函数模型为Yi=β0+β1Xi+β2Di+μi，其中Y是消费，X是收入，Di=｛1，北方；0，南方｝，若统计推断检验β2=0成立，则南北方消费函数为()。", "options": {"A": "重合回归", "B": "平行回归", "C": "共点回归", "D": "相异回归"}, "answer": "A", "analysis": "选项 A 对：β2=0 时男、女方消费函数同为 Yi=β0+β1Xi+μi，截距与斜率完全相同，称为重合回归。B（平行回归）对应 β2≠0 而斜率相同；C（共点回归）对应截距相同而斜率不同；D（相异回归）对应截距与斜率均不同。", "is_revised": false, "kp": {"code": "4.4.2", "title": "两组回归方程的结构比较"}}, {"id": 12, "type": "单选", "stem": "虚拟变量通常的取值是什么？", "options": {"A": "任意实数", "B": "0或1", "C": "正整数", "D": "百分比"}, "answer": "B", "analysis": "选项 B 对：虚拟变量通常只取 0 或 1，1 表示具备某属性，0 表示基准组/否定类型。A（任意实数）、C（正整数）、D（百分比）都不符合虚拟变量的定义。", "is_revised": false, "kp": {"code": "4.2.1", "title": "虚拟变量的定义、别名与 0/1 取值原则"}}, {"id": 13, "type": "单选", "stem": "当k元回归模型中不包含截距项时，若想将含有m个互斥类型的定性因素引入模型中，此时应该引入虚拟变量的个数为()。", "options": {"A": "m", "B": "m-1", "C": "m+1", "D": "m-k"}, "answer": "A", "analysis": "选项 A 对：不含截距项时，m 个互斥类别可各设 1 个虚拟变量，共 m 个，此时不存在「虚拟变量之和等于截距列」的共线问题。B（m−1）是含截距时的规则；C、D 均无依据。", "is_revised": false, "kp": {"code": "4.3.1", "title": "m−1 法则：含截距与不含截距"}}, {"id": 14, "type": "单选", "stem": "当k元回归模型中包含截距项，若想将含有m个互斥类型的定性因素引入到模型中，此时应该引入虚拟变量的个数为()。", "options": {"A": "m", "B": "m-1", "C": "m+1", "D": "m-k"}, "answer": "B", "analysis": "选项 B 对：含截距项时，m 个互斥类别只能引入 m−1 个虚拟变量，留 1 类作基准组，否则 D1+…+Dm≡1 与截距列完全共线。A（m 个）会掉入陷阱；C、D 错误。", "is_revised": false, "kp": {"code": "4.3.1", "title": "m−1 法则：含截距与不含截距"}}, {"id": 15, "type": "单选", "stem": "对于模型Yi=β0+β1Xi+μi，若同时考虑季节因素和城乡差异的影响，则需要引入虚拟变量的个数为()。", "options": {"A": "1", "B": "2", "C": "3", "D": "4"}, "answer": "D", "analysis": "选项 D 对：季节因素 4 个类别需 3 个虚拟变量，城乡差异 2 个类别需 1 个虚拟变量，合计 3+1=4 个（前提是模型含截距）。A、B、C 都少算了其中一个因素所需的虚拟变量数。", "is_revised": false, "kp": {"code": "4.3.2", "title": "多因素与季节虚拟变量个数"}}, {"id": 16, "type": "单选", "stem": "在一个研究教育回报率的模型中，若想检验男性和女性的教育回报率是否不同，应该在模型中引入什么？", "options": {"A": "一个代表“女性”的虚拟变量", "B": "教育年限和“女性”虚拟变量的乘积项", "C": "教育年限的平方项", "D": "代表“男性”的虚拟变量"}, "answer": "B", "analysis": "选项 B 对：教育回报率指教育年限的斜率，「男性和女性教育回报率是否不同」就是检验斜率是否随性别变化，须引入交互项 Eduyears×Female，其系数是女性与男性教育回报率之差。A 与 D 只改变截距（起薪水平差异），C 的平方项检验的是边际回报递减，均不能检验性别差异。", "is_revised": false, "kp": {"code": "4.5.2", "title": "乘法形式与交互项的系数含义"}}, {"id": 17, "type": "单选", "stem": "对于模型Yi=β0+β1Xi+μi，为了考虑城乡差异的影响，引入2个虚拟变量，则会产生()。", "options": {"A": "异方差性", "B": "自相关性", "C": "不完全多重共线性", "D": "完全多重共线性"}, "answer": "D", "analysis": "选项 D 对：城乡差异只有 2 个类别，含截距时只需 1 个虚拟变量；引入 2 个时两者之和恒为 1，与截距列完全共线，产生完全多重共线性。A（异方差）、B（自相关）与题意无关；C（不完全共线性）错在「完全」二字。", "is_revised": false, "kp": {"code": "4.3.3", "title": "虚拟变量陷阱的成因与后果"}}, {"id": 18, "type": "单选", "stem": "在回归模型Y=β0+β1X+β2D+ε中，如果D是虚拟变量（取0或1），系数β2的主要经济含义是什么？", "options": {"A": "变量X对Y的边际效应", "B": "组别D=1与组别D=0在Y上的平均水平差异", "C": "变量X与D的交互效应", "D": "模型的随机误差项"}, "answer": "B", "analysis": "选项 B 对：控制 X 后，β2 是 D=1 组与 D=0 组在 Y 上的平均水平差异，即截距差额。A 描述的是 β1（X 的边际效应）；C 描述的是交互项系数；D 是随机误差项 ε。", "is_revised": false, "kp": {"code": "4.4.1", "title": "加法形式模型与系数含义"}}, {"id": 19, "type": "单选", "stem": "虚拟变量()", "options": {"A": "只能代表定量因素", "B": "只能代表定性因素", "C": "不是人工构造的变量", "D": "主要代表定性因素，也可以代表某些非精确计量的定量因素。"}, "answer": "D", "analysis": "选项 D 对：虚拟变量主要代表定性因素，也可代表政策冲击、偶然事件等某些非精确计量的定量因素。A「只能定量」、B「只能定性」都过于绝对；C 错，虚拟变量是研究者人工构造的变量。", "is_revised": false, "kp": {"code": "4.2.2", "title": "虚拟变量的作用与适用对象"}}, {"id": 20, "type": "单选", "stem": "在一个同时包含虚拟变量D本身以及D与连续变量X的交互项(X×D)的模型中，系数分别代表了什么？", "options": {"A": "只有截距差异", "B": "只有斜率差异", "C": "同时包含截距差异和斜率差异", "D": "既无截距差异，也无斜率差异"}, "answer": "C", "analysis": "选项 C 对：同时含虚拟变量 D 本身与交互项 X×D 时，D=0 组方程为 β0+β1X，D=1 组为 (β0+β2)+(β1+β3)X：β2 给出截距差异，β3 给出斜率差异，因此同时包含截距差异与斜率差异。A、B 各漏一半，D 全错。", "is_revised": false, "kp": {"code": "4.5.3", "title": "混合形式：截距与斜率同时变动"}}, {"id": 21, "type": "单选", "stem": "对于模型Yi=β0+β1Xi+μi，若考虑季节因素的影响，则需要引入虚拟变量的个数为()。", "options": {"A": "1", "B": "2", "C": "3", "D": "4"}, "answer": "C", "analysis": "选项 C 对：季节有春、夏、秋、冬 4 个类别，含截距时引入 4−1=3 个虚拟变量，留 1 个季节作基准组。A（1 个）、B（2 个）不足以区分 4 季；D（4 个）与截距列完全共线，会掉入虚拟变量陷阱。", "is_revised": false, "kp": {"code": "4.3.2", "title": "多因素与季节虚拟变量个数"}}, {"id": 22, "type": "单选", "stem": "根据样本估计得到消费函数：Ŷi=120.55+0.56Xi+86.72Di，其中Yi是消费，Xi是收入，Di=｛1，城镇家庭；0，非城镇家庭｝，若所有参数统计检验均显著，则城镇家庭消费函数为()", "options": {"A": "Ŷi=120.55+0.56Xi", "B": "Ŷi=120.55+87.28Xi", "C": "Ŷi=207.27+0.56Xi", "D": "Ŷi=120.55+86.72Xi"}, "answer": "C", "analysis": "选项 C 对：城镇家庭 Di=1，代入估计方程得 Ŷi=120.55+0.56Xi+86.72×1=207.27+0.56Xi；非城镇家庭（Di=0）才是 A 的 120.55+0.56Xi。B、D 错把虚拟变量的截距系数 86.72 加到了 X 的斜率上。两组斜率相同、截距相差 86.72，属平行回归。", "is_revised": false, "kp": {"code": "4.4.1", "title": "加法形式模型与系数含义"}}, {"id": 23, "type": "多选", "stem": "关于异方差和自相关对普通最小二乘估计的影响，下列说法正确的有（ ）。", "options": {"A": "异方差会使OLS估计量不再是最优线性无偏估计量", "B": "自相关会使OLS估计量产生偏误", "C": "异方差和自相关都可能使常规的t检验和F检验失效", "D": "存在自相关时，OLS估计量通常仍是无偏的"}, "answer": "ACD", "analysis": "选项 A、C、D 对：异方差破坏同方差假定，OLS 仍无偏但不再有效（非 BLUE），常规标准误与 t、F 检验失效；自相关破坏无自相关假定，OLS 通常仍无偏、一致，但不再有效且常规检验失效。选项 B 错：自相关本身不使 OLS 产生偏误（除非同时存在内生性），它主要影响有效性与推断。", "is_revised": false, "kp": {"code": "4.1.6", "title": "异方差与自相关的综合辨析"}}, {"id": 24, "type": "多选", "stem": "下列方法中，可用于检验回归系数稳定性的有（ ）。", "options": {"A": "Chow检验", "B": "递归残差检验", "C": "CUSUM检验", "D": "JB检验"}, "answer": "ABC", "analysis": "选项 A、B、C 对：Chow 检验（断点/分组 F 检验）、递归残差检验、CUSUM（累积和）检验都是检验回归系数在不同子样本或时点是否稳定的常用方法。选项 D 错：JB 检验基于偏度与峰度，检验的是残差是否服从正态分布，不检验系数稳定性。", "is_revised": false, "kp": {"code": "4.1.4", "title": "系数稳定性检验与 Chow 检验"}}, {"id": 25, "type": "多选", "stem": "关于回归模型残差正态性检验，下列说法正确的有（ ）。", "options": {"A": "JB检验的原假设是残差服从正态分布", "B": "偏度和峰度可用于判断分布是否偏离正态", "C": "在大样本下，非正态性对OLS推断的影响可能减弱", "D": "只要残差正态，模型就一定不存在异方差"}, "answer": "ABC", "analysis": "选项 A、B、C 对：JB 检验原假设 H0 为残差服从正态分布，其统计量由样本偏度与峰度（相对正态值 3 的偏离）构造；大样本下由中心极限定理，非正态对 OLS 渐近推断的影响会减弱。选项 D 错：正态性与同方差是两条独立假定，残差正态完全可能同时存在异方差（需用 White 等检验另查）。", "is_revised": false, "kp": {"code": "4.1.3", "title": "残差正态性检验与 JB 统计量"}}, {"id": 26, "type": "多选", "stem": "在计量经济模型变量选取中，通常需要遵循的原则包括（ ）。", "options": {"A": "解释变量应与被解释变量有理论上的因果关系", "B": "应尽量纳入所有可获得变量以避免遗漏", "C": "应避免解释变量之间严重的多重共线性", "D": "模型应尽量简洁，并兼顾解释能力"}, "answer": "ACD", "analysis": "选项 A、C、D 对：变量选取要有理论因果关系，应避免解释变量之间严重多重共线性，并兼顾模型简洁与解释能力（奥卡姆剃刀 + 拟合优度）。选项 B 错：把所有可得变量都塞进模型会带来无关变量方差增大、自由度损失、共线加剧与过拟合，还可能引入内生变量。", "is_revised": false, "kp": {"code": "4.1.5", "title": "变量选取、多重共线性与模型选择准则"}}, {"id": 27, "type": "多选", "stem": "以下关于虚拟变量设置原则的描述，哪些是正确的？", "options": {"A": "对于二分类变量，只需一个虚拟变量", "B": "设置虚拟变量时，应避免完全多重共线性", "C": "基准组的选择会影响系数解释，但不影响模型拟合优度", "D": "对于多分类变量，应设置与类别数相同的虚拟变量"}, "answer": "ABC", "analysis": "选项 A、B、C 对：二分类变量只需 1 个虚拟变量；设置时应避免完全多重共线性；基准组选择只改变虚拟变量系数的解释（相对基准的差额），不改变拟合值、残差与 R²，故不影响拟合优度。选项 D 错：含截距时 m 类应设置 m−1 个，设置 m 个会掉入虚拟变量陷阱。", "is_revised": false, "kp": {"code": "4.3.1", "title": "m−1 法则：含截距与不含截距"}}, {"id": 28, "type": "多选", "stem": "设收入函数模型为Yi=β0+β1Xi+μi，为反映学历(大专及以下、本科、研究生)对收入的影响，引入3个虚拟变量，则()。", "options": {"A": "会导致虚拟变量陷阱", "B": "会引起不完全多重共线性", "C": "模型参数将无法估计", "D": "参数估计量仍为BLUE估计量"}, "answer": "AC", "analysis": "选项 A、C 对：学历有 3 个类别，含截距模型只需 2 个虚拟变量；引入 3 个时 D大专+D本科+D研究生≡1 与截距列完全重合，即虚拟变量陷阱（完全多重共线性），X′X 不可逆，参数无法唯一估计。选项 B 错：这是「完全」而非「不完全」共线性；D 错：估计量根本不存在，谈不上 BLUE。", "is_revised": false, "kp": {"code": "4.3.3", "title": "虚拟变量陷阱的成因与后果"}}, {"id": 29, "type": "多选", "stem": "关于虚拟变量，下面表述正确的有()", "options": {"A": "虚拟变量只能作为解释变量", "B": "虚拟变量是人工构造的作为属性因素代表的变量", "C": "虚拟变量一般取值为0和1", "D": "虚拟变量既可以作为解释变量，也可以作为被解释变量"}, "answer": "BCD", "analysis": "选项 B、C、D 对：虚拟变量是人工构造、代表属性因素的变量，通常取 0 和 1；在单方程中既可作为解释变量，也可作为被解释变量（如 Logit/Probit 的 0–1 因变量）。选项 A 错：把用途限定为「只能作解释变量」。", "is_revised": false, "kp": {"code": "4.2.4", "title": "虚拟变量作为解释变量与被解释变量"}}, {"id": 30, "type": "多选", "stem": "在模型Yi=β0+β1Xi+β2D2i+β3D3i+β4D2iD3i+μi中，Yi代表农副产品生产总收益，Xi是农副产品生产投入，D2i代表油菜生产的虚拟变量(D2i=1为发展油菜生产，D2i=0为其他)，D3i代表养蜂生产的虚拟变量(D3i=1为发展养蜂生产，D3i=0为其他)，则下面表述正确的有()", "options": {"A": "β2为是否发展油菜生产对农副产品生产总收益的截距差异系数", "B": "β3为是否发展养蜂生产对农副产品生产总收益的截距差异系数", "C": "β4为同时发展油菜生产和养蜂生产对农副产品生产总收益的交互效应系数", "D": "β2~β4均反映截距水平的差异"}, "answer": "ABCD", "analysis": "选项 A、B、C、D 全对：模型 Yi=β0+β1Xi+β2D2i+β3D3i+β4D2iD3i+μi 中，D2、D3 及乘积 D2D3 都是 0/1 变量，未与连续变量 X 相乘，因此全部只改变截距。β2 是 D3=0 时发展油菜相对其他的截距差，β3 是 D2=0 时发展养蜂相对其他的截距差，β4 是同时发展两者的额外交互效应（两者同时发生时截距为 β0+β2+β3+β4）；故 β2~β4 均反映截距水平差异。", "is_revised": false, "kp": {"code": "4.5.4", "title": "双虚拟变量交互模型"}}, {"id": 31, "type": "多选", "stem": "以下关于虚拟变量取值原则的描述，哪些是正确的？", "options": {"A": "虚拟变量只能取两个值（0或1）", "B": "虚拟变量可以取多个值来表示多个类别", "C": "虚拟变量通常用0表示基准组", "D": "虚拟变量的取值必须基于连续尺度"}, "answer": "AC", "analysis": "选项 A、C 对：单个虚拟变量通常只取 0 或 1，0 表示基准组/否定类型，1 表示具备该属性；多个类别通过多个 0/1 虚拟变量共同表示。选项 B 错：一个虚拟变量取多个值就不再是 0–1 虚拟变量（会造成人为的等距排序）；D 错：虚拟变量是名义分类，不需要连续尺度。", "is_revised": false, "kp": {"code": "4.2.3", "title": "基准组、编码与 0/1 互换"}}, {"id": 32, "type": "多选", "stem": "在线性模型中引入虚拟变量，可以反映()。", "options": {"A": "斜率变动", "B": "截距变动", "C": "斜率和截距均变动", "D": "分段回归"}, "answer": "ABCD", "analysis": "选项 A、B、C、D 全对：加法形式只改变截距（B），乘法/交互形式改变斜率（A），混合形式同时改变截距和斜率（C），以阈值虚拟变量或连续节点项还能实现分段回归（D）。", "is_revised": false, "kp": {"code": "4.2.2", "title": "虚拟变量的作用与适用对象"}}, {"id": 33, "type": "多选", "stem": "引入虚拟变量的主要作用有()。", "options": {"A": "可以作为定性因素的代表", "B": "可以作为某些偶然因素或者政策因素的代表", "C": "可以作为时间序列分析中季节(月份)的代表", "D": "可以实现分段回归"}, "answer": "ABCD", "analysis": "选项 A、B、C、D 全对：虚拟变量可代表定性因素（性别、城乡、学历）、偶然或政策因素（是否实施限购、政策前后）、时间序列的季节/月份，以及通过分段虚拟变量实现分段回归。", "is_revised": false, "kp": {"code": "4.2.2", "title": "虚拟变量的作用与适用对象"}}, {"id": 34, "type": "多选", "stem": "关于虚拟变量，下面表述正确的有()。", "options": {"A": "设置虚拟变量时，基础类型、否定类型通常取值为0", "B": "虚拟变量可以将定性因素的影响定量化", "C": "虚拟变量不可以直接应用OLS来估计参数", "D": "引入越多的虚拟变量，模型的设定越好"}, "answer": "AB", "analysis": "选项 A、B 对：基础类型、否定类型通常赋 0，虚拟变量把定性影响定量化，使 OLS 可直接估计。选项 C 错：虚拟变量作为解释变量时可以和其他定量变量一样直接用 OLS 估计；D 错：虚拟变量不是越多越好，过多会损失自由度并引发完全共线性。", "is_revised": false, "kp": {"code": "4.2.2", "title": "虚拟变量的作用与适用对象"}}, {"id": 35, "type": "多选", "stem": "引入虚拟变量基本方式有()。", "options": {"A": "加法方式", "B": "乘法方式", "C": "乘方方式", "D": "减法方式"}, "answer": "AB", "analysis": "选项 A、B 对：引入虚拟变量的基本方式有加法方式（只放 D，改变截距）与乘法方式（放 D·X 或 D2·D3，改变斜率或产生交互效应）；两者结合即混合形式。C（乘方方式）、D（减法方式）不是基本引入方式。", "is_revised": false, "kp": {"code": "4.5.1", "title": "引入虚拟变量的三种基本方式"}}, {"id": 36, "type": "多选", "stem": "虚拟变量还可称为()。", "options": {"A": "二元变量", "B": "哑元变量", "C": "属性变量", "D": "双值变量"}, "answer": "ABCD", "analysis": "选项 A、B、C、D 全对：虚拟变量只取 0/1 两个值，故又称二元变量、双值变量；它代表属性（定性）因素，也称哑元变量、属性变量。", "is_revised": false, "kp": {"code": "4.2.1", "title": "虚拟变量的定义、别名与 0/1 取值原则"}}, {"id": 37, "type": "多选", "stem": "虚拟变量的交互效应()", "options": {"A": "即“虚拟变量陷阱”", "B": "只有模型中引入两个及以上虚拟变量作为解释变量时才有可能出现", "C": "通常通过相关变量的乘积项来表示", "D": "在实际情况下，许多经济变量之间的关系并非独立，加入交互效应能更好地捕捉这种条件依赖关系。"}, "answer": "CD", "analysis": "选项 C、D 对：虚拟变量的交互效应通过乘积项表示（如 X×D 表示斜率随组别变化，D2×D3 表示两个属性同时发生的额外效应），能捕捉变量间的条件依赖关系。选项 A 错：交互效应与「虚拟变量陷阱」（0/1 变量之和与截距列完全共线）是两回事；B 错：虚拟变量与连续变量的乘积同样能产生交互效应，不要求两个及以上虚拟变量。", "is_revised": false, "kp": {"code": "4.5.4", "title": "双虚拟变量交互模型"}}, {"id": 38, "type": "多选", "stem": "计量模型中需考虑m个定性因素的影响，且每个定性因素有2个不同的属性类型，则()虚拟变量。", "options": {"A": "在包含截距项的模型中，应引入m个", "B": "在包含截距项的模型中，应引入m-1个", "C": "在不包含截距项的模型中，应引入2m个", "D": "在不包含截距项的模型中，应引入2(m-1)个"}, "answer": "AC", "analysis": "选项 A、C 对（按题库口径）：m 个定性因素、每个 2 个属性，含截距时每个因素引入 1 个虚拟变量，共 m 个；不含截距时每个因素的两类各设 1 个，共 2m 个。选项 B 错（m−1 个会漏掉一类信息）；D 错（2(m−1) 会漏掉类别）。【口径注：严格从避免完全共线性出发，不含截距时只需 m+1 个虚拟变量即可识别全部 m 个因素；题库按「每个因素两类各设 1 个 = 2m」的独立设置口径命题，保留原题答案 AC 并在此注明差异。】", "is_revised": false, "kp": {"code": "4.3.1", "title": "m−1 法则：含截距与不含截距"}}, {"id": 39, "type": "多选", "stem": "关于虚拟变量的乘法形式（交互项），以下描述正确的有哪些？", "options": {"A": "用于测试某个变量的影响是否随组别不同而变化", "B": "交互项的系数通常具有明确的经济意义", "C": "在模型中引入交互项时，通常也必须引入构成该交互项的各主效应项", "D": "乘法形式不会改变模型的截距"}, "answer": "ABC", "analysis": "选项 A、B、C 对：乘法形式（交互项 X×D）用于检验 X 的边际效应是否随组别变化，交互项系数就是两组斜率之差，有明确经济意义；按层次建模原则，引入交互项时通常要保留构成它的主效应项 X 与 D。选项 D 错：按规范保留主效应 D 后，D=1 组的截距变为 β0+β2，截距同样发生变化；即便只放 X×D，D 的取值也会改变 X=0 以外的整体水平，不能笼统说「不会改变截距」。", "is_revised": false, "kp": {"code": "4.5.2", "title": "乘法形式与交互项的系数含义"}}, {"id": 40, "type": "多选", "stem": "关于分段回归模型，下面表述正确的有()", "options": {"A": "若为两段回归，需设置1个虚拟变量", "B": "若为K段回归，需设置K-1个虚拟变量", "C": "分段节点前后截距和斜率均不相同", "D": "分段回归不可以使用OLS法估计模型参数"}, "answer": "AB", "analysis": "选项 A、B 对：K 段回归需要 K−1 个虚拟变量来区分各段（两段需 1 个）。选项 C 错：分段回归可以只变截距、只变斜率或两者都变，并非「截距和斜率均不相同」；例如 Yi=β0+β1Xi+β2(Xi−X*)Di 在节点处连续，只有斜率改变。D 错：分段回归仍是参数的线性模型，可直接用 OLS 估计。", "is_revised": false, "kp": {"code": "4.6.1", "title": "分段回归的虚拟变量个数与估计"}}, {"id": 41, "type": "多选", "stem": "设通信消费支出模型为Yi=β0+β1Xi+β2D2i+β3D3i+β4D2iD3i+μi，其中Y是通信消费的年度支出，X是收入，D2i=｛1，城镇家庭；0，非城镇家庭｝，D3i=｛1，男；0，女｝，则下面表述不正确的有()", "options": {"A": "β4表示性别和城乡差异对通信消费支出的交互影响", "B": "β3表示在保持其他条件不变时，男性与女性在通信消费支出上的差额", "C": "β2表示在保持其他条件不变时，城镇家庭与非城镇家庭在通信消费支出上的差额", "D": "β4表示在保持其他条件不变时，城镇家庭男性与非城镇家庭女性在通信消费支出上的差额。"}, "answer": "BCD", "analysis": "选项 B、C、D 不正确（本题要求选「不正确的有」）：基准组是 D2=0、D3=0（非城镇女性），β2 是「女性条件下」城镇与非城镇的差额，β3 是「非城镇条件下」男性与女性的差额，B、C 都漏掉了另一个虚拟变量取 0 的前提条件；城镇男性与非城镇女性的总差额为 β2+β3+β4，而不是 β4 本身，故 D 错。选项 A 正确：β4 刻画城乡与性别两个虚拟变量的交互影响。", "is_revised": false, "kp": {"code": "4.5.4", "title": "双虚拟变量交互模型"}}, {"id": 42, "type": "多选", "stem": "在进行模型结构分析时，对于如下两个模型Yi=α0+α1Xi+μi，Yi=β0+β1Xi+μi，下面表述正确的有()。", "options": {"A": "α0=β0，α1=β1表明两个模型没有差异", "B": "α0=β0，α1≠β1时称为共点回归", "C": "α0≠β0，α1=β1时称为平行回归", "D": "α0≠β0，α1≠β1时称为相异回归"}, "answer": "ABCD", "analysis": "选项 A、B、C、D 全对：这是两组回归方程的结构比较术语。α0=β0、α1=β1 为重合回归；α0=β0、α1≠β1 为共点回归（在 X=0 处相交、斜率不同）；α0≠β0、α1=β1 为平行回归（截距不同、斜率相同）；α0≠β0、α1≠β1 为相异回归。", "is_revised": false, "kp": {"code": "4.4.2", "title": "两组回归方程的结构比较"}}, {"id": 43, "type": "多选", "stem": "模型1：Yi=β0+β1Xi+β2D2i+β3D3i+μi，\n模型2：Yi=β0+β1Xi+β2D2i+β3D3i+β4D2iXi+β5D3iXi+μi，\n其中Y为高校毕业生年薪，Xi为工龄，D2i=｛1，211高校；0，其他｝，D3i=｛1，一线城市；0，其他｝，则下面表述正确的有()", "options": {"A": "模型1和2均考虑毕业院校属性和工作城市级别这两个定性因素对年薪的影响", "B": "模型1和2均以加法方式引入了虚拟变量", "C": "若β4和β3均统计显著，此时仍选择模型1，则会造成模型设定偏误", "D": "模型1和2均考虑了截距和斜率的问题"}, "answer": "AB", "analysis": "选项 A、B 对：模型 1 与模型 2 都含 D2（211 高校）、D3（一线城市）的加法项，均考虑了这两个定性因素对截距的影响。选项 C 按题面表述不成立：模型 2 的斜率交互项是 β4（D2iXi）与 β5（D3iXi），题面写「β4 和 β3 均统计显著」疑似笔误（β3 是加法项系数，不是斜率差异系数）；若原意为 β4、β5 显著，则确实应保留模型 2，硬选模型 1 会造成设定偏误。【保留原题并注明疑似笔误】。选项 D 错：模型 1 只含加法项，仅考虑截距差异，未考虑斜率问题。", "is_revised": false, "kp": {"code": "4.5.5", "title": "含交互项的模型选择与设定偏误"}}, {"id": 44, "type": "多选", "stem": "对于模型Yi=β0+β1Xi+β2(Xi−X*)Di+μi，下面表述正确的有()", "options": {"A": "以Xi=X*为节点，前后两段线性回归直线的截距不同", "B": "以Xi=X*为节点，前后两段线性回归直线的斜率不同", "C": "可采用OLS法估计模型参数", "D": "两条分段回归线在Xi=X*处不连续"}, "answer": "ABC", "analysis": "选项 A、B、C 对：记 Di=1 表示 Xi>X*，则 D=0 段为 Yi=β0+β1Xi，D=1 段为 Yi=(β0−β2X*)+(β1+β2)Xi。两段斜率相差 β2（B 对）；外推到 Xi=0 的截距相差 −β2X*，故截距不同（A 对）；模型对参数是线性的，可直接 OLS 估计（C 对）。选项 D 错：代入 Xi=X* 时两段都等于 β0+β1X*，两条线在节点处连续，不会断开。", "is_revised": false, "kp": {"code": "4.6.2", "title": "连续节点分段模型"}}, {"id": 45, "type": "简答", "stem": "某经济学家研究限购政策对房价的影响，模型设定如下：\nPrice=β0+β1Dpolicy+β2Time+β3(Dpolicy×Time)+μ\n其中：Dpolicy在政策实施前为0，实施后为1；Time为时间趋势项。\n请将选项填入括号：备选项 A. 政策实施前的房价基础水平；B. 政策实施对房价瞬间造成的“跳跃”（截距变化）；C. 政策实施对房价上涨趋势的改变（斜率变化）。\nβ0代表【 】；β1代表【 】；β3代表【 】。", "options": {}, "answer": "β0：A；β1：B；β3：C", "analysis": "β0 填 A，β1 填 B，β3 填 C。政策前 Dpolicy=0，模型化为 Price=β0+β2Time+μ，故 β0 是政策实施前的房价基础水平（时间趋势为 0 时）；政策实施瞬间 Dpolicy 由 0 跳到 1，截距增加 β1，故 β1 是政策对房价的瞬间跳跃（截距变化）；交互项 β3(Dpolicy×Time) 使政策后的时间趋势斜率由 β2 变为 β2+β3，故 β3 是政策对房价上涨趋势的改变（斜率变化）。β2 本身是政策前的时间趋势斜率，题目未问。这是「政策评估/中断时间序列」模型的标准读法。", "is_revised": false, "kp": {"code": "4.6.3", "title": "政策评估与结构断点模型"}}, {"id": 46, "type": "简答", "stem": "JB检验统计量主要利用样本的偏度和______构造。", "options": {}, "answer": "峰度（Kurtosis，即超额峰度 K−3）", "analysis": "峰度（Kurtosis，JB 统计量实际用超额峰度 K−3）。JB=n[S²/6+(K−3)²/24]，其中 S 为样本偏度、K 为样本峰度；正态分布 S=0、K=3，故 JB=0，JB 越大越偏离正态。原清洗稿的 \\_ 转义已统一清理。", "is_revised": false, "kp": {"code": "4.1.3", "title": "残差正态性检验与 JB 统计量"}}, {"id": 47, "type": "简答", "stem": "在模型变量选取中，若解释变量之间高度相关，会导致______问题，从而影响参数估计的精度。", "options": {}, "answer": "多重共线性", "analysis": "多重共线性。解释变量之间高度相关会使 (X′X) 接近奇异，Var(β̂j)=σ²/[Σxj²(1−Rj²)] 增大，标准误变大、t 值变小、置信区间变宽，系数符号甚至可能与经济理论相反（但 OLS 仍无偏）；可用 VIF、容忍度等诊断，通过增样本、剔除高度相关变量或岭回归等缓解。", "is_revised": false, "kp": {"code": "4.1.5", "title": "变量选取、多重共线性与模型选择准则"}}, {"id": 48, "type": "简答", "stem": "检验异方差时，若残差平方与解释变量或其平方项、交叉项显著相关，则说明可能存在______。", "options": {}, "answer": "异方差性", "analysis": "异方差性（异方差）。White 检验正是把残差平方 êi² 对解释变量、其平方项及交叉项做辅助回归，若显著说明误差方差随 X 变化，即存在异方差；后果是 OLS 仍无偏但不再有效、常规标准误与 t/F 检验失效，可用怀特稳健标准误或加权最小二乘修正。", "is_revised": false, "kp": {"code": "4.1.1", "title": "异方差的后果与修正"}}, {"id": 49, "type": "简答", "stem": "DW统计量的计算公式通常写为DW=∑(t=2→n)(et−et−1)²/∑(t=1→n)et²，当DW≈2时，通常认为不存在一阶______。", "options": {}, "answer": "自相关（一阶序列相关）", "analysis": "自相关（序列相关，一阶自相关）。DW=Σ(et−et−1)²/Σet²≈2(1−ρ̂)，ρ̂ 为一阶自相关系数估计值；DW≈2 对应 ρ̂≈0，通常认为不存在一阶自相关；DW 接近 0 表示正自相关，接近 4 表示负自相关。", "is_revised": false, "kp": {"code": "4.1.2", "title": "自相关与 DW 检验"}}, {"id": 50, "type": "判断", "stem": "White检验可以用于检验回归模型是否存在异方差。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。White 检验用残差平方对解释变量及其平方项、交叉项做辅助回归，检验误差方差是否恒定，是异方差的常用检验方法，且不要求事先知道异方差的具体形式。", "is_revised": false, "kp": {"code": "4.1.6", "title": "异方差与自相关的综合辨析"}}, {"id": 51, "type": "判断", "stem": "Chow检验可用于判断不同子样本之间回归系数是否存在显著差异。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。Chow 检验（邹检验）通过比较全样本与分组/前后子样本的残差平方和，构造 F 统计量检验两组回归系数是否全部相等，用于判断结构变动或系数稳定性。", "is_revised": false, "kp": {"code": "4.1.4", "title": "系数稳定性检验与 Chow 检验"}}, {"id": 52, "type": "判断", "stem": "DW统计量的取值范围通常在0到4之间。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。DW 统计量近似等于 2(1−ρ̂)，而 |ρ̂|≤1，故 DW 取值在 0 到 4 之间：约 2 为无一阶自相关，趋近 0 为正自相关，趋近 4 为负自相关。", "is_revised": false, "kp": {"code": "4.1.2", "title": "自相关与 DW 检验"}}, {"id": 53, "type": "判断", "stem": "在多元回归中，增加解释变量一定会使调整后的R²提高。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "错误。R² 随解释变量增加只增不减，但调整后的 R̄²=1−(1−R²)(n−1)/(n−k−1) 对新增变量有自由度扣分：仅当新增变量的 |t|>1 时 R̄² 才上升，|t|<1 时反而下降；而且 R̄² 可能为负。", "is_revised": false, "kp": {"code": "4.1.5", "title": "变量选取、多重共线性与模型选择准则"}}, {"id": 54, "type": "判断", "stem": "虚拟变量应用于回归模型中，对其回归系数的估计与检验方法与定量变量相同。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。虚拟变量在单方程中作为解释变量时，本质上只是一个取 0/1 的普通数值变量，其系数估计、标准误计算与 t 检验方法都与定量解释变量相同，可直接用 OLS；系数含义要按基准组来解释。", "is_revised": false, "kp": {"code": "4.2.4", "title": "虚拟变量作为解释变量与被解释变量"}}, {"id": 55, "type": "判断", "stem": "虚拟变量可以取任何整数值来表示不同类别。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "错误。虚拟变量通常只取 0 和 1，1 表示具备某属性、0 表示基准组/否定类型；多类别应通过多个 0–1 虚拟变量表示，而不是把一个变量取成 1、2、3 等任意整数（那会人为强加类别间的等距顺序）。", "is_revised": false, "kp": {"code": "4.2.1", "title": "虚拟变量的定义、别名与 0/1 取值原则"}}, {"id": 56, "type": "判断", "stem": "由于定性变量通常表示的是某种特性的有和无，所以量化方法可以采取取值为1或0。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。定性变量描述「有/无」「是/否」这类属性，量化时以 1 表示具备该属性、0 表示不具备（基准组），这正是虚拟变量的标准取值原则。", "is_revised": false, "kp": {"code": "4.2.1", "title": "虚拟变量的定义、别名与 0/1 取值原则"}}, {"id": 57, "type": "判断", "stem": "虚拟变量只能用于捕捉截距差异，不能用于表示斜率的差异。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "错误。虚拟变量既能通过加法形式反映截距差异（不同组起点不同），也能通过与连续变量相乘的交互项（乘法/混合形式）反映斜率差异（如男女教育回报率不同、政策前后趋势变化）。", "is_revised": false, "kp": {"code": "4.5.1", "title": "引入虚拟变量的三种基本方式"}}, {"id": 58, "type": "判断", "stem": "虚拟变量在单一方程中，可以作为解释变量，也可以作为因变量。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。在单一方程中，虚拟变量既常作解释变量（表示性别、城乡、政策等），也可作被解释变量（如是否就业、是否购买，配合 Logit/Probit 等模型）。", "is_revised": false, "kp": {"code": "4.2.4", "title": "虚拟变量作为解释变量与被解释变量"}}, {"id": 59, "type": "判断", "stem": "在加法形式的虚拟变量模型中，我们假设定性变量所代表的不同组别，其解释变量X对被解释变量Y的边际影响是相同的。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。加法形式 Yi=β0+β1Xi+β2Di+μi 中，D=0 与 D=1 两组方程的斜率都是 β1，只差截距 β2；因此它隐含假设定性变量只改变截距、不改变 X 对 Y 的边际影响。要放松这一假设需加入交互项。", "is_revised": false, "kp": {"code": "4.4.1", "title": "加法形式模型与系数含义"}}, {"id": 60, "type": "判断", "stem": "定性变量中取值为0所对应的类别称作基础类别或比较类别。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。取值为 0 所对应的类别称基础类别、基准组或比较类别，其他类别的虚拟变量系数都表示相对该基准组的平均水平差额；基准组的选择是任意的，不改变拟合优度与预测值。", "is_revised": false, "kp": {"code": "4.2.3", "title": "基准组、编码与 0/1 互换"}}, {"id": 61, "type": "判断", "stem": "定性变量中的哪个类别取值为0，哪个类别取值为1，是任意的。虽然这种互换会对回归系数的估计结果产生影响，但不会对回归系数的显著性检验和被解释变量的预测产生影响。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。把 0/1 互换相当于令 D′=1−D，新系数满足 β̂2′=−β̂2（截距 β̂0′=β̂0+β̂2），标准误不变、t 值仅变号而绝对值不变，故显著性检验结论不变；两组预测值也完全相同（截距与系数同步调整），只有系数符号与基准组解释改变。", "is_revised": false, "kp": {"code": "4.2.3", "title": "基准组、编码与 0/1 互换"}}, {"id": 62, "type": "判断", "stem": "在混合形式的虚拟变量模型中，对加法项系数和交互项系数分别进行t检验，可以判断截距差异和斜率差异是否统计显著。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "正确。混合形式 Yi=β0+β1Xi+β2Di+β3(Xi·Di)+μi 中，β2 是截距差异、β3 是斜率差异；分别对 β2、β3 做 t 检验（H0：β2=0、H0：β3=0）即可判断截距差异与斜率差异是否统计显著，也可对两者做联合 F 检验。", "is_revised": false, "kp": {"code": "4.5.3", "title": "混合形式：截距与斜率同时变动"}}, {"id": 63, "type": "简答", "stem": "一位研究人员试图研究中国东部地区与西部地区企业的研发投入（R&D）对企业利润率（Profit_Margin）的影响是否存在差异。她收集了跨年份的企业数据，并设定了以下模型：\nProfit_Margin=β0+β1RD_Intensity+β2West+β3(RD_Intensity×West)+ε\n其中，RD_Intensity是研发强度（连续变量），West是虚拟变量（当企业位于西部地区时取值为1，位于东部地区时取值为0）。\n回归结果如下（括号内为标准误）：\nProfit_Margin=5.0+0.8RD_Intensity+1.2West−0.3(RD_Intensity×West)\n(0.5)　(0.1)　(0.7)　(0.15)\n请根据上述结果回答：\na) 分别写出东部地区企业和西部地区企业的利润率回归方程。\nb) 在1%的显著性水平下，检验“研发投入对利润率的影响在东西部地区没有差异”这一原假设。（已知t统计量临界值约为2.58）\nc) 一个同事认为，这个模型的结果表明“西部地区企业应减少研发投入”。你同意这个结论吗？请根据你的计算和分析阐述理由。", "options": {}, "answer": "a) 东部 Profit̂=5.0+0.8RD；西部 Profit̂=6.2+0.5RD。b) H0：β3=0，t=−0.3/0.15=−2.0，|t|<2.58，1% 水平不拒绝。c) 不同意：西部边际效应 0.8−0.3=0.5>0，增加研发仍提高利润率，β3<0 只说明边际回报低于东部。", "analysis": "a) 东部地区 West=0：Profit̂=5.0+0.8·RD_Intensity；西部地区 West=1：Profit̂=(5.0+1.2)+(0.8−0.3)·RD_Intensity=6.2+0.5·RD_Intensity。\nb) 检验「研发投入对利润率的影响在东西部无差异」即 H0：β3=0（斜率差异为 0），H1：β3≠0。t=β̂3/se(β̂3)=−0.3/0.15=−2.0，|t|=2.0<2.58（1% 双侧临界值），故在 1% 显著性水平下不拒绝 H0，尚不能认为东西部研发投入的边际影响存在显著差异；补充：若放宽到 5% 水平（临界值约 1.96），|t|=2.0 略大于临界值，会拒绝 H0，说明结论对显著性水平敏感。\nc) 不同意。β3=−0.3 只表示西部研发边际回报比东部低 0.3，而西部自身的边际效应为 β1+β3=0.8−0.3=0.5>0，仍然是正的：研发强度每提高 1 单位，西部利润率平均仍提高 0.5；且西部截距 1.2 更高。因此「应减少研发投入」混淆了「边际回报较低」与「边际回报为负」，是否减少投入还须比较研发成本与收益，不能由交互项系数为负直接推出。", "is_revised": false, "kp": {"code": "4.7.1", "title": "分组交互模型的计算、检验与结论辨析"}}, {"id": 64, "type": "简答", "stem": "某研究想分析教育回报率是否存在性别差异，建立了以下模型：\nWage=β0+β1Eduyears+β2Female+β3(Eduyears×Female)+ε\n其中，Wage是工资水平，Eduyears为教育年限，Female是虚拟变量（女性=1，男性=0），请解释β2和β3的经济含义。", "options": {}, "answer": "β2 表示控制教育年限后女性与男性的平均工资水平差异（截距差）；β3 表示女性与男性教育回报率的差异（斜率差），女性每多受 1 年教育的工资增量为 β1+β3。", "analysis": "模型 Wage=β0+β1Eduyears+β2Female+β3(Eduyears×Female)+ε 中，基准组是男性（Female=0）：男性工资方程为 Wage=β0+β1Eduyears；女性（Female=1）为 Wage=(β0+β2)+(β1+β3)Eduyears。因此 β2 表示在教育年限相同的情况下，女性与男性之间的平均工资水平差异（截距差异），若 β2<0 表示女性起薪/基础工资较低；β3 表示女性与男性教育回报率（每多受 1 年教育带来的工资增量）的差异（斜率差异），女性的实际教育回报率为 β1+β3。检验 H0：β2=0 可判断是否存在性别工资水平歧视，检验 H0：β3=0 可判断教育回报率是否存在性别差异。", "is_revised": false, "kp": {"code": "4.5.2", "title": "乘法形式与交互项的系数含义"}}, {"id": 65, "type": "简答", "stem": "简述异方差对普通最小二乘估计的主要影响，并说明一种常见的修正方法。", "options": {}, "answer": "异方差下 OLS 仍无偏、一致但不再有效（非 BLUE），常规标准误与 t/F 检验失效；修正可用加权最小二乘（WLS）或怀特稳健标准误。", "analysis": "影响（踩分点）：①异方差指 Var(ui|Xi) 不是常数，它不违背零均值与外生性，所以 OLS 估计量仍然线性、无偏、一致；②但不再满足高斯-马尔可夫定理的最小方差条件，OLS 不再是 BLUE（有效估计量）；③常规标准误估计有偏，导致 t 检验、F 检验与置信区间失效，预测区间也不再可靠。\n常见修正：①加权最小二乘（WLS），若已知 σi²∝Zi，用 1/√Zi 对原模型加权使变换后误差同方差；②更实用的做法是采用怀特（White）异方差稳健标准误，在不改变系数估计的前提下修正标准误与检验；③也可对变量取对数、重新设定模型以缓和异方差。检验常用 White 检验、BP 检验与残差图。", "is_revised": false, "kp": {"code": "4.1.1", "title": "异方差的后果与修正"}}, {"id": 66, "type": "简答", "stem": "简述DW检验的基本用途及其主要局限。", "options": {}, "answer": "DW 检验用于判断残差是否存在一阶自相关（≈2 无、趋 0 正、趋 4 负）；局限是只查一阶、要求含截距与严格外生解释变量、存在不确定区、不给出 ρ 的估计。", "analysis": "基本用途：DW 统计量 DW=Σ(et−et−1)²/Σet²≈2(1−ρ̂)，用于检验回归残差是否存在一阶自相关（序列相关）；DW≈2 认为无一阶自相关，接近 0 为正自相关，接近 4 为负自相关。\n主要局限：①只检验一阶自相关，不能检验高阶自相关；②要求模型含截距、解释变量非随机（或严格外生）、样本按时间顺序排列且无滞后被解释变量，否则 DW 分布不再适用；③存在不确定区域（如 1<DW<2、2<DW<3 附近），不能给出明确结论；④只给「有/无」的判断，不能提供自相关系数的一致估计，修正时还需另估 ρ（如科克伦-奥克特迭代）。更通用的替代是 LM（Breusch–Godfrey）检验。", "is_revised": false, "kp": {"code": "4.1.2", "title": "自相关与 DW 检验"}}, {"id": 67, "type": "简答", "stem": "简述回归系数稳定性检验与残差正态性检验在计量经济模型诊断中的不同作用。", "options": {}, "answer": "系数稳定性检验（Chow、CUSUM 等）查参数是否跨子样本/时期变化，用于发现结构断点；残差正态性检验（JB 等）查扰动项是否正态，关系小样本 t/F 检验的精确性。两者作用不同、互不替代。", "analysis": "两者属于模型诊断的不同环节，作用不同：①回归系数稳定性检验（Chow 检验、递归残差、CUSUM 等）关注「参数是否随时间或子样本变化」，即模型结构是否发生突变、系数能否跨期/跨组保持一致，用于判断样本可否合并回归、是否存在结构性断点；②残差正态性检验（JB 检验、偏度-峰度、Q-Q 图）关注「扰动项是否服从正态分布」，正态性是小样本下 t、F 检验与置信区间精确成立的假定，大样本下可借助中心极限定理放宽。简言之：一个查「系数稳不稳」，一个查「误差分布正不正」；二者互不替代，残差正态不代表系数稳定，系数稳定也不代表残差正态。", "is_revised": false, "kp": {"code": "4.1.4", "title": "系数稳定性检验与 Chow 检验"}}, {"id": 68, "type": "简答", "stem": "简述在计量经济模型选择中，为什么不能只根据R²的大小选择模型。", "options": {}, "answer": "R² 随变量增加只增不减，易诱发过拟合；不同变量个数或不同因变量的模型不可直接比 R²；R² 高不代表设定正确或系数无偏，R² 低也未必模型差，须结合 R̄²、t/F、系数符号、经济意义与残差诊断。", "analysis": "①R²=ESS/TSS 是解释变量个数的单调不减函数，只要往模型里加变量（哪怕是完全无关的凑数变量），R² 也不会下降，因此单纯追求 R² 会诱发过拟合与数据挖掘；②R² 受变量个数与样本容量影响，不能直接比较变量个数不同的模型（应看 R̄² 或 AIC/SC）；③只有因变量相同的模型之间 R² 才可比，因变量变换后 TSS 变了，R² 不可比；④R² 高只说明样本内拟合好，可能是伪回归或遗漏重要变量造成，不能证明模型设定正确、系数无偏或具有因果解释；⑤R² 低也不等于模型差（横截面、金融数据常见低 R²），还要综合 t/F 检验、系数符号与经济意义、残差诊断、样本外预测能力来判断。", "is_revised": false, "kp": {"code": "4.1.5", "title": "变量选取、多重共线性与模型选择准则"}}, {"id": 69, "type": "简答", "stem": "请简要解释虚拟变量的取值原则，并说明为什么取值通常限制在0和1。", "options": {}, "answer": "虚拟变量通常只取 0（基准组/否定类型）和 1（具备属性）；含截距时 m 类只设 m−1 个。限 0/1 是为了把它当类别开关，系数可直接解释为组间差额，避免多值编码强加等距关系与完全共线性。", "analysis": "取值原则：虚拟变量通常只取 0 和 1，1 表示具备某种属性（如城镇、女性、政策后），0 表示不具备、即基础类别/基准组/否定类型；含截距时 m 个互斥类别只设 m−1 个虚拟变量，留一类作基准组。\n为何限制在 0 和 1：①它只是「开关」，用来标记类别归属，本身没有大小、距离或倍数含义，取 0/1 才能把定性因素定量化且让系数直接解释为「对比组与基准组的平均水平差」；②若取 1、2、3 等多个整数，会人为假定类别之间有等距数量关系（如「研究生=3」是「本科=2」的 1.5 倍），扭曲经济含义；③若对 m 类各设一个虚拟变量且同时含截距，会出现 D1+…+Dm≡1 与截距列完全共线，参数无法估计（虚拟变量陷阱）；多类别应拆成多个 0–1 变量。", "is_revised": false, "kp": {"code": "4.2.1", "title": "虚拟变量的定义、别名与 0/1 取值原则"}}, {"id": 70, "type": "简答", "stem": "请解释什么是“虚拟变量陷阱”，并说明如何避免。", "options": {}, "answer": "虚拟变量陷阱指含截距模型对 m 类引入 m 个虚拟变量，使它们之和恒为 1 与截距列完全共线、参数无法唯一估计；避免方法：含截距只放 m−1 个（留基准组），或放 m 个而去掉截距。", "analysis": "虚拟变量陷阱是指：在含截距项的回归模型中，对具有 m 个互斥类别的定性因素引入了 m 个虚拟变量，此时每个观测恰属一类，故 D1+D2+…+Dm≡1，与截距列向量完全线性相关，产生完全多重共线性，X′X 奇异、参数无法唯一估计（不是有偏，而是估计量不存在）。\n避免方法：①保留截距项，只引入 m−1 个虚拟变量，留 1 类作基准组（最常用）；②若要引入全部 m 个虚拟变量，则去掉截距项。本质上是「类别数」与「截距」重复占用了一个自由度，两者只能留其一。", "is_revised": false, "kp": {"code": "4.3.4", "title": "虚拟变量陷阱的避免"}}, {"id": 71, "type": "简答", "stem": "请写出虚拟变量“混合形式”的完整模型，并详细解释其中与虚拟变量相关的每个系数的具体经济含义。", "options": {}, "answer": "混合形式 Yi=β0+β1Xi+β2Di+β3(Xi·Di)+μi；β0、β1 为基准组截距与斜率，β2 为截距差异，β3 为斜率差异；对比组方程为 (β0+β2)+(β1+β3)Xi，分别 t 检验 β2、β3 可判断两类差异是否显著。", "analysis": "混合形式（同时含加法项与交互项）的完整模型：Yi=β0+β1Xi+β2Di+β3(Xi·Di)+μi，其中 Di=1 为对比组、Di=0 为基准组。\n各系数含义：β0 为基准组（D=0）的截距；β1 为基准组斜率，即 X 对基准组 Y 的边际效应；β2 为对比组与基准组的截距差异（控制 X 后两组平均水平差）；β3 为对比组与基准组的斜率差异，即 X 的边际效应在两组之间的差别。\n基准组方程：E(Y|X,D=0)=β0+β1Xi；对比组方程：E(Y|X,D=1)=(β0+β2)+(β1+β3)Xi，对比组 X 的边际效应为 β1+β3。对 β2、β3 分别做 t 检验可判断截距差异与斜率差异是否显著；按层次原则，引入交互项 Xi·Di 时通常应保留主效应 Xi 与 Di。", "is_revised": false, "kp": {"code": "4.5.1", "title": "引入虚拟变量的三种基本方式"}}, {"id": 72, "type": "简答", "stem": "计量经济学模型中引入虚拟变量的作用是什么？", "options": {}, "answer": "虚拟变量用于把性别、城乡、季节等定性因素定量化，代表政策/偶然事件，表示季节波动与结构断点，构造交互项检验斜率差异，以及实现分段回归。", "analysis": "计量经济学模型中引入虚拟变量的作用主要有四类：①把性别、城乡、地区、学历、季节等定性（属性）因素定量化，使其影响可以纳入回归并用 OLS 估计；②代表政策实施、突发事件、制度变更等偶然或政策因素，做政策效应评估（含事件研究、中断时间序列）；③在时间序列中代表月份、季度，刻画季节波动，或标记结构断点；④通过阈值虚拟变量或与连续变量相乘的节点项实现分段回归，刻画不同区间斜率/截距的变化；⑤与连续变量构造交互项，检验某变量的边际效应是否随组别变化（如男女教育回报率差异）。此外，虚拟变量作被解释变量还可用于 0–1 选择模型。", "is_revised": false, "kp": {"code": "4.2.2", "title": "虚拟变量的作用与适用对象"}}, {"id": 73, "type": "简答", "stem": "简述虚拟变量“加法形式”在回归模型中的作用，并写出其一般模型形式。", "options": {}, "answer": "加法形式刻画定性因素只改变截距、不改变 X 对 Y 的边际影响（平行回归）；一般模型 Yi=β0+β1Xi+β2Di+μi，D=0 为 β0+β1Xi，D=1 为 (β0+β2)+β1Xi，β2 为两组截距差，t 检验 β2=0 可判断是否显著。", "analysis": "作用：加法形式用于刻画定性因素只造成「水平（截距）平移」而不改变斜率的情况，即不同组别在解释变量 X 上的边际影响相同，仅基准水平不同（如南北方消费函数斜率相同、截距不同，对应平行回归）。\n一般模型形式：Yi=β0+β1Xi+β2Di+μi，其中 Di=1 表示具备某属性（对比组），Di=0 表示基准组。基准组方程 E(Y|X,Di=0)=β0+β1Xi；对比组方程 E(Y|X,Di=1)=(β0+β2)+β1Xi。β2 是控制 X 后两组的平均差异（截距差），对 β2 做 t 检验（H0：β2=0）可判断两组是否存在显著水平差异；若 β2=0 则两组回归线重合。若怀疑斜率也不同，应改用含 Di·Xi 的乘法/混合形式。", "is_revised": false, "kp": {"code": "4.4.1", "title": "加法形式模型与系数含义"}}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+  const overviewBtn = document.getElementById("qbOverviewBtn");
+  const overviewFab = document.getElementById("qbOverviewFab");
+  const ovFabSub = document.getElementById("qbOvFabSub");
+  const overviewMask = document.getElementById("qbOverviewMask");
+  const overviewClose = document.getElementById("qbOverviewClose");
+  const overviewStats = document.getElementById("qbOverviewStats");
+  const overviewSub = document.getElementById("qbOverviewSub");
+  const overviewBody = document.getElementById("qbOverviewBody");
+  const ovBarOk = document.getElementById("qbOvBarOk");
+  const ovBarBad = document.getElementById("qbOvBarBad");
+  let overviewOpen = false;
+  let currentQid = null;
+  let overviewSource = "btn";
+
+  let state = { answers: {}, flagged: {} };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let studyMode = "quiz";
+  const multiDraft = {};
+  const subjOpen = {};
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtText(str) {
+    // 支持 markdown 表格：连续的 '| a | b |' 行渲染为 <table>，分隔行 '|---|---|
+    const raw = String(str == null ? "" : str);
+    const lines = raw.split(/\r?\n/);
+    let out = "", i = 0;
+    const isRow = (l) => /^\s*\|.*\|\s*$/.test(l);
+    // 注意：此处不能用 {2,} 之类的量词 —— 本模板是 f-string，花括号会被 Python 先解析掉
+    const isSep = (l) => /^\s*\|\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|\s*$/.test(l);
+    while (i < lines.length) {
+      if (isRow(lines[i]) && i + 1 < lines.length && isSep(lines[i + 1])) {
+        const parseRow = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+        const head = parseRow(lines[i]);
+        const rows = [];
+        i += 2;
+        while (i < lines.length && isRow(lines[i]) && !isSep(lines[i])) {
+          rows.push(parseRow(lines[i]));
+          i++;
+        }
+        let t = '<div class="qb-md-table-wrap"><table class="qb-md-table"><thead><tr>';
+        head.forEach(h => t += "<th>" + escHtml(h) + "</th>");
+        t += "</tr></thead><tbody>";
+        rows.forEach(r => {
+          t += "<tr>";
+          for (let c = 0; c < head.length; c++) t += "<td>" + escHtml(r[c] == null ? "" : r[c]) + "</td>";
+          t += "</tr>";
+        });
+        t += "</tbody></table></div>";
+        out += t;
+        continue;
+      }
+      out += escHtml(lines[i]).replace(/\r?\n/g, "<br>");
+      i++;
+    }
+    return out;
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") return chosen === getJudgeLetter(q);
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    let objDone = 0, objOk = 0, allOk = 0, allBad = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++; if (rec.correct) { objOk++; allOk++; } else { allBad++; }
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML = `已做 <strong>${ansKeys.length} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+    if (ovFabSub) ovFabSub.textContent = `已做 ${ansKeys.length} / ${total}` + (objDone ? ` · 对${allOk} 错${allBad}` : "");
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => btn.addEventListener("click", () => { filterType = btn.dataset.type; renderAll(); }));
+    document.getElementById("qbRevBtn").addEventListener("click", () => { onlyRevised = !onlyRevised; renderAll(); });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => { onlyFlagged = !onlyFlagged; renderAll(); });
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) badges += `<span class="badge badge-rev">【修订】</span>`;
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded ? new Set(String(rec.chosen || "").toUpperCase().split("")) : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) { if (correctLetters.has(k)) cls += " correct"; }
+        else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) cls += " selected";
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions"><button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span></div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions"><button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button></div>`;
+      }
+    } else {
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button></div>`;
+    }
+
+    let fbCls = "qb-feedback" + (showAns ? " show" : "");
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const kpLine = q.kp
+      ? `<div class="qb-kp"><span class="qb-kp-code">考点 ${escHtml(q.kp.code)}</span><span class="qb-kp-title">${escHtml(q.kp.title)}</span></div>`
+      : "";
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head"><div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button></div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      kpLine +
+      bodyHtml +
+      `<div class="${fbCls}"><div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div><div>${fmtText(q.analysis || "暂无解析")}</div></div>` +
+      `</article>`;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) { alert("请先至少勾选一个选项再提交核对。"); return; }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    listEl.querySelectorAll("[data-redo]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.redo);
+      delete state.answers[qid]; delete multiDraft[qid];
+      saveState(); renderAll();
+    }));
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.toggleSubj);
+      subjOpen[qid] = !subjOpen[qid];
+      renderAll();
+    }));
+    listEl.querySelectorAll("[data-rate]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.rate);
+      const ok = btn.dataset.val === "ok";
+      state.answers[qid] = { chosen: "self", correct: ok };
+      if (ok) delete state.flagged[qid]; else state.flagged[qid] = true;
+      saveState(); renderAll();
+    }));
+    listEl.querySelectorAll("[data-flag]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.flag);
+      if (state.flagged[qid]) delete state.flagged[qid]; else state.flagged[qid] = true;
+      saveState(); renderAll();
+    }));
+  }
+
+  function detectCurrentQid() {
+    const cards = listEl.querySelectorAll(".qb-card");
+    if (!cards.length) return null;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const mid = vh * 0.5;
+    let best = null, bestDist = Infinity;
+    for (let i = 0; i < cards.length; i++) {
+      const r = cards[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) return Number(cards[i].id.replace("qb-card-", ""));
+      const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (dist < bestDist) { bestDist = dist; best = cards[i]; }
+    }
+    return best ? Number(best.id.replace("qb-card-", "")) : null;
+  }
+
+  function buildOverview() {
+    const total = QB_DATA.length;
+    const groups = {};
+    let done = 0, ok = 0, bad = 0, todo = 0, flagCnt = 0;
+    if (currentQid == null) currentQid = detectCurrentQid();
+    TYPE_ORDER.forEach(t => { groups[t] = []; });
+    QB_DATA.forEach(q => {
+      const rec = state.answers[q.id];
+      const hasRec = Boolean(rec && typeof rec.correct === "boolean");
+      let stat = "todo";
+      if (hasRec) { stat = rec.correct ? "ok" : "bad"; done++; if (rec.correct) ok++; else bad++; }
+      else todo++;
+      const flagged = Boolean(state.flagged[q.id]);
+      if (flagged) flagCnt++;
+      const type = groups[q.type] ? q.type : "其他";
+      if (!groups[type]) groups[type] = [];
+      groups[type].push({ q, stat, flagged });
+    });
+    const acc = done > 0 ? Math.round((ok / done) * 100) + "%" : "—";
+    const curQ = currentQid != null ? QB_DATA.find(x => x.id === currentQid) : null;
+    overviewSub.textContent = (curQ ? `当前 Q${curQ.id}（已定位） · ` : "") + `共 ${total} 题 · 正确率 ${acc} · 点击任意题号可跳到对应题目`;
+    overviewStats.innerHTML =
+      `<div class="qb-ov-stat"><strong>${done} / ${total}</strong><span>已做</span></div>` +
+      `<div class="qb-ov-stat is-ok"><strong>${ok}</strong><span>答对</span></div>` +
+      `<div class="qb-ov-stat is-bad"><strong>${bad}</strong><span>答错</span></div>` +
+      `<div class="qb-ov-stat is-todo"><strong>${todo}</strong><span>未做</span></div>` +
+      `<div class="qb-ov-stat"><strong>${acc}</strong><span>正确率</span></div>` +
+      `<div class="qb-ov-stat"><strong>${flagCnt}</strong><span>待二刷</span></div>`;
+    ovBarOk.style.width = total ? (ok / total * 100) + "%" : "0%";
+    ovBarBad.style.width = total ? (bad / total * 100) + "%" : "0%";
+
+    const order = TYPE_ORDER.concat(Object.keys(groups).filter(t => TYPE_ORDER.indexOf(t) === -1));
+    let html = "";
+    order.forEach(t => {
+      const arr = groups[t] || [];
+      if (!arr.length) return;
+      let gOk = 0, gBad = 0, gTodo = 0;
+      const cells = arr.map(item => {
+        if (item.stat === "ok") gOk++; else if (item.stat === "bad") gBad++; else gTodo++;
+        const stateText = item.stat === "ok" ? "答对" : (item.stat === "bad" ? "答错" : "未做");
+        const isCur = currentQid != null && item.q.id === currentQid;
+        const tip = `Q${item.q.id} · ${item.q.type} · ${stateText}${item.flagged ? " · 已标记待二刷" : ""}${isCur ? " · 当前题目" : ""}`;
+        return `<button type="button" class="qb-ov-cell is-${item.stat}${item.flagged ? " has-flag" : ""}${isCur ? " is-current" : ""}" data-ov-qid="${item.q.id}" title="${escHtml(tip)}" aria-label="${escHtml(tip)}">Q${item.q.id}</button>`;
+      }).join("");
+      html += `<section class="qb-ov-group"><div class="qb-ov-group-head"><span class="qb-ov-group-title">${escHtml(t)}</span><span class="qb-ov-group-meta">${arr.length} 题 · 对 ${gOk} · 错 ${gBad} · 未做 ${gTodo}</span></div><div class="qb-ov-grid">${cells}</div></section>`;
+    });
+    overviewBody.innerHTML = html || `<div class="qb-ov-empty">本章暂无题目。</div>`;
+  }
+
+  function scrollOverviewToCurrent() {
+    const cur = overviewBody.querySelector(".qb-ov-cell.is-current");
+    if (!cur) { overviewBody.scrollTop = 0; return; }
+    const cellRect = cur.getBoundingClientRect();
+    const bodyRect = overviewBody.getBoundingClientRect();
+    const delta = (cellRect.top + cellRect.height / 2) - (bodyRect.top + bodyRect.height / 2);
+    overviewBody.scrollTop = Math.max(0, overviewBody.scrollTop + delta);
+  }
+
+  function openOverview(source) {
+    overviewSource = source === "fab" ? "fab" : "btn";
+    currentQid = detectCurrentQid();
+    buildOverview();
+    overviewOpen = true;
+    overviewMask.hidden = false;
+    if (overviewBtn) overviewBtn.setAttribute("aria-expanded", "true");
+    if (overviewFab) overviewFab.setAttribute("aria-expanded", "true");
+    document.body.classList.add("qb-ov-open");
+    scrollOverviewToCurrent();
+    window.requestAnimationFrame(scrollOverviewToCurrent);
+    overviewClose.focus({ preventScroll: true });
+  }
+
+  function closeOverview(restoreFocus) {
+    if (!overviewOpen) return;
+    overviewOpen = false;
+    overviewMask.hidden = true;
+    if (overviewBtn) overviewBtn.setAttribute("aria-expanded", "false");
+    if (overviewFab) overviewFab.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("qb-ov-open");
+    if (restoreFocus) {
+      const target = overviewSource === "fab" ? overviewFab : overviewBtn;
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function jumpFromOverview(qid) {
+    const q = QB_DATA.find(x => x.id === qid);
+    if (!q) return;
+    closeOverview(false);
+    filterType = "全部";
+    onlyRevised = false;
+    onlyFlagged = false;
+    renderAll();
+    window.requestAnimationFrame(() => {
+      const card = document.getElementById("qb-card-" + qid);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("qb-flash");
+      void card.offsetWidth;
+      card.classList.add("qb-flash");
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+    if (overviewOpen) buildOverview();
+  }
+
+  if (overviewBtn) overviewBtn.addEventListener("click", () => openOverview("btn"));
+  if (overviewFab) overviewFab.addEventListener("click", () => openOverview("fab"));
+  if (overviewClose) overviewClose.addEventListener("click", () => closeOverview(true));
+  if (overviewMask) overviewMask.addEventListener("click", (e) => { if (e.target === overviewMask) closeOverview(true); });
+  if (overviewBody) overviewBody.addEventListener("click", (e) => {
+    const cell = e.target.closest ? e.target.closest(".qb-ov-cell") : null;
+    if (!cell) return;
+    jumpFromOverview(Number(cell.dataset.ovQid));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (overviewOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeOverview(true); }
+  });
+
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState(); renderAll();
+    }
+  });
+
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  loadState(); updateStats(); renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+</body>
+</html>

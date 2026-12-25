@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>计量经济学 · 第 1 章 导论</title>
+<style>
+/* ============================================================================
+ * Econ Folio — Warm Paper Editorial Theme
+ * Refined v3:
+ *   - Warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & interactive slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Slider Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+.sandbox-svg-wrap {
+  margin-top: 16px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 12px 14px 8px;
+}
+.sandbox-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+
+
+/* wf-back-index */
+.topbar-inner { gap: 12px; }
+.topbar-inner .brand { margin-right: auto; flex-shrink: 0; white-space: nowrap; }
+.back-index-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 12px 4px 0;
+  border-right: 1px solid var(--hairline);
+  transition: color 0.16s ease;
+}
+.back-index-link:hover { color: var(--primary); }
+.topbar .nav-links { gap: 1px; }
+.topbar .nav-links a { padding: 5px 6px; }
+@media (max-width: 720px) {
+  .topbar-inner { gap: 8px; padding: 10px 12px; }
+  .topbar-inner .brand { font-size: 12.5px; }
+  .back-index-link { font-size: 12px; padding: 3px 8px 3px 0; }
+}
+@media print {
+  .back-index-link { display: none !important; }
+}
+
+/* wf-sig-author */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy { flex: 1 1 380px; min-width: 0; }
+.cf-sig-colophon { font-size: 13.5px; opacity: 0.85; margin-left: auto; line-height: 1.85; }
+@media print {
+  footer.cf-sig-footer { display: flex !important; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .cf-sig-colophon { display: inline !important; opacity: 1 !important; color: #666666 !important; }
+}
+
+/* wf-qb-ux */
+#qbList .qb-card {
+  padding-left: 14px;
+  padding-right: 12px;
+  margin-left: -14px;
+  margin-right: -12px;
+  border-left: 2px solid transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#qbList .qb-card.wf-kbd-focus {
+  border-left-color: var(--primary, #cc785c);
+  background: rgba(204, 120, 92, 0.035);
+}
+.wf-kbd-hint {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted-soft, #8e8b82);
+  letter-spacing: 0.02em;
+}
+.wf-kbd-pop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 95;
+  display: none;
+  width: min(300px, calc(100vw - 40px));
+  background: rgba(250, 249, 245, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.12);
+  font-size: 12.5px;
+  color: var(--body, #3d3d3a);
+}
+.wf-kbd-pop.open { display: block; }
+.wf-kbd-pop-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 8px;
+}
+.wf-kbd-pop-close {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: none;
+  color: var(--muted, #6c6a64);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.wf-kbd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--hairline-soft, #ebe6df);
+}
+.wf-kbd-row:last-child { border-bottom: none; }
+.wf-kbd-pop kbd {
+  font-family: var(--font-mono, Consolas, monospace);
+  font-size: 11px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 3px;
+  padding: 0 5px;
+  color: var(--ink, #141413);
+}
+@media (max-width: 720px) {
+  .wf-kbd-hint, .wf-kbd-pop { display: none !important; }
+}
+@media print {
+  .wf-kbd-hint, .wf-kbd-pop { display: none !important; }
+  #qbList .qb-card.wf-kbd-focus { background: none !important; border-left-color: transparent !important; }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover { color: var(--ink, #141413); }
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links { display: none; }
+body.mode-qb #tabPanelNotes { display: none; }
+#tabPanelQB { display: none; }
+body.mode-qb #tabPanelQB { display: block; }
+
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle { font-size: 13.5px; color: var(--muted, #6c6a64); }
+
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-chip.active { background: var(--ink, #141413); border-color: var(--ink, #141413); color: var(--canvas, #faf9f5); }
+.qb-chip.chip-accent.active { background: var(--primary, #cc785c); border-color: var(--primary, #cc785c); color: #ffffff; }
+.qb-chip.chip-rev.active { background: var(--accent-success, #467353); border-color: var(--accent-success, #467353); color: #ffffff; }
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active { background: var(--primary, #cc785c); color: #ffffff; }
+.qb-stats-line { font-size: 13px; color: var(--body, #3d3d3a); font-variant-numeric: tabular-nums; }
+.qb-stats-line strong { color: var(--ink, #141413); font-weight: 600; }
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover { border-color: var(--accent-error, #9c4242); color: var(--accent-error, #9c4242); }
+
+.qb-card { border-bottom: 1px solid var(--hairline, #e6dfd8); padding: 22px 0 24px; }
+.qb-card:last-child { border-bottom: none; }
+.qb-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.qb-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.qb-qid { font-family: var(--font-mono, monospace); font-size: 13px; font-weight: 600; color: var(--ink, #141413); }
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem { font-size: 15px; line-height: 1.82; color: var(--body-strong, #252523); margin-bottom: 12px; }
+.qb-md-table { width: 100%; border-collapse: collapse; margin: 12px 0 14px; font-size: 13px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.qb-md-table th, .qb-md-table td { border: 1px solid var(--hairline, #e6dfd8); padding: 6px 9px; text-align: left; vertical-align: top; }
+.qb-md-table th { background: rgba(0, 0, 0, 0.025); font-weight: 600; color: var(--body-strong, #252523); }
+.qb-md-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.012); }
+.qb-md-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.qb-kp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -5px 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted, #6c6a64); }
+.qb-kp-code { font-family: var(--font-mono, monospace); font-size: 11.5px; font-weight: 600; color: var(--primary-active, #a9583e); background: rgba(204, 120, 92, 0.10); border: 1px solid rgba(204, 120, 92, 0.22); border-radius: 999px; padding: 1px 8px; letter-spacing: 0; white-space: nowrap; }
+.qb-kp-title { color: var(--body, #3d3d3a); }
+.qb-card.mm-flash { animation: mmFlash 1.8s ease; border-radius: 8px; }
+
+.qb-options { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) { border-color: var(--primary, #cc785c); background: var(--primary-tint, rgba(204, 120, 92, 0.06)); }
+.qb-opt-key { font-family: var(--font-mono, monospace); font-size: 12.5px; font-weight: 600; color: var(--muted, #6c6a64); min-width: 18px; flex-shrink: 0; padding-top: 1px; }
+.qb-opt.selected { border-color: var(--primary, #cc785c); background: var(--primary-tint, rgba(204, 120, 92, 0.08)); color: var(--ink, #141413); }
+.qb-opt.selected .qb-opt-key { color: var(--primary-active, #a9583e); }
+.qb-opt.correct { border-color: #467353; background: #f2f7f3; color: #1f3d28; }
+.qb-opt.correct .qb-opt-key { color: #467353; }
+.qb-opt.wrong { border-color: #9c4242; background: #fbf3f3; color: #5e2222; }
+.qb-opt.wrong .qb-opt-key { color: #9c4242; }
+.qb-opt:disabled { cursor: default; }
+
+.qb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); }
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-btn-sub.active-ok { background: #f2f7f3; border-color: #467353; color: #2c5238; }
+.qb-btn-sub.active-bad { background: rgba(204, 120, 92, 0.12); border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show { display: block; }
+.qb-feedback.ok { border-left-color: #467353; }
+.qb-feedback.bad { border-left-color: #9c4242; }
+.qb-ans-line { font-weight: 600; color: var(--ink, #141413); margin-bottom: 5px; }
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+/* 刷题总览（答题卡） */
+body.qb-ov-open { overflow: hidden; }
+.qb-ov-btn {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, border-color 0.14s;
+}
+.qb-ov-btn:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); }
+.qb-ov-btn:focus-visible { outline: 2px solid var(--primary, #cc785c); outline-offset: 2px; }
+.qb-ov-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px 9px 11px;
+  border: 1px solid var(--primary, #cc785c);
+  border-radius: 999px;
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(204, 120, 92, 0.32), 0 2px 6px rgba(20, 20, 19, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.qb-ov-fab:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); transform: translateY(-2px); }
+.qb-ov-fab:focus-visible { outline: 2px solid var(--ink, #141413); outline-offset: 3px; }
+body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
+.qb-ov-fab-ico { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; flex-shrink: 0; }
+.qb-ov-fab-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }
+.qb-ov-fab-main { font-size: 13px; font-weight: 700; }
+.qb-ov-fab-sub { font-size: 10.5px; opacity: 0.9; font-variant-numeric: tabular-nums; }
+.qb-ov-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+}
+.qb-ov-mask[hidden] { display: none; }
+.qb-ov-card {
+  width: min(760px, 100%);
+  max-height: min(84vh, 780px);
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas, #faf9f5);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(20, 20, 19, 0.28);
+  overflow: hidden;
+}
+.qb-ov-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-ov-head h3 {
+  margin: 0;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-ov-sub { margin-top: 3px; font-size: 12.5px; color: var(--muted, #6c6a64); }
+.qb-ov-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.qb-ov-close:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-ov-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 20px 10px;
+}
+.qb-ov-stat {
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 9px;
+  background: var(--surface-soft, #f5f0e8);
+  padding: 8px 4px;
+  text-align: center;
+}
+.qb-ov-stat strong { display: block; font-size: 17px; line-height: 1.35; font-weight: 700; color: var(--ink, #141413); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qb-ov-stat span { display: block; font-size: 11.5px; color: var(--muted, #6c6a64); margin-top: 1px; }
+.qb-ov-stat.is-ok strong { color: #2f6b45; }
+.qb-ov-stat.is-bad strong { color: #9c4242; }
+.qb-ov-stat.is-todo strong { color: var(--muted, #6c6a64); }
+.qb-ov-bar {
+  display: flex;
+  height: 8px;
+  margin: 0 20px;
+  border-radius: 999px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  overflow: hidden;
+}
+.qb-ov-bar i { display: block; height: 100%; transition: width 0.25s ease; }
+.qb-ov-bar .ok { background: #5b9b72; }
+.qb-ov-bar .bad { background: #c56a6a; }
+.qb-ov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px 12px;
+  font-size: 12px;
+  color: var(--muted, #6c6a64);
+}
+.qb-ov-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.qb-ov-dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid transparent; display: inline-block; }
+.qb-ov-dot.ok { background: #e3f2e8; border-color: #467353; }
+.qb-ov-dot.bad { background: #fbe9e9; border-color: #9c4242; }
+.qb-ov-dot.todo { background: #f5f0e8; border-color: #d8cfc4; }
+.qb-ov-dot.flag { background: transparent; border: none; position: relative; }
+.qb-ov-dot.flag::after { content: ""; position: absolute; right: 0; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--primary, #cc785c); }
+.qb-ov-dot.cur { background: transparent; border: 2px solid var(--ink, #141413); }
+.qb-ov-legend-tip { margin-left: auto; }
+.qb-ov-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 20px 20px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-ov-group { padding-top: 14px; }
+.qb-ov-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.qb-ov-group-title { font-size: 13.5px; font-weight: 700; color: var(--ink, #141413); }
+.qb-ov-group-meta { font-size: 12px; color: var(--muted, #6c6a64); font-variant-numeric: tabular-nums; }
+.qb-ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 7px; padding-top: 8px; }
+.qb-ov-cell {
+  position: relative;
+  border: 1px solid #d8cfc4;
+  background: #f5f0e8;
+  color: var(--muted, #6c6a64);
+  border-radius: 7px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 6px 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.qb-ov-cell:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(20, 20, 19, 0.12); border-color: var(--primary, #cc785c); }
+.qb-ov-cell:focus-visible { outline: 2px solid var(--primary, #cc785c); outline-offset: 2px; }
+.qb-ov-cell.is-ok { background: #e3f2e8; border-color: #5b9b72; color: #1f4d30; }
+.qb-ov-cell.is-bad { background: #fbe9e9; border-color: #c56a6a; color: #6b2323; }
+.qb-ov-cell.is-current { z-index: 1; outline: 2px solid var(--ink, #141413); outline-offset: 1px; box-shadow: 0 0 0 5px rgba(204, 120, 92, 0.24); font-weight: 800; }
+.qb-ov-cell.is-current::before { content: "当前"; position: absolute; left: 50%; top: -9px; transform: translateX(-50%); background: var(--ink, #141413); color: var(--canvas, #faf9f5); font-family: var(--font-body, "Microsoft YaHei", sans-serif); font-size: 9px; font-weight: 600; line-height: 1.5; padding: 0 4px; border-radius: 4px; white-space: nowrap; pointer-events: none; }
+.qb-ov-cell.has-flag::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary, #cc785c);
+}
+.qb-ov-empty { padding: 26px 0 8px; text-align: center; font-size: 13px; color: var(--muted, #6c6a64); }
+.qb-card.qb-flash { animation: qbCardFlash 1.7s ease; border-radius: 8px; }
+@keyframes qbCardFlash { 0% { background: rgba(204, 120, 92, 0.20); } 100% { background: transparent; } }
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+  .qb-ov-mask { padding: 10px; align-items: flex-end; }
+  .qb-ov-card { max-height: 88vh; }
+  .qb-ov-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qb-ov-grid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  .qb-ov-fab { right: 12px; bottom: 14px; padding: 8px 13px 8px 9px; }
+}
+/* === QB-INJECT-STYLE-END === */
+</style>
+<meta name="author" content="我的学习站">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="manifest" href="../manifest.json">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-index-link" data-wf-back="index" href="../index.html" title="返回总目录">← 目录</a>
+    <div class="brand">计量经济学 · <span>第 1 章</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(115)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">导图</a>
+      <a href="#concepts">核心概念</a>
+      <a href="#formulas">公式速查</a>
+      <a href="#practice">练习自测</a>
+    </nav>
+  </div>
+</header>
+
+
+
+
+
+
+
+
+<style>
+/* Ch01 formula table: allow wrapping in narrow panes */
+#formulas .formula-row .col-name { min-width: 148px; white-space: normal; }
+#formulas .formula-row .col-formula { min-width: 0; white-space: normal; }
+#formulas .formula-row .col-alt { min-width: 0; }
+#formulas .formula-row .fname { white-space: normal; }
+</style>
+
+
+<style>
+.kp-refs { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--hairline); border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; vertical-align: middle; letter-spacing: 0; }
+/* Ch01 formula table: allow wrapping in narrow panes */
+#formulas .formula-row .col-name { min-width: 148px; white-space: normal; }
+#formulas .formula-row .col-formula { min-width: 0; white-space: normal; }
+#formulas .formula-row .col-alt { min-width: 0; }
+#formulas .formula-row .fname { white-space: normal; }
+
+/* CH01-MINDMAP-CSS-START */
+#mindmap { padding-bottom: 30px; }
+#mindmap .mm-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+#mindmap .mm-top h2 { margin-bottom: 4px; }
+#mindmap .mm-lead { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 640px; }
+#mindmap .mm-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+#mindmap .mm-tool { border: 1px solid var(--hairline); background: var(--canvas); color: var(--muted); font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+#mindmap .mm-tool:hover { border-color: var(--primary); color: var(--primary-active); }
+#mindmap .mm-tool.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+#mindmap .mm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 18px; }
+#mindmap .mm-pill { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--hairline); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+#mindmap .mm-pill strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+#mindmap .mm-pill-ok { color: var(--accent-success); border-color: rgba(70, 115, 83, .28); background: rgba(70, 115, 83, .08); font-weight: 600; }
+#mindmap .mm-tip { display: none; font-size: 12px; color: var(--primary-active); margin-left: auto; }
+#mindmap.mask-on .mm-tip { display: inline; }
+#mindmap .mm-root { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 0; padding: 10px 16px; background: var(--ink); color: var(--canvas); border-radius: 12px; box-shadow: 0 8px 20px rgba(20, 20, 19, .12); max-width: 100%; }
+#mindmap .mm-root-tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; opacity: .68; }
+#mindmap .mm-root-title { font-size: 19px; font-weight: 700; letter-spacing: .04em; line-height: 1.3; }
+#mindmap .mm-root-sub { font-size: 12px; opacity: .72; line-height: 1.5; }
+#mindmap .mm-stem { width: 2px; height: 14px; background: var(--hairline); margin-left: 23px; }
+#mindmap .mm-branches { margin-left: 24px; padding-left: 22px; border-left: 2px solid var(--hairline); display: flex; flex-direction: column; gap: 12px; }
+#mindmap .mm-branch { position: relative; }
+#mindmap .mm-branch::before { content: ""; position: absolute; left: -22px; top: 23px; width: 22px; height: 2px; background: var(--hairline); }
+#mindmap .mm-branch-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--hairline); border-radius: 11px; background: linear-gradient(90deg, var(--surface-soft), var(--canvas) 78%); cursor: pointer; text-align: left; font-family: var(--font-body); transition: border-color .15s, box-shadow .15s; }
+#mindmap .mm-branch-head:hover { border-color: #d8c3b5; box-shadow: 0 4px 12px rgba(20, 20, 19, .05); }
+#mindmap .mm-bno { flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 700; line-height: 1.55; color: #ffffff; background: var(--primary); border-radius: 7px; padding: 1px 7px; }
+#mindmap .mm-btxt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+#mindmap .mm-btitle { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+#mindmap .mm-bkey { font-size: 12px; color: var(--muted); line-height: 1.55; }
+#mindmap .mm-bmeta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+#mindmap .mm-bcnt { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.5; }
+#mindmap .mm-caret { font-size: 11px; color: var(--muted-soft); line-height: 1; transition: transform .18s; }
+#mindmap .mm-branch.collapsed .mm-caret { transform: rotate(-90deg); }
+#mindmap .mm-branch.collapsed .mm-leaves { display: none; }
+#mindmap .mm-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 9px 0 2px 12px; padding-left: 14px; border-left: 2px dotted #e2d8cb; }
+#mindmap .mm-item { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 10px; transition: border-color .16s, box-shadow .16s; overflow: hidden; }
+#mindmap .mm-item:hover { border-color: #d8c3b5; }
+#mindmap .mm-item.open { grid-column: 1 / -1; border-color: #d8b6a5; box-shadow: 0 8px 20px rgba(20, 20, 19, .07); }
+#mindmap .mm-kp { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 9px 11px; border: none; background: transparent; text-align: left; cursor: pointer; font-family: var(--font-body); }
+#mindmap .mm-kp:hover { background: var(--primary-tint); }
+#mindmap .mm-kp:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 10px; }
+#mindmap .mm-code { flex-shrink: 0; margin-top: 1px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1.65; color: var(--primary-active); background: var(--primary-tint-strong); border-radius: 5px; padding: 0 5px; }
+#mindmap .mm-kp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#mindmap .mm-title { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.5; transition: filter .18s, opacity .18s; }
+#mindmap .mm-mnem { font-size: 12px; color: var(--muted); line-height: 1.55; transition: filter .18s, opacity .18s; }
+#mindmap .mm-qcnt { flex-shrink: 0; margin-top: 1px; font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.7; }
+#mindmap .mm-item.open .mm-qcnt { color: var(--primary-active); }
+#mindmap .mm-detail { display: none; padding: 0 11px 11px; }
+#mindmap .mm-item.open .mm-detail { display: block; }
+#mindmap .mm-detail ul { margin: 0 0 8px; padding: 10px 0 0 17px; border-top: 1px dashed var(--hairline); }
+#mindmap .mm-detail li { font-size: 13px; line-height: 1.78; color: var(--body); margin: 4px 0; }
+#mindmap .mm-detail li::marker { color: var(--primary); }
+#mindmap .mm-qids { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 8px; border-top: 1px dashed var(--hairline); }
+#mindmap .mm-qids-label { font-size: 11.5px; color: var(--muted); margin-right: 1px; }
+#mindmap .mm-q { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; padding: 1px 7px; border: 1px solid var(--hairline); border-radius: 6px; background: var(--surface-soft); color: var(--body); cursor: pointer; transition: border-color .14s, color .14s, background .14s; }
+#mindmap .mm-q:hover { border-color: var(--primary); background: var(--primary-tint); color: var(--primary-active); }
+#mindmap .mm-ref { margin-left: auto; font-size: 12px; color: var(--primary-active); text-decoration: none; white-space: nowrap; }
+#mindmap .mm-ref:hover { text-decoration: underline; }
+#mindmap.mask-on .mm-title,
+#mindmap.mask-on .mm-mnem { filter: blur(5px); opacity: .5; }
+#mindmap.mask-on .mm-item.revealed .mm-title,
+#mindmap.mask-on .mm-item.revealed .mm-mnem { filter: none; opacity: 1; }
+#mindmap.mask-on .mm-item.open .mm-detail { display: none; }
+/* 要点强调：加粗关键词 / 荧光公式；整行公式单独成块 */
+#mindmap .mm-detail li strong { font-weight: 700; color: var(--ink); }
+#mindmap .mm-detail li mark.mm-f { background: linear-gradient(180deg, transparent 52%, rgba(246, 202, 96, .58) 52%); color: var(--ink); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; padding: 0 2px; border-radius: 2px; }
+#mindmap .mm-detail li.mm-fb { list-style: none; margin-left: -17px; }
+#mindmap .mm-detail li.mm-fb mark.mm-f { display: block; text-align: center; padding: 8px 12px; margin: 3px 0; background: rgba(246, 202, 96, .22); border: 1px solid rgba(204, 120, 92, .22); border-radius: 8px; font-size: 13px; line-height: 1.7; }
+/* 公式速查表里的公式与导图统一样式 */
+.formula-row .m { font-family: var(--font-mono); font-size: 12.5px; }
+#formulas .formula-row .m { background: rgba(246, 202, 96, .16); padding: 1px 5px; border-radius: 4px; }
+@keyframes mmFlash { 0% { background: rgba(204, 120, 92, .18); } 100% { background: transparent; } }
+.qb-card.mm-flash { animation: mmFlash 1.8s ease; border-radius: 8px; }
+@media (max-width: 640px) {
+  #mindmap .mm-leaves { grid-template-columns: 1fr; margin-left: 8px; padding-left: 12px; }
+  #mindmap .mm-branches { margin-left: 10px; padding-left: 14px; }
+  #mindmap .mm-branch::before { left: -14px; width: 14px; }
+  #mindmap .mm-stem { margin-left: 9px; }
+  #mindmap .mm-tip { margin-left: 0; }
+}
+/* CH01-MINDMAP-CSS-END */
+</style>
+<div id="tabPanelNotes">
+<main class="container">
+  <section class="hero">
+    <h1>第 1 章 · 导论</h1>
+    <div class="hero-meta">Econometrics · 配套真实题库 115 题 · 单选 40 / 多选 22 / 判断 31 / 简答与分析 22</div>
+    <p>这一章是整个课程的「地图」：计量经济学是什么、和相邻学科差在哪、模型由哪些零件组成、经济关系和数据各分几类、建模要过哪四道检验关、随机误差项从哪来、估计量好在哪里。本页已按「章节鸟瞰思维导图 → 33 个考点 → 115 题」重组：每个考点有固定编号，导图里点题号可直接跳转刷题，每道题的题干下和解析浮层里都标着所属考点。切到「全量题库」可刷题，答案与解析都配齐了。</p>
+  </section>
+
+  <!-- CH01-MINDMAP-START -->
+<section id="mindmap" class="section-card section-wide">
+  <div class="mm-top">
+    <div>
+      <h2><span class="sec-num">00</span>章节鸟瞰 · 思维导图</h2>
+      <p class="mm-lead">一张图记全章：五个模块 → 33 个考点。先背粗枝口诀，再点考点看要点；展开后点题号可直接跳到对应题目。编号与「核心概念」的考点编号一致；要点里加粗是关键词、荧光是公式。</p>
+    </div>
+    <div class="mm-tools" role="group" aria-label="导图显示控制">
+      <button type="button" class="mm-tool" id="mmExpandAll">全部展开</button>
+      <button type="button" class="mm-tool" id="mmCollapseAll">全部收起</button>
+      <button type="button" class="mm-tool" id="mmMaskToggle">遮盖自测</button>
+    </div>
+  </div>
+  <div class="mm-legend">
+    <span class="mm-pill"><strong>5</strong> 大模块</span>
+    <span class="mm-pill"><strong>33</strong> 个考点</span>
+    <span class="mm-pill"><strong>115</strong> 题全覆盖</span>
+    <span class="mm-pill mm-pill-ok">缺口 0</span>
+    <span class="mm-tip">遮盖已开：先回忆口诀，单击考点揭晓；退出后可看要点。</span>
+  </div>
+  <div class="mm-canvas">
+    <div class="mm-root">
+      <span class="mm-root-tag">CH.01</span>
+      <span class="mm-root-title">导论</span>
+      <span class="mm-root-sub">经济理论 → 模型 → 数据 → 检验 → 应用</span>
+    </div>
+    <div class="mm-stem" aria-hidden="true"></div>
+    <div class="mm-branches">
+      <section class="mm-branch" data-branch="1.1">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">1.1</span>
+          <span class="mm-btxt"><span class="mm-btitle">学科定位</span><span class="mm-bkey">定 · 分 · 人 · 器：是什么 → 分几类 → 谁奠基 → 用什么</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">5 考点 · 24 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="1.1.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.1.1</span>
+              <span class="mm-kp-body"><span class="mm-title">定义与研究对象</span><span class="mm-mnem">理论指导 · 数据依据 · 随机现象 · 经验研究 · 方法论</span></span>
+              <span class="mm-qcnt">8 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>定义：在经济理论指导下，以事实和数据为依据，运用数学和统计方法，对具有<strong>随机性特征</strong>的经济现象进行经验研究的<strong>方法论学科</strong>。</li><li>研究对象：不是纯逻辑推导或国民经济核算，而是基于<strong>观测或实验数据</strong>对经济关系做<strong>经验估计与检验</strong>；宏观、微观、家庭、企业、政策、利率等都在范围内。</li><li>研究目标：实证分析＝构建模型并用实际数据验证、检验理论假设；既描述现象，更要<strong>验证经济理论</strong>，<strong>绝不是纯理论学科</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="3">Q3</button><button type="button" class="mm-q" data-qid="8">Q8</button><button type="button" class="mm-q" data-qid="12">Q12</button><button type="button" class="mm-q" data-qid="45">Q45</button><button type="button" class="mm-q" data-qid="48">Q48</button><button type="button" class="mm-q" data-qid="68">Q68</button><button type="button" class="mm-q" data-qid="76">Q76</button><button type="button" class="mm-q" data-qid="77">Q77</button><a class="mm-ref" href="#sec-11">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.1.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.1.2</span>
+              <span class="mm-kp-body"><span class="mm-title">交叉学科与学科属性</span><span class="mm-mnem">经济 + 数学 + 统计 → 交叉 · 实证 · 预测；归应用经济学</span></span>
+              <span class="mm-qcnt">8 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>计量经济学是经济学、统计学、数学<strong>交叉形成</strong>的方法论学科，但三者简单相加<strong>不能替代它</strong>。</li><li>学科属性：<strong>交叉性、实证性、预测导向性</strong>；通常归入<strong>应用经济学</strong>，不是理论经济学，也不等于数理经济学。</li><li>与经济统计学（偏采集描述、<strong>不做因果推断</strong>）、数理经济学（数学演绎、一般<strong>不含随机项</strong>）区别明显；<strong>经济理论定问题，统计学给推断方法，数学给模型形式</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="16">Q16</button><button type="button" class="mm-q" data-qid="54">Q54</button><button type="button" class="mm-q" data-qid="74">Q74</button><button type="button" class="mm-q" data-qid="82">Q82</button><button type="button" class="mm-q" data-qid="86">Q86</button><button type="button" class="mm-q" data-qid="93">Q93</button><button type="button" class="mm-q" data-qid="108">Q108</button><button type="button" class="mm-q" data-qid="113">Q113</button><a class="mm-ref" href="#sec-11">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.1.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.1.3</span>
+              <span class="mm-kp-body"><span class="mm-title">学科分类与分支</span><span class="mm-mnem">理论 vs 应用 · 五大分支 · 广义三含一不含</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>按研究内容与目的分：<strong>理论计量经济学</strong>（研究估计、检验方法的理论性质）与<strong>应用计量经济学</strong>（用方法解决实际问题）。</li><li>常见专门分支：时间序列、微观、金融、面板数据、计算计量经济学。</li><li>广义计量经济学含回归分析、投入产出分析、时间序列分析，<strong>不含相关分析</strong>；狭义计量经济学<strong>主要指回归分析</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="27">Q27</button><button type="button" class="mm-q" data-qid="29">Q29</button><button type="button" class="mm-q" data-qid="43">Q43</button><a class="mm-ref" href="#sec-11">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.1.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.1.4</span>
+              <span class="mm-kp-body"><span class="mm-title">奠基人与发展</span><span class="mm-mnem">Frisch 1926 · 仿 biometrics 造词 · 首届诺奖</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>拉格纳·弗瑞希</strong>（Ragnar Frisch）<strong>1926 年</strong>模仿 biometrics（生物计量学）造出 econometrics 一词，是奠基人之一，与丁伯根同获<strong>首届诺贝尔经济学奖</strong>。</li><li>计量经济学的发展与<strong>现代统计学、计算技术</strong>（计量软件、数值计算）的进步密切相关。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="20">Q20</button><button type="button" class="mm-q" data-qid="71">Q71</button><a class="mm-ref" href="#sec-11">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.1.5">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.1.5</span>
+              <span class="mm-kp-body"><span class="mm-title">核心工具与基本思想</span><span class="mm-mnem">概率统计是核心工具；统计推断 = 样本 → 总体</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>核心工具：<strong>概率论与数理统计</strong>，用于在随机环境中做推断和决策；统计推断的本质是<strong>用样本推断总体</strong>。</li><li>完整分析的工具链：经济理论与先验信息（设定）＋回归分析/OLS＋t/F 假设检验＋异方差、自相关稳健推断＋计量软件数值计算。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="36">Q36</button><button type="button" class="mm-q" data-qid="62">Q62</button><button type="button" class="mm-q" data-qid="79">Q79</button><a class="mm-ref" href="#sec-11">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="1.2">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">1.2</span>
+          <span class="mm-btxt"><span class="mm-btitle">模型要素与变量</span><span class="mm-bkey">五要素 · 四概念 · 两类变量 · 两类参数</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">6 考点 · 24 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="1.2.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.2.1</span>
+              <span class="mm-kp-body"><span class="mm-title">模型五要素与随机误差项</span><span class="mm-mnem">一方程 · 两变量 · 参数 · 随机项（恒等方程除外）</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>完整计量经济模型包括：<strong>方程式、解释变量、被解释变量、参数、随机误差项</strong>（<strong>恒等方程除外</strong>）。</li><li>例：消费函数 <mark class="mm-f">Cₜ = β₀ + β₁Yₜ + μₜ</mark> —— C 为被解释变量、Y 为解释变量、β 为参数、μ 为随机误差项。</li><li>随机误差项 μ 把未纳入模型的因素、观测误差与随机性打包进来；<strong>七个来源</strong>（未知因素、理论模糊、数据欠缺、细小因素综合、设定误差、观测误差、内在随机性）见笔记 2.4，本套题库未单独命题，<strong>作拓展记忆</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="58">Q58</button><button type="button" class="mm-q" data-qid="111">Q111</button><a class="mm-ref" href="#sec-12">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.2.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.2.2</span>
+              <span class="mm-kp-body"><span class="mm-title">被解释变量与解释变量</span><span class="mm-mnem">Y = 被解释 / 应变量 / 因变量 / 回归子；X = 解释 / 自变量 / 回归元</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>被解释变量 Y</strong>：模型要解释或预测的对象，也叫应变量、因变量、回归子，<strong>一定是内生变量</strong>。</li><li><strong>解释变量 X</strong>：用来预测或解释 Y 的变量，也叫自变量、回归元；基本形式 <mark class="mm-f">Y = f(X) + ε</mark> 中 X 就是解释变量。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="5">Q5</button><button type="button" class="mm-q" data-qid="35">Q35</button><button type="button" class="mm-q" data-qid="53">Q53</button><button type="button" class="mm-q" data-qid="114">Q114</button><a class="mm-ref" href="#sec-12">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.2.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.2.3</span>
+              <span class="mm-kp-body"><span class="mm-title">变量 · 参数 · 估计量 · 估计值</span><span class="mm-mnem">变量会变 · 参数未知 · 估计量是随机变量（公式）· 估计值是数（一次猜测）</span></span>
+              <span class="mm-qcnt">7 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>变量可观测、会变动；参数是总体中刻画关系本质的<strong>未知常数</strong>，<strong>只能用样本去估计</strong>。</li><li>参数估计量是以公式表示的样本函数，抽样前是<strong>随机变量</strong>、有抽样分布（均值看无偏性，方差/标准误看精确度）；把具体样本代入公式算出的数才是<strong>参数估计值</strong>，是对总体参数的一次最佳猜测，<strong>不等于真值</strong>。</li><li>参数估计不是找唯一公式把样本完美拟合；回归系数 8% 是<strong>平均意义上的估计</strong>，<strong>不能直接读成</strong>「个体多读一年书必多挣 8%」的确定性因果。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="28">Q28</button><button type="button" class="mm-q" data-qid="49">Q49</button><button type="button" class="mm-q" data-qid="70">Q70</button><button type="button" class="mm-q" data-qid="83">Q83</button><button type="button" class="mm-q" data-qid="102">Q102</button><button type="button" class="mm-q" data-qid="110">Q110</button><button type="button" class="mm-q" data-qid="115">Q115</button><a class="mm-ref" href="#sec-12">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.2.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.2.4</span>
+              <span class="mm-kp-body"><span class="mm-title">内生变量与外生变量</span><span class="mm-mnem">内生 → 模型内定；外生 → 模型外给定；被解释必为内生</span></span>
+              <span class="mm-qcnt">7 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>内生变量</strong>由模型内部结构决定（如联立系统中的消费 C、收入 Y）；<strong>外生变量</strong>由模型外部给定（政府支出、政策、控制、滞后、虚拟变量等）。</li><li>按变量性质分：内生变量 / 外生变量；<strong>被解释变量一定是内生变量</strong>。</li><li>单方程模型的解释变量须为<strong>外生变量或先决变量</strong>：政策变量、控制变量、外生变量可以；<strong>当期内生变量不行</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="2">Q2</button><button type="button" class="mm-q" data-qid="13">Q13</button><button type="button" class="mm-q" data-qid="23">Q23</button><button type="button" class="mm-q" data-qid="44">Q44</button><button type="button" class="mm-q" data-qid="46">Q46</button><button type="button" class="mm-q" data-qid="59">Q59</button><button type="button" class="mm-q" data-qid="112">Q112</button><a class="mm-ref" href="#sec-13">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.2.5">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.2.5</span>
+              <span class="mm-kp-body"><span class="mm-title">两类参数</span><span class="mm-mnem">结构参数（β）+ 分布参数（σ²）</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>计量模型有两类参数需要估计：<strong>结构参数</strong>（如 β₀、β₁）和随机误差项的<strong>分布参数</strong>（如 σ²）。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="64">Q64</button><a class="mm-ref" href="#sec-12">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.2.6">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.2.6</span>
+              <span class="mm-kp-body"><span class="mm-title">变量可观测性与变量类型</span><span class="mm-mnem">变量必须可观测；可分类、可虚拟，不必连续</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>建模所选变量必须具有<strong>可观测性</strong>，能从数据中取得。</li><li>虚拟变量是对<strong>没有直接观测的定性属性</strong><strong>人为赋值（0/1）</strong>，赋值后进入模型；变量<strong>不要求连续</strong>，可以是分类变量。</li><li>易错：说「变量可以是非可观测的虚拟变量」<strong>是错的</strong>——进入模型的变量<strong>必须可观测</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="22">Q22</button><button type="button" class="mm-q" data-qid="69">Q69</button><button type="button" class="mm-q" data-qid="73">Q73</button><a class="mm-ref" href="#sec-13">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="1.3">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">1.3</span>
+          <span class="mm-btxt"><span class="mm-btitle">经济关系与模型设定</span><span class="mm-bkey">四类关系 · 动静之分 · 因果方向 · 设定原则 · 函数形式</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">5 考点 · 22 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="1.3.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.3.1</span>
+              <span class="mm-kp-body"><span class="mm-title">四类经济关系</span><span class="mm-mnem">行为 · 技术 · 制度 → 含随机项；定义（恒等式）→ 不含、不估计</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>行为关系</strong>（消费函数、菲利普斯曲线）、<strong>技术关系</strong>（C-D 生产函数、降雨气温对农业产出）、<strong>制度关系</strong>（最低工资法、碳交易、贸易协定虚拟变量）<strong>都要含随机误差项</strong>。</li><li><strong>定义关系</strong>是会计/核算恒等式（<mark class="mm-f">Y = C + I + G + NX</mark>、利润 = 营收 − 成本），<strong>不含随机误差项、无需估计</strong>。</li><li>辨析：政策利率变量属于政策变量，<strong>不等于制度关系</strong>；碳交易、贸易协定、最低工资法等制度安排<strong>才对应制度关系</strong>；研究方案中要分清制度、行为、技术关系各自的代表变量。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="55">Q55</button><button type="button" class="mm-q" data-qid="56">Q56</button><button type="button" class="mm-q" data-qid="66">Q66</button><button type="button" class="mm-q" data-qid="100">Q100</button><button type="button" class="mm-q" data-qid="101">Q101</button><a class="mm-ref" href="#sec-14">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.3.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.3.2</span>
+              <span class="mm-kp-body"><span class="mm-title">静态模型与动态模型</span><span class="mm-mnem">只有当期 = 静态；含滞后项（Yₜ₋₁ 或 Cₜ₋₁）= 动态</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>静态模型<strong>只含当期变量</strong>：<mark class="mm-f">Cₜ = β₀ + β₁Yₜ + μₜ</mark>。</li><li>含<strong>滞后解释变量</strong>（Yₜ₋₁）或<strong>滞后被解释变量</strong>（Cₜ₋₁）等滞后项的是<strong>动态模型</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="30">Q30</button><a class="mm-ref" href="#sec-14">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.3.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.3.3</span>
+              <span class="mm-kp-body"><span class="mm-title">因果方向与联立方程</span><span class="mm-mnem">单向 → 单方程；双向 → 联立方程；因果不明 → 误设</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>单向因果可用单方程</strong>；双向因果（平均工资 ↔ 物价、消费 ↔ 收入）<strong>必须用联立方程</strong>，否则估计<strong>有偏且不一致</strong>。</li><li>模型设定时必须<strong>明确变量之间的因果关系</strong>，否则可能导致<strong>模型误设</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="63">Q63</button><button type="button" class="mm-q" data-qid="88">Q88</button><button type="button" class="mm-q" data-qid="90">Q90</button><a class="mm-ref" href="#sec-14">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.3.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.3.4</span>
+              <span class="mm-kp-body"><span class="mm-title">模型设定原则</span><span class="mm-mnem">理论先行 · 形式适当 · 变量可观测 · 可识别 · 前提满足 · 避免共线 · 不求复杂</span></span>
+              <span class="mm-qcnt">8 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>设定应<strong>基于经济理论和数据特征</strong>，选择适当的数学形式（并比较选择，不是一选定终身），<strong>不能完全依赖数据驱动</strong>。</li><li>原则还包括：<strong>变量可观测、模型可识别、满足估计方法前提、尽量避免多重共线性</strong>；<strong>不是越复杂越好</strong>、不必纳入所有变量、不盲目追求非线性和交互项。</li><li>设定类简答（广告支出对销量、预测住房价格）按<strong>「理论 → 变量 → 方程 → 参数含义」四步作答</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="9">Q9</button><button type="button" class="mm-q" data-qid="14">Q14</button><button type="button" class="mm-q" data-qid="31">Q31</button><button type="button" class="mm-q" data-qid="47">Q47</button><button type="button" class="mm-q" data-qid="78">Q78</button><button type="button" class="mm-q" data-qid="81">Q81</button><button type="button" class="mm-q" data-qid="97">Q97</button><button type="button" class="mm-q" data-qid="98">Q98</button><a class="mm-ref" href="#sec-22">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.3.5">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.3.5</span>
+              <span class="mm-kp-body"><span class="mm-title">函数形式与弹性</span><span class="mm-mnem">有 ln 读百分比：两边 ln = 弹性；仅 Y 有 ln = 增长率；仅 X 有 ln = β₁/100</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>线性-线性</strong>：X 每增 1 单位，Y 平均增 β₁ 单位；<strong>双对数</strong>：X 每增 1%，Y 平均变 β₁%（弹性）；<strong>lnY 对 X</strong>：X 增 1 单位，Y 相对变约 <mark class="mm-f">100β₁%</mark>；<strong>Y 对 lnX</strong>：X 增 1%，Y 绝对变约 <mark class="mm-f">β₁/100 单位</mark>。</li><li>应用：<mark class="mm-f">lnC = 3.1 + 3.2lnY − 1.1lnP</mark> 中 3.2 是<strong>收入弹性</strong>、−1.1 是<strong>需求价格弹性</strong>，符号符合需求规律；lnwage 对 lnedu 的 β₁ 是工资对教育的弹性。</li><li>加入 <mark class="mm-f">edu²</mark> 表示教育水平与工资对数值之间是<strong>非线性关系</strong>（教育收益率随教育水平变化）。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="4">Q4</button><button type="button" class="mm-q" data-qid="33">Q33</button><button type="button" class="mm-q" data-qid="38">Q38</button><button type="button" class="mm-q" data-qid="103">Q103</button><button type="button" class="mm-q" data-qid="104">Q104</button><a class="mm-ref" href="#sec-21">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="1.4">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">1.4</span>
+          <span class="mm-btxt"><span class="mm-btitle">数据类型与质量</span><span class="mm-bkey">五类数据 · 四字质量 · 一致 ≠ 可比</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">8 考点 · 16 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="1.4.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.1</span>
+              <span class="mm-kp-body"><span class="mm-title">截面数据</span><span class="mm-mnem">同一时点 · 不同个体 · 同一指标</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li><strong>同一时点</strong>上<strong>不同统计单位</strong>的相同统计指标组成的数据，像<strong>「同一时间拍一张集体照」</strong>，如某年 31 个省份的 GDP。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="7">Q7</button><button type="button" class="mm-q" data-qid="19">Q19</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.4.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.2</span>
+              <span class="mm-kp-body"><span class="mm-title">时间序列数据</span><span class="mm-mnem">同一对象 · 按时间顺序 · 多期记录</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>同一统计指标<strong>按时间顺序记录</strong>的数据序列，像<strong>「盯着同一个人看很多年」</strong>，如中国 2000–2024 年逐年 GDP。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="21">Q21</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.4.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.3</span>
+              <span class="mm-kp-body"><span class="mm-title">面板数据及优势</span><span class="mm-mnem">同一批个体 × 多个时期；控个体特征、效率更高</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>面板数据（平行数据）：<strong>同一批个体跨多个时期追踪</strong>，<strong>既有个体维度又有时间维度</strong>，应用价值大。</li><li>优势：同时利用个体与时间维度信息，<strong>控制不随时间变化的不可观测个体特征</strong>，样本量更大、估计更有效；<strong>非平衡面板同样可以分析</strong>。</li><li>辨析：只有时间维度的序列（如过去 30 年 GDP、价格、就业）<strong>不是面板数据</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="1">Q1</button><button type="button" class="mm-q" data-qid="37">Q37</button><button type="button" class="mm-q" data-qid="91">Q91</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.4.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.4</span>
+              <span class="mm-kp-body"><span class="mm-title">混合截面数据</span><span class="mm-mnem">每年重新抽人 → 混合，不是面板</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>不同时期<strong>重新随机抽取不同个体</strong>：如 2005–2010 年每年随机抽取 1000 名雇员的工资、学历、工龄、性别数据。</li><li>既有时间序列特征又有截面特征的数据<strong>不一定是面板数据</strong>——<strong>每期换人的是混合截面数据</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="17">Q17</button><button type="button" class="mm-q" data-qid="65">Q65</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.4.5">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.5</span>
+              <span class="mm-kp-body"><span class="mm-title">虚拟变量数据</span><span class="mm-mnem">无观测的定性属性 → 人为赋 0/1</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>对没有观测数据的变量<strong>人为赋值</strong>所给出的数据，<strong>通常取 0 或 1</strong>，如性别、是否加入 WTO、政策实施前后。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="18">Q18</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.4.6">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.6</span>
+              <span class="mm-kp-body"><span class="mm-title">数据类型举例与识别</span><span class="mm-mnem">四类常考：截面 / 时序 / 面板 / 虚拟；举例要说清来源</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>常见数据类型：截面数据、时间序列数据、面板数据、虚拟变量数据。</li><li>简答要求<strong>各举 1–3 个例子并说明来源</strong>：如家庭收支调查、统计年鉴、企业追踪调查、是否加入 WTO 的赋值等。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="52">Q52</button><button type="button" class="mm-q" data-qid="96">Q96</button><button type="button" class="mm-q" data-qid="106">Q106</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.4.7">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.7</span>
+              <span class="mm-kp-body"><span class="mm-title">数据质量四原则</span><span class="mm-mnem">完整 · 准确 · 可比 · 一致（没有时效性）</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>数据质量概括为<strong>完整性、准确性、可比性、一致性</strong>，<strong>不包括时效性</strong>。</li><li>数据质量是<strong>建模前提</strong>，统计方法<strong>不能自动纠正</strong>缺失、错报、口径不一致的数据。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="25">Q25</button><button type="button" class="mm-q" data-qid="40">Q40</button><button type="button" class="mm-q" data-qid="67">Q67</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.4.8">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.4.8</span>
+              <span class="mm-kp-body"><span class="mm-title">一致性 vs 可比性</span><span class="mm-mnem">一致性 = 样本母体 ↔ 研究对象；可比性 = 口径 · 单位 · 价格</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>一致性：<strong>样本母体要与模型研究的对象、时间维度对得上</strong>——用全国大中型煤炭企业截面数据估计生产函数再预测煤炭行业产出，<strong>违反一致性</strong>。</li><li>可比性：<strong>统计口径、计量单位、价格水平</strong>（如剔除通胀）等要能互相比较。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="24">Q24</button><a class="mm-ref" href="#sec-15">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="1.5">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">1.5</span>
+          <span class="mm-btxt"><span class="mm-btitle">建模步骤、检验与应用</span><span class="mm-bkey">设 → 估 → 检 → 用 · 四关并列 · 四性记牢</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">9 考点 · 29 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="1.5.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.1</span>
+              <span class="mm-kp-body"><span class="mm-title">建模四步骤</span><span class="mm-mnem">设 → 估 → 检 → 用；参数估计是核心</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>四个基本步骤：<strong>理论模型设定 → 模型参数估计 → 模型检验 → 模型应用</strong>。</li><li>参数估计是计量经济学研究的<strong>核心内容</strong>；估计方法选择会影响结论（如内生性下 <strong>OLS 有偏、不一致</strong>）。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="51">Q51</button><button type="button" class="mm-q" data-qid="72">Q72</button><button type="button" class="mm-q" data-qid="109">Q109</button><a class="mm-ref" href="#sec-22">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.2</span>
+              <span class="mm-kp-body"><span class="mm-title">模型四大应用</span><span class="mm-mnem">结构分析 · 经济预测 · 政策评价 · 检验和发展理论</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>四方面应用：<strong>经济结构分析、经济预测、政策评价、检验和发展经济理论</strong>。</li><li>其中「<strong>检验和发展经济理论</strong>」体现计量经济学不只是描述现象，还能<strong>用经验证据检验理论</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="41">Q41</button><button type="button" class="mm-q" data-qid="50">Q50</button><button type="button" class="mm-q" data-qid="75">Q75</button><button type="button" class="mm-q" data-qid="99">Q99</button><button type="button" class="mm-q" data-qid="105">Q105</button><a class="mm-ref" href="#sec-22">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.3</span>
+              <span class="mm-kp-body"><span class="mm-title">模型可靠性</span><span class="mm-mnem">数据关 + 四关全过才可靠；已估参数也要检验</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>判断模型是否可靠，要过<strong>数据关</strong>和<strong>四类检验关</strong>（经济意义、统计推断、计量经济学、预测检验）。</li><li>参数已经估计出来<strong>也必须检验</strong>：模型设定是否正确、数据是否合格、经典假定是否满足、样本外是否可用；最终目的不只是提高准确性，<strong>还要有解释力</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="84">Q84</button><button type="button" class="mm-q" data-qid="94">Q94</button><button type="button" class="mm-q" data-qid="95">Q95</button><a class="mm-ref" href="#sec-23">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.4">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.4</span>
+              <span class="mm-kp-body"><span class="mm-title">四类检验总览与辨别</span><span class="mm-mnem">经济意义 · 统计推断 · 计量经济学 · 预测检验（没有复杂度检验）</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>四类检验并列：<strong>经济意义检验、统计推断检验、计量经济学检验、模型预测检验</strong>，<strong>没有「模型复杂度检验」</strong>。</li><li>通过统计推断检验<strong>只说明统计上可靠</strong>，<strong>仍必须做计量经济学检验</strong>；「显著性」<strong>属于统计推断检验</strong>，不属于经济意义检验。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="10">Q10</button><button type="button" class="mm-q" data-qid="57">Q57</button><button type="button" class="mm-q" data-qid="87">Q87</button><button type="button" class="mm-q" data-qid="107">Q107</button><a class="mm-ref" href="#sec-23">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.5">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.5</span>
+              <span class="mm-kp-body"><span class="mm-title">经济意义检验</span><span class="mm-mnem">看符号 · 大小 · 相互关系是否符合经济理论</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>检验参数估计值的<strong>符号、大小及相互关系</strong>是否<strong>符合经济理论</strong>，如货币需求对收入为正、对利率为负。</li><li>反例：消费函数边际消费倾向为负<strong>不能通过</strong>；需求函数价格系数为 +0.9 <strong>不合理</strong>。<mark class="mm-f">经济意义检验 ≠ 显著性检验</mark>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="6">Q6</button><button type="button" class="mm-q" data-qid="11">Q11</button><button type="button" class="mm-q" data-qid="34">Q34</button><button type="button" class="mm-q" data-qid="39">Q39</button><button type="button" class="mm-q" data-qid="89">Q89</button><a class="mm-ref" href="#sec-23">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.6">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.6</span>
+              <span class="mm-kp-body"><span class="mm-title">统计推断检验</span><span class="mm-mnem">R² 拟合优度 · t 变量显著 · F 方程显著 · LM</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>包括<strong>拟合优度检验</strong>（R²）、<strong>变量显著性检验</strong>（t 检验）、<strong>方程总体显著性检验</strong>（F 检验）。</li><li>模型设定的检验步骤常提 t 检验、F 检验和<strong>拉格朗日乘数检验（LM）</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="15">Q15</button><button type="button" class="mm-q" data-qid="42">Q42</button><a class="mm-ref" href="#sec-23">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.7">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.7</span>
+              <span class="mm-kp-body"><span class="mm-title">计量经济学检验</span><span class="mm-mnem">异方差 · 自相关 · 多重共线性</span></span>
+              <span class="mm-qcnt">1 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>检验模型是否符合计量经济方法的<strong>基本假定</strong>：<strong>异方差性检验、自相关性检验、多重共线性检验</strong>等。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="80">Q80</button><a class="mm-ref" href="#sec-23">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.8">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.8</span>
+              <span class="mm-kp-body"><span class="mm-title">模型预测检验</span><span class="mm-mnem">样本外数据最可靠；RMSE · MAE · 训练/测试集 · 预测值与实际值相关系数</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>预测检验主要通过未被用于估计的<strong>样本外数据</strong>来评估。</li><li>常用指标：均方根误差（RMSE）、平均绝对误差（MAE）、训练集/测试集划分、预测值与实际值相关系数；<strong>ADF 检验是单位根检验</strong>，<strong>不属于预测评估</strong>。</li><li><strong>样本内 R² 很高</strong><strong>不代表</strong>样本外预测一定好。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="26">Q26</button><button type="button" class="mm-q" data-qid="60">Q60</button><button type="button" class="mm-q" data-qid="85">Q85</button><button type="button" class="mm-q" data-qid="92">Q92</button><a class="mm-ref" href="#sec-23">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="1.5.9">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">1.5.9</span>
+              <span class="mm-kp-body"><span class="mm-title">估计量性质与变量随机性</span><span class="mm-mnem">X 非随机 · Y 随机；小样本：线性 · 无偏 · 有效（BLUE）；大样本：一致性</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>经典假设下解释变量 X 为<strong>非随机变量</strong>，被解释变量 Y 因含随机误差项<strong>而为随机变量</strong>。</li><li>小样本性质：<strong>线性性、无偏性、有效性（合称 BLUE）</strong>；<strong>一致性是渐近（大样本）性质</strong>，<strong>不属于小样本性质</strong>。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="32">Q32</button><button type="button" class="mm-q" data-qid="61">Q61</button><a class="mm-ref" href="#sec-25">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+<script>
+(function () {
+  var sec = document.getElementById("mindmap");
+  if (!sec) return;
+  var items = Array.prototype.slice.call(sec.querySelectorAll(".mm-item"));
+  var branches = Array.prototype.slice.call(sec.querySelectorAll(".mm-branch"));
+  var expandBtn = document.getElementById("mmExpandAll");
+  var collapseBtn = document.getElementById("mmCollapseAll");
+  var maskBtn = document.getElementById("mmMaskToggle");
+  var returnY = null;
+
+  function setItem(it, open) {
+    it.classList.toggle("open", open);
+    var kp = it.querySelector(".mm-kp");
+    if (kp) kp.setAttribute("aria-expanded", String(open));
+  }
+  function setBranch(br, open) {
+    br.classList.toggle("collapsed", !open);
+    var head = br.querySelector(".mm-branch-head");
+    if (head) head.setAttribute("aria-expanded", String(open));
+  }
+  branches.forEach(function (br) {
+    var head = br.querySelector(".mm-branch-head");
+    if (head) head.addEventListener("click", function () {
+      setBranch(br, br.classList.contains("collapsed"));
+    });
+  });
+  items.forEach(function (it) {
+    var kp = it.querySelector(".mm-kp");
+    if (!kp) return;
+    kp.addEventListener("click", function () {
+      if (sec.classList.contains("mask-on")) {
+        it.classList.toggle("revealed");
+        setItem(it, false);
+        return;
+      }
+      setItem(it, !it.classList.contains("open"));
+    });
+  });
+  if (expandBtn) expandBtn.addEventListener("click", function () {
+    branches.forEach(function (br) { setBranch(br, true); });
+    items.forEach(function (it) { setItem(it, true); });
+  });
+  if (collapseBtn) collapseBtn.addEventListener("click", function () {
+    branches.forEach(function (br) { setBranch(br, true); });
+    items.forEach(function (it) { setItem(it, false); });
+  });
+  if (maskBtn) maskBtn.addEventListener("click", function () {
+    var on = sec.classList.toggle("mask-on");
+    maskBtn.classList.toggle("active", on);
+    maskBtn.textContent = on ? "退出遮盖" : "遮盖自测";
+    items.forEach(function (it) {
+      it.classList.remove("revealed");
+      if (on) setItem(it, false);
+    });
+  });
+
+  function jump(qid) {
+    var bankBtn = document.getElementById("qbTabBankBtn");
+    if (!bankBtn) return;
+    returnY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    bankBtn.click();
+    var allChip = document.querySelector('#qbTypeBar [data-type="全部"]');
+    if (allChip && !allChip.classList.contains("active")) allChip.click();
+    ["qbRevBtn", "qbFlagBtn"].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b && b.classList.contains("active")) b.click();
+    });
+    window.requestAnimationFrame(function () {
+      var card = document.getElementById("qb-card-" + qid);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("mm-flash");
+      void card.offsetWidth;
+      card.classList.add("mm-flash");
+    });
+  }
+  sec.addEventListener("click", function (e) {
+    var q = e.target.closest ? e.target.closest(".mm-q") : null;
+    if (q) jump(Number(q.getAttribute("data-qid")));
+  });
+  var notesBtn = document.getElementById("qbTabNotesBtn");
+  if (notesBtn) notesBtn.addEventListener("click", function () {
+    if (returnY == null) return;
+    var y = returnY;
+    returnY = null;
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        window.scrollTo(0, y);
+      });
+    });
+  });
+})();
+</script>
+</section>
+<!-- CH01-MINDMAP-END -->
+
+  <section id="concepts" class="section-card">
+    <h2><span class="sec-num">01</span>核心概念与对比</h2>
+    <div class="callout callout-idea">
+      <span class="callout-title">人话理解：</span>经济学负责说「收入越高，花钱越多」这类定性猜想；计量经济学拿真实数据把「收入每多 100 元，平均多花 70 元」估出来，并检验这个数靠不靠谱。Y 是想搞明白的结果，X 是用来解释它的原因；参数是藏在数据背后、只能估不能直接看到的未知常数。
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-title">常见误区：</span>① 每年都抽样 ≠ 面板数据：每年换不同人是混合截面数据，同一批人跨期追踪才是面板数据。② 样本内 R² 高 ≠ 样本外预测准。③ 模型不是越复杂越好。④ 定义关系（恒等式）不含随机误差项，也无需估计。⑤ 参数估计量是随机变量，不是确定数值。
+    </div>
+
+    <h3 id="sec-11">1.1 学科定位：定义、分类与相邻学科<span class="kp-refs">考点 1.1.1–1.1.5</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点</th><th>要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>定义</strong></td><td>在<strong>经济理论</strong>指导下，以事实和数据为依据，运用<strong>数学和统计方法</strong>，对具有<strong>随机性</strong>特征的经济现象进行<strong>经验研究</strong>的一门方法论学科</td></tr>
+          <tr><td><strong>三学科关系</strong></td><td>经济学定理论和研究对象，数学提供模型形式，统计学提供推断方法；三者单独都不够，<strong>简单拼起来也不能替代</strong>计量经济学</td></tr>
+          <tr><td><strong>奠基人</strong></td><td>拉格纳·弗瑞希（Ragnar Frisch），1926 年模仿「biometrics（生物计量学）」造出「econometrics」一词，与丁伯根同获首届诺贝尔经济学奖</td></tr>
+          <tr><td><strong>学科分类</strong></td><td>按研究内容与目的：<strong>理论计量经济学</strong>（研究估计与检验方法的理论性质）、<strong>应用计量经济学</strong>（用方法解决实际问题）；常见分支：时间序列、微观、金融、面板数据、计算计量经济学</td></tr>
+          <tr><td><strong>广义 vs 狭义</strong></td><td>广义计量经济学包括<strong>回归分析、投入产出分析、时间序列分析</strong>等，<strong>通常不包括相关分析</strong>；狭义计量经济学主要指回归分析</td></tr>
+          <tr><td><strong>核心工具</strong></td><td><strong>概率论与数理统计</strong>（在随机环境中做推断和决策）；统计推断的本质是<strong>用样本推断总体</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>对比</th><th>数理经济学</th><th>经济统计学</th><th>计量经济学</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>做什么</strong></td><td>用数学演绎推导经济理论，追求逻辑严密</td><td>搜集、整理、描述经济数据</td><td>用数据估计参数并检验经济关系</td></tr>
+          <tr><td><strong>随机误差项</strong></td><td>一般不含，不给参数具体数值</td><td>侧重描述，不做因果推断</td><td>用随机模型刻画现实，参数靠样本估计</td></tr>
+          <tr><td><strong>学科属性</strong></td><td>理论经济学</td><td>统计学与经济学的交叉应用</td><td>方法论学科，通常归入应用经济学，具有交叉性、实证性、预测导向</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-12">1.2 模型要素与变量（上）：构成、两类参数、估计量<span class="kp-refs">考点 1.2.1–1.2.3、1.2.5</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>模型要素</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>方程式</strong></td><td>把变量、参数、随机误差项按数学关系组合起来</td></tr>
+          <tr><td><strong>被解释变量 Y</strong></td><td>模型要解释或预测的对象，由模型内部决定，一定是<strong>内生变量</strong>（也叫应变量、因变量、回归子）</td></tr>
+          <tr><td><strong>解释变量 X</strong></td><td>用来解释 Y 的变量（自变量、回归元）；单方程模型中须为外生变量或先决变量，可包含政策变量、控制变量、滞后变量</td></tr>
+          <tr><td><strong>参数</strong></td><td>刻画经济关系本质特征的未知常数，如 β₀、β₁；分两类：<strong>结构参数</strong>与随机误差项的<strong>分布参数</strong>（如 σ²）</td></tr>
+          <tr><td><strong>随机误差项 μ</strong></td><td>把所有未纳入模型的因素、观测误差、随机性打包进来；<strong>恒等方程（定义关系）不含随机误差项，也无需估计</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>概念</th><th>是什么</th><th>关键点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>变量</strong></td><td>可观测、在不同个体或时点取不同值的量（收入、消费、价格）</td><td>样本里能测到、会变</td></tr>
+          <tr><td><strong>参数</strong></td><td>总体中刻画关系本质的未知常数（如边际消费倾向 β₁）</td><td>固定但未知，通常只能用样本观测值去估计</td></tr>
+          <tr><td><strong>参数估计量</strong></td><td>以公式形式表示的样本函数，如 β̂₁ = Σ(xᵢ−x̄)(yᵢ−ȳ) / Σ(xᵢ−x̄)²</td><td>抽样前是<strong>随机变量</strong>，随样本变化，有抽样分布</td></tr>
+          <tr><td><strong>参数估计值</strong></td><td>把某组具体样本数据代入公式算出的数，如 β̂₁ = 0.72</td><td>一次抽样的<strong>确定数值</strong>，只是对总体参数的一次最佳猜测，不等于真值</td></tr>
+          <tr><td><strong>抽样分布</strong></td><td>不同随机样本下估计值的分布</td><td>分布均值的中心 → 判断<strong>无偏性</strong>；方差/标准误 → 衡量<strong>精确度</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-13">1.2 模型要素与变量（下）：变量角色与可观测性<span class="kp-refs">考点 1.2.4、1.2.6</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>对比维度</th><th>内生变量</th><th>外生变量</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>由谁决定</strong></td><td>模型内部结构决定</td><td>模型外部给定</td></tr>
+          <tr><td><strong>在模型中的角色</strong></td><td>被解释、要研究的对象</td><td>用来解释内生变量（解释变量、先决变量）</td></tr>
+          <tr><td><strong>与随机误差关系</strong></td><td>通常相关，直接 OLS 会有偏、不一致</td><td>经典假设下不相关（或条件给定）</td></tr>
+          <tr><td><strong>举例</strong></td><td>联立系统中的消费 C 与收入 Y</td><td>政府支出 G、政策变量、控制变量、滞后变量、虚拟变量</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">一句话分清三套叫法：</span>按<strong>角色</strong>分：被解释变量 / 解释变量；按<strong>性质</strong>分：内生变量 / 外生变量；按<strong>用途</strong>分：政策变量、控制变量、滞后变量。被解释变量一定是内生变量；单方程的解释变量须为外生或先决变量（政策变量、控制变量、外生变量可以当解释变量，当期内生变量不行）。
+    </div>
+
+    <h3 id="sec-14">1.3 经济关系与模型设定（上）：四类关系、静态与动态、因果方向<span class="kp-refs">考点 1.3.1–1.3.3</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>关系类型</th><th>含义</th><th>是否含随机误差项</th><th>典型例子</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>行为关系</strong></td><td>经济主体在约束下的决策规律</td><td>含</td><td>消费函数 Cₜ = β₀ + β₁Yₜ + μₜ；菲利普斯曲线</td></tr>
+          <tr><td><strong>技术关系</strong></td><td>投入与产出之间的工程/自然技术约束</td><td>含</td><td>C-D 生产函数 Y = AK<sup>α</sup>L<sup>β</sup>e<sup>μ</sup>；降雨、气温对农业产出</td></tr>
+          <tr><td><strong>制度关系</strong></td><td>法律、政策、贸易协定等制度安排的影响</td><td>含</td><td>最低工资法、碳交易市场、是否加入 WTO 的虚拟变量</td></tr>
+          <tr><td><strong>定义关系</strong></td><td>会计或核算恒等式，精确相等</td><td><strong>不含</strong>，无需估计</td><td>Y = C + I + G + NX；利润 = 营收 − 成本</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>静态模型：</strong>只含当期变量，如 Cₜ = β₀ + β₁Yₜ + μₜ。</li>
+      <li><strong>动态模型：</strong>含滞后解释变量（Yₜ₋₁）或滞后被解释变量（Cₜ₋₁）等滞后项。</li>
+      <li><strong>因果方向：</strong>单向因果可用单方程模型；存在<strong>双向因果</strong>（如平均工资与物价、消费与收入）时，不能只用单方程，应考虑<strong>联立方程模型</strong>，否则估计有偏且不一致。</li>
+    </ul>
+
+    <h3 id="sec-15">1.4 数据类型与数据质量<span class="kp-refs">考点 1.4.1–1.4.8</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>数据类型</th><th>个体维度</th><th>时间维度</th><th>大白话</th><th>例子</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>截面数据</strong></td><td>多个</td><td>同一时点</td><td>同一时间拍很多人</td><td>2024 年 31 个省份的 GDP；1000 户家庭当年收入与消费</td></tr>
+          <tr><td><strong>时间序列数据</strong></td><td>单一</td><td>多个时期</td><td>盯着同一个人看很多年</td><td>中国 2000–2024 年逐年 GDP</td></tr>
+          <tr><td><strong>面板数据</strong>（平行数据）</td><td>同一批多个</td><td>多个时期</td><td>盯着同一批人连续拍很多年</td><td>100 户家庭 2019–2024 年逐年追踪；31 省过去 30 年 GDP</td></tr>
+          <tr><td><strong>混合截面数据</strong></td><td>每期换样本</td><td>多个时期</td><td>每年重新换一批人拍</td><td>2005–2010 年每年随机抽 1000 名雇员的工资数据</td></tr>
+          <tr><td><strong>虚拟变量数据</strong></td><td colspan="2">对无直接观测的类别属性人为赋 0/1</td><td>把文字变成 0 和 1</td><td>性别（男=1，女=0）、是否加入 WTO、政策实施前后</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">面板数据的优势：</span>同时利用<strong>个体维度</strong>和<strong>时间维度</strong>信息，样本量更大、估计更有效，还能控制不随时间变化的<strong>不可观测个体特征</strong>。注意：既有时间序列又有截面特征的数据<strong>不一定是面板数据</strong>，也可能是混合截面数据。
+    </div>
+    <ul>
+      <li><strong>数据质量四原则：</strong>完整性、准确性、可比性、一致性（<strong>没有「时效性」</strong>）。</li>
+      <li><strong>一致性：</strong>样本母体要与模型研究的对象、时间维度对得上。例：用全国大中型煤炭企业的<strong>截面数据</strong>估计生产函数再预测<strong>煤炭行业</strong>未来产出，样本是「企业」、对象是「行业」，违反一致性。</li>
+      <li><strong>可比性：</strong>统计口径、计量单位、价格水平（如剔除通胀）等要能互相比较。</li>
+      <li>数据质量是建模前提，统计方法不能自动修复缺失、错报、口径不一致的数据。</li>
+    </ul>
+  </section>
+
+  <section id="formulas" class="section-card section-wide">
+    <div class="section-head-row">
+      <h2><span class="sec-num">02</span>函数形式 · 四类检验 · 随机误差项</h2>
+      <button type="button" class="btn-mask" id="btnMaskToggle">遮盖速查自测</button>
+    </div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">交互提示</span>
+      <span>开启「遮盖速查自测」后，单击表格中模糊的单元格即可逐个揭晓核对。</span>
+    </div>
+    <div class="mask-status">已开启遮盖模式：单击模糊单元格揭晓核对。</div>
+
+    <h3 id="sec-21">2.1 四种函数形式与参数 β₁ 的含义<span class="kp-refs">考点 1.3.5</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>模型类型与方程</th><th>β₁ 的经济含义</th><th>口诀 / 读法</th></tr>
+        </thead>
+        <tbody>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">线性-线性</span><br><span style="font-size:12px;color:var(--muted)">Y = β₀ + β₁X + μ</span></td>
+            <td class="col-formula"><span class="m">X 每增加 1 单位，Y 平均增加 β₁ 单位（边际效应）</span></td>
+            <td class="col-alt"><span class="m">两边都没 ln → 读「单位」</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">双对数</span><br><span style="font-size:12px;color:var(--muted)">lnY = β₀ + β₁lnX + μ</span></td>
+            <td class="col-formula"><span class="m">X 每增加 1%，Y 平均变化 β₁%（弹性）</span></td>
+            <td class="col-alt"><span class="m">两边都有 ln → 读「弹性」</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">对数-线性（半对数）</span><br><span style="font-size:12px;color:var(--muted)">lnY = β₀ + β₁X + μ</span></td>
+            <td class="col-formula"><span class="m">X 每增加 1 单位，Y 相对变化约 100β₁%（增长率 / 半弹性）</span></td>
+            <td class="col-alt"><span class="m">只有 Y 带 ln → X 的绝对变化引起 Y 的相对变化</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">线性-对数（半对数）</span><br><span style="font-size:12px;color:var(--muted)">Y = β₀ + β₁lnX + μ</span></td>
+            <td class="col-formula"><span class="m">X 每增加 1%，Y 绝对变化约 β₁/100 单位</span></td>
+            <td class="col-alt"><span class="m">只有 X 带 ln → X 的相对变化引起 Y 的绝对变化</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">弹性口诀：</span>「有 ln 就读百分比」——两边都有 ln 是<strong>弹性</strong>（% 对 %）；只有一边有 ln 是<strong>半弹性</strong>（% 对单位）；两边都没 ln 读<strong>边际效应</strong>（单位对单位）。
+    </div>
+
+    <h3 id="sec-22">2.2 建模四步骤、模型设定原则与四大应用<span class="kp-refs">考点 1.5.1、1.5.2、1.3.4</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>步骤</th><th>做什么</th><th>关键点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>① 模型设定</strong></td><td>确定变量和数学关系式，写出 Y = f(X) + μ</td><td>是经济现象或过程的数学模拟；要有科学理论依据、选择适当数学形式、变量具有可观测性；不是越复杂越好</td></tr>
+          <tr><td><strong>② 参数估计</strong></td><td>用样本观测数据合理地估计总体模型参数</td><td>计量经济学研究的<strong>核心内容</strong>；估计方法影响结论（如内生性下 OLS 有偏）</td></tr>
+          <tr><td><strong>③ 模型检验</strong></td><td>检验所得结果是否可靠</td><td>四关并列：经济意义、统计推断、计量经济学、模型预测</td></tr>
+          <tr><td><strong>④ 模型应用</strong></td><td>用模型做分析、预测与评价</td><td>结构分析 / 经济预测 / 政策评价 / 检验和发展经济理论</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>建模基本原则：</strong>有经济意义和理论依据（理论先行，不能纯数据驱动）、选择适当数学形式、变量可观测、模型可识别、满足估计方法前提、尽量避免多重共线性；<strong>「尽可能复杂以提高拟合优度」不是原则</strong>。</li>
+      <li><strong>四大应用：</strong>经济结构分析（量化变量间数量比例关系）、经济预测（用已知解释变量预测样本外被解释变量）、政策评价（模拟不同政策方案后果）、检验和发展经济理论。</li>
+      <li><strong>模型是否可靠：</strong>四关都要通过；样本内 R² 高不能保证样本外预测好，预测能力须用<strong>样本外数据</strong>检验（RMSE、MAE、训练集/测试集划分、预测值与实际值相关系数）。</li>
+    </ul>
+
+    <h3 id="sec-23">2.3 四类模型检验（四关）<span class="kp-refs">考点 1.5.3–1.5.8</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>检验关卡</th><th>看什么</th><th>常用指标 / 方法</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>经济意义检验</strong></td><td>参数估计值的<strong>符号、大小及相互关系</strong>是否符合经济理论</td><td>与理论预期对照：边际消费倾向在 0~1；需求价格弹性为负；货币需求对收入为正、对利率为负</td></tr>
+          <tr><td><strong>统计推断检验</strong></td><td>模型及参数是否具备统计可靠性</td><td>拟合优度检验（R²）、变量显著性检验（t 检验）、方程总体显著性检验（F 检验）</td></tr>
+          <tr><td><strong>计量经济学检验</strong></td><td>是否符合计量经济方法的基本假定</td><td>异方差性检验、自相关性检验、多重共线性检验等</td></tr>
+          <tr><td><strong>模型预测检验</strong></td><td>样本外预测能力如何</td><td>样本外数据评估：RMSE、MAE、训练集/测试集、预测值与实际值相关系数</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-title">易错提醒：</span>「显著性」属于统计推断检验，不是经济意义检验；通过统计推断检验（R²、t、F）只说明统计上可靠，<strong>仍必须做计量经济学检验</strong>。计量经济学检验也不包括「模型复杂度检验」。
+    </div>
+
+    <h3 id="sec-24">2.4 随机误差项（随机干扰项）的来源<span class="kp-refs">考点 1.2.1 拓展</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>来源</th><th>大白话</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>未知影响因素</strong></td><td>还没被认识到的因素</td></tr>
+          <tr><td><strong>理论的模糊性</strong></td><td>经济理论本身说不清变量间的精确形式</td></tr>
+          <tr><td><strong>无法取得数据的已知因素</strong>（数据欠缺）</td><td>知道它重要，但数据拿不到</td></tr>
+          <tr><td><strong>众多细小影响因素的综合</strong>（非系统性影响）</td><td>每个都很小，加起来不可忽略</td></tr>
+          <tr><td><strong>模型设定误差</strong></td><td>变量选漏了，或函数形式设错了</td></tr>
+          <tr><td><strong>变量观测误差</strong></td><td>统计数据不符合实际、有测量误差</td></tr>
+          <tr><td><strong>经济现象的内在随机性</strong></td><td>经济行为本身具有随机性</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="sec-25">2.5 经典假设与估计量性质<span class="kp-refs">考点 1.5.9</span></h3>
+    <ul>
+      <li><strong>变量性质：</strong>经典回归假设下，解释变量 X 为<strong>非随机变量</strong>（或条件于给定 X），被解释变量 Y 因含随机误差项而是<strong>随机变量</strong>。</li>
+      <li><strong>小样本性质：</strong>线性性、无偏性、有效性（合称 <strong>BLUE</strong>，最佳线性无偏估计）。</li>
+      <li><strong>大样本（渐近）性质：</strong><strong>一致性</strong>——样本容量趋于无穷时，估计量依概率收敛于总体参数真值。</li>
+      <li><strong>抽样分布：</strong>均值体现无偏性，方差/标准误衡量精确度；大样本渐近正态需要正则条件，不是任何估计量都必然正态。</li>
+    </ul>
+  </section>
+
+  <section id="practice" class="section-card">
+    <h2><span class="sec-num">03</span>高频易错自测</h2>
+    <div class="q-card">
+      <div class="q-head"><span>易错 1</span><span class="badge badge-scene">单选 · Q17</span></div>
+      <p class="q-stem">2005~2010 年，每年在市场中随机抽取 1000 个雇员所搜集到的工资、学历、工龄、性别的数据属于哪类数据？</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：D 混合数据</div>
+          <div>每年都重新抽样，各年不是同一批雇员，所以不是面板数据；它把多个年度的截面拼在一起，叫混合数据（pooled data）。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 2</span><span class="badge badge-scene">单选 · Q24</span></div>
+      <p class="q-stem">用全国大中型煤炭企业的截面数据估计生产函数，再预测未来煤炭行业产出量，违反了数据的哪一条原则？</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：A 一致性</div>
+          <div>样本是「企业」、预测对象是「行业」，母体与样本不一致。可比性指的是统计口径与价格口径一致，本题错在样本层级与研究对象对不上。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 3</span><span class="badge badge-scene">单选 · Q27</span></div>
+      <p class="q-stem">广义计量经济学不包括下列哪一项？</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：A 相关分析</div>
+          <div>按李子奈《计量经济学》定义，广义计量经济学包括回归分析、投入产出分析、时间序列分析等；相关分析只测度相关程度，不单列其中。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 4</span><span class="badge badge-scene">单选 · Q4</span></div>
+      <p class="q-stem">半对数模型 lnY = β₀ + β₁X + μ 中，参数 β₁ 的含义是（ ）。</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：A X 的绝对变化引起 Y 的相对变化</div>
+          <div>只有 Y 带 ln，属于对数-线性半对数模型：β₁ = d(lnY)/dX ≈ (ΔY/Y)÷ΔX，X 每增加 1 单位，Y 相对变动约 100β₁%。弹性是双对数模型，边际变化是线性模型。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 5</span><span class="badge badge-scene">判断 · Q83</span></div>
+      <p class="q-stem">参数估计量是以公式形式表示的参数估计结果，是非随机变量。参数估计值是将具体的样本观察数据代入参数估计公式得到的参数估计结果，是具体的数值。（ ）</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：错误</div>
+          <div>估计量是样本的函数（公式），抽样前随样本变化，是随机变量、有抽样分布；只有代入具体样本算出的估计值才是确定数值。题干前半句「是非随机变量」说反了。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 6</span><span class="badge badge-scene">判断 · Q65</span></div>
+      <p class="q-stem">既有时间序列特征又有截面特征的数据，一定是面板数据。（ ）</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：错误</div>
+          <div>若每期重新抽不同个体，是混合截面数据；只有同一批个体跨多个时期追踪才是面板数据。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 7</span><span class="badge badge-scene">判断 · Q87</span></div>
+      <p class="q-stem">模型检验中，如果通过了统计推断检验，就不需要再进行计量经济学检验。（ ）</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：错误</div>
+          <div>四类检验是并列的四关：统计推断检验通过只说明 R²、t、F 合格，仍要做计量经济学检验（异方差、自相关、多重共线性）和预测检验。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 8</span><span class="badge badge-scene">单选 · Q14</span></div>
+      <p class="q-stem">下列哪个原则不属于计量经济学建模的基本原则？</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：B 模型应尽可能复杂以提高拟合优度</div>
+          <div>建模追求「适度」：可识别、有经济意义、满足估计前提、避免多重共线性都是原则；越复杂越容易过拟合、损失自由度、降低可解释性。</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="cf-sig-footer">
+    <div class="cf-footer-copy">口径说明：本页题库依据《计量经济学-1导论题库.md》共 115 题，笔记与解析按《第1章 导论》课件与《计量经济学核心知识点笔记》校准；涉及广义计量经济学、数据一致性等教材口径已在解析中标明。考点体系共 33 个考点，与 115 题双向不重不漏（索引见 sample_data/ch01_kp_index.md），「随机误差项的七个来源」题库暂未单独命题、已在 1.2.1 标为拓展。练习进度保存在本机浏览器。</div>
+    <span class="cf-sig cf-sig-colophon" data-wf-sig="author">— 我的学习站</span>
+  </footer>
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 1 章 · 全量题库（共 115 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 115</strong></span>
+          <button type="button" class="qb-ov-btn" id="qbOverviewBtn" aria-haspopup="dialog" aria-expanded="false">刷题总览</button>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+    <div id="qbList"></div>
+  </div>
+  <button type="button" class="qb-ov-fab" id="qbOverviewFab" aria-haspopup="dialog" aria-expanded="false" aria-label="打开刷题总览">
+    <span class="qb-ov-fab-ico" aria-hidden="true">▦</span>
+    <span class="qb-ov-fab-txt"><span class="qb-ov-fab-main">刷题总览</span><span class="qb-ov-fab-sub" id="qbOvFabSub">已做 0 / 115</span></span>
+  </button>
+  <div class="qb-ov-mask" id="qbOverviewMask" hidden>
+    <div class="qb-ov-card" role="dialog" aria-modal="true" aria-labelledby="qbOverviewTitle">
+      <div class="qb-ov-head">
+        <div>
+          <h3 id="qbOverviewTitle">第 1 章 · 刷题总览</h3>
+          <div class="qb-ov-sub" id="qbOverviewSub">共 115 题</div>
+        </div>
+        <button type="button" class="qb-ov-close" id="qbOverviewClose" aria-label="关闭刷题总览">×</button>
+      </div>
+      <div class="qb-ov-stats" id="qbOverviewStats"></div>
+      <div class="qb-ov-bar" aria-hidden="true"><i class="ok" id="qbOvBarOk"></i><i class="bad" id="qbOvBarBad"></i></div>
+      <div class="qb-ov-legend">
+        <span><i class="qb-ov-dot ok"></i>答对</span>
+        <span><i class="qb-ov-dot bad"></i>答错 / 待二刷</span>
+        <span><i class="qb-ov-dot todo"></i>未做</span>
+        <span><i class="qb-ov-dot flag"></i>已标记待二刷</span>
+        <span><i class="qb-ov-dot cur"></i>当前题目</span>
+        <span class="qb-ov-legend-tip">点题号跳到对应题目</span>
+      </div>
+      <div class="qb-ov-body" id="qbOverviewBody"></div>
+    </div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+(function () {
+  const sec = document.getElementById("formulas");
+  const btn = document.getElementById("btnMaskToggle");
+  if (!btn || !sec) return;
+  btn.addEventListener("click", () => {
+    const on = sec.classList.toggle("mask-on");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "退出遮盖模式" : "遮盖速查自测";
+    if (!on) sec.querySelectorAll("td.revealed").forEach(td => td.classList.remove("revealed"));
+  });
+  sec.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", (e) => {
+      if (!sec.classList.contains("mask-on")) return;
+      const cell = e.target.closest("td.col-formula, td.col-alt");
+      if (cell) cell.classList.toggle("revealed");
+    });
+  });
+})();
+</script>
+
+<div class="wf-kbd-pop" id="wfKbdPop" data-wf-ux="kbd-help">
+  <div class="wf-kbd-pop-title"><span>题库快捷键</span><button type="button" class="wf-kbd-pop-close" id="wfKbdClose">ESC</button></div>
+  <div class="wf-kbd-row"><span>选择选项（判断 1/A=对，2/B=错）</span><span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd></span></div>
+  <div class="wf-kbd-row"><span>展开 / 收起当前题解析</span><span><kbd>Space</kbd></span></div>
+  <div class="wf-kbd-row"><span>提交多选 / 跳至下一题</span><span><kbd>Enter</kbd></span></div>
+  <div class="wf-kbd-row"><span>上一题 / 下一题</span><span><kbd>K</kbd>/<kbd>J</kbd> · <kbd>↑</kbd>/<kbd>↓</kbd></span></div>
+  <div class="wf-kbd-row"><span>开关此帮助</span><span><kbd>?</kbd></span></div>
+</div>
+<script data-wf-ux="kbd">
+(function () {
+  var listEl = document.getElementById("qbList");
+  var popEl = document.getElementById("wfKbdPop");
+  var closeBtn = document.getElementById("wfKbdClose");
+  if (!listEl) return;
+
+  var focusedId = null;
+
+  function getCards() { return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card")); }
+  function applyFocus(scroll) {
+    var cards = getCards();
+    if (!cards.length) return null;
+    var target = focusedId ? cards.find(function (c) { return c.id === focusedId; }) : null;
+    if (!target) { target = cards[0]; focusedId = target.id; }
+    cards.forEach(function (c) { c.classList.toggle("wf-kbd-focus", c === target); });
+    if (scroll) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    return target;
+  }
+  function stepFocus(delta) {
+    var cards = getCards();
+    if (!cards.length) return;
+    var idx = cards.findIndex(function (c) { return c.id === focusedId; });
+    idx = idx === -1 ? 0 : Math.max(0, Math.min(cards.length - 1, idx + delta));
+    focusedId = cards[idx].id;
+    applyFocus(true);
+  }
+
+  listEl.addEventListener("pointerdown", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (!card) return;
+    focusedId = card.id;
+    applyFocus(false);
+  });
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () {
+      if (document.body.classList.contains("mode-qb")) applyFocus(false);
+    }).observe(listEl, { childList: true });
+  }
+  if (closeBtn && popEl) closeBtn.addEventListener("click", function () { popEl.classList.remove("open"); });
+
+  window.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("mode-qb")) return;
+    var act = document.activeElement;
+    var tag = act && act.tagName ? act.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (act && act.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape") { if (popEl && popEl.classList.contains("open")) { popEl.classList.remove("open"); e.preventDefault(); } return; }
+    if (e.key === "?") { if (popEl) { e.preventDefault(); popEl.classList.toggle("open"); } return; }
+
+    var card = applyFocus(false);
+    if (!card) return;
+    var k = e.key.toLowerCase();
+    if (k === "j" || e.key === "ArrowDown") { e.preventDefault(); stepFocus(1); return; }
+    if (k === "k" || e.key === "ArrowUp") { e.preventDefault(); stepFocus(-1); return; }
+    if (e.key === " ") {
+      e.preventDefault();
+      var subj = card.querySelector("[data-toggle-subj]");
+      if (subj) subj.click();
+      else { var fb = card.querySelector(".qb-feedback"); if (fb) fb.classList.toggle("show"); }
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var mBtn = card.querySelector("[data-submit-multi]");
+      if (mBtn && card.querySelector(".qb-opt.selected")) mBtn.click();
+      else stepFocus(1);
+      return;
+    }
+    var numMap = { "1": "A", "2": "B", "3": "C", "4": "D" };
+    var letter = numMap[k] || (["a", "b", "c", "d"].indexOf(k) !== -1 ? k.toUpperCase() : null);
+    if (letter) {
+      var opts = Array.prototype.slice.call(card.querySelectorAll(".qb-opt:not(:disabled)"));
+      if (!opts.length) return;
+      var target = opts.length === 2
+        ? (letter === "A" ? opts.find(function (b) { return /对|正确/.test(b.textContent); }) || opts[0] : (letter === "B" ? opts.find(function (b) { return /错|错误/.test(b.textContent); }) || opts[1] : null))
+        : opts.find(function (b) { return b.dataset.opt === letter; }) || null;
+      if (target) { e.preventDefault(); target.click(); }
+    }
+  });
+})();
+</script>
+<script data-wf-pwa="sw">
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });
+}
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 1;
+  const QB_STORAGE_KEY = "warmfolio_qb_ch1";
+  const QB_REV_TAGS = 0;
+  const QB_DATA = [{"id": 1, "type": "单选", "stem": "在计量经济学中，下列哪一个是面板数据分析的优势？", "options": {"A": "仅考虑横截面数据，忽略个体差异", "B": "无法控制不可观测的个体特征", "C": "能够同时利用时间和个体维度信息，提高估计效率", "D": "面板数据模型比时间序列模型更难以估计", "E": "面板数据必须是平衡的，否则无法分析"}, "answer": "C", "analysis": "面板数据同时跟踪多个个体在多个时期的数据，能利用个体维度和时间维度两方面的信息，控制不随时间变化的个体特征，样本量更大、估计更有效。A、B 把面板数据的短板说成了优势；D、E 不成立，非平衡面板同样可以分析。", "is_revised": false, "kp": {"code": "1.4.3", "title": "面板数据及优势"}}, {"id": 2, "type": "单选", "stem": "在计量经济学中，下列哪个变量是直接由模型内部决定的？", "options": {"A": "外生变量", "B": "解释变量", "C": "内生变量", "D": "被解释变量"}, "answer": "C", "analysis": "内生变量是由模型内部结构决定的变量；外生变量由模型外部给定。被解释变量通常是内生变量，但「由模型内部决定」这一定义直接对应内生变量。", "is_revised": false, "kp": {"code": "1.2.4", "title": "内生变量与外生变量"}}, {"id": 3, "type": "单选", "stem": "计量经济学研究的核心对象是：", "options": {"A": "经济理论的纯粹逻辑推导与数理模型构建", "B": "利用数学工具精确计算经济活动的最优解", "C": "基于观测或实验数据，对经济关系进行经验估计和检验", "D": "对国民经济总量进行核算与统计"}, "answer": "C", "analysis": "计量经济学以经济理论为指导、以实际数据为基础，用统计方法对经济关系做经验估计与检验，核心是实证分析，不是纯理论推导、求最优解或国民核算。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 4, "type": "单选", "stem": "半对数模型 lnY=β0+β1X+μ 中，参数β1的含义是()", "options": {"A": "X的绝对变化引起Y的相对变化", "B": "Y关于X的弹性", "C": "X的相对变化引起Y的绝对变化", "D": "Y关于X的边际变化"}, "answer": "A", "analysis": "lnY 对 X 求导得 β1 = d(lnY)/dX ≈ (ΔY/Y) ÷ ΔX，即 X 每增加 1 个单位，Y 相对变动约 100β1%。口诀「有 ln 读百分比」：被解释变量带 ln、解释变量不带 ln，读作半弹性（增长率）。B「弹性」是双对数模型；C 对应 Y=β0+β1lnX；D 对应线性模型。", "is_revised": false, "kp": {"code": "1.3.5", "title": "函数形式与弹性"}}, {"id": 5, "type": "单选", "stem": "在回归分析中，用来预测或解释因变量变化的变量称为：", "options": {"A": "内生变量", "B": "外生变量", "C": "解释变量", "D": "被解释变量"}, "answer": "C", "analysis": "解释变量是用来解释或预测被解释变量（因变量）变化的变量；被解释变量才是被预测的对象，内生/外生是按变量性质划分的另一套叫法。", "is_revised": false, "kp": {"code": "1.2.2", "title": "被解释变量与解释变量"}}, {"id": 6, "type": "单选", "stem": "对下列模型进行经济意义检验，哪一个模型通常被认为没有实际价值?()", "options": {"A": "Ct(消费)=500+0.8It(收入)", "B": "Qd(商品需求)=100+0.8It(收入)+0.9Pt(价格)", "C": "Qs(商品供给)=20+0.75Pt(价格)", "D": "Yt(产出量)=0.65Kt^0.6(资本)Lt^0.4(劳动)"}, "answer": "B", "analysis": "需求定律要求价格与需求量负相关，而 B 中价格 Pt 的系数为 +0.9，价格越高需求越多，违背经济常理，通不过经济意义检验。其余模型符号均合理。", "is_revised": false, "kp": {"code": "1.5.5", "title": "经济意义检验"}}, {"id": 7, "type": "单选", "stem": "在同一时点上，不同统计单位的相同统计指标组成的数据是（ ）", "options": {"A": "时期数据", "B": "面板数据", "C": "截面数据", "D": "混合数据"}, "answer": "C", "analysis": "同一时点、不同统计单位的相同指标，是截面数据（横截面数据）；按时间顺序记录同一对象是时间序列，两者结合才是面板数据。", "is_revised": false, "kp": {"code": "1.4.1", "title": "截面数据"}}, {"id": 8, "type": "单选", "stem": "在计量经济学中，关于实证分析的描述，哪一项是正确的？", "options": {"A": "实证分析只关注理论推导，不涉及实际数据。", "B": "实证分析通过构建模型并利用实际数据进行验证和检验理论假设。", "C": "实证分析完全依赖模拟数据，不涉及真实世界的信息。", "D": "实证分析仅用于社会科学领域，不适用于自然科学。", "E": "实证分析不需要明确的研究设计，数据来源随意即可。"}, "answer": "B", "analysis": "实证分析强调「用数据检验理论」：先提出理论假设，再建模型、用真实数据估计和检验。A、C、D、E 都把实证分析说偏了。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 9, "type": "单选", "stem": "在计量经济学中，模型设定阶段最重要的原则是？", "options": {"A": "模型尽可能复杂", "B": "以经验数据为主导进行设定", "C": "模型要选择适当的数学形式", "D": "优先考虑非线性关系"}, "answer": "C", "analysis": "模型设定要在经济理论指导下选择合适的数学形式，既不能盲目求复杂，也不能纯靠数据驱动；A 越复杂越好、B 数据主导、D 优先非线性都不对。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 10, "type": "单选", "stem": "下列哪项不属于计量经济学模型检验的范畴？", "options": {"A": "经济意义检验", "B": "统计推断检验", "C": "模型预测能力检验", "D": "模型复杂度检验"}, "answer": "D", "analysis": "经典检验包括经济意义检验、统计推断检验、计量经济学检验（异方差、自相关、多重共线性）和模型预测检验，没有「模型复杂度检验」这一项。", "is_revised": false, "kp": {"code": "1.5.4", "title": "四类检验总览与辨别"}}, {"id": 11, "type": "单选", "stem": "设M为货币需求量，Y为收入水平，r为利率，流动性偏好函数为M=β0+β1Y+β2r+μ，β̂1和β̂2分别为β1、β2的估计值，根据经济理论有()", "options": {"A": "β̂1应为正值，β̂2应为负值", "B": "β̂1应为正值，β̂2应为正值", "C": "β̂1应为负值，β̂2应为负值", "D": "β̂1应为负值，β̂2应为正值"}, "answer": "A", "analysis": "收入 Y 越高，货币需求越大（β1>0）；利率 r 越高，持有货币的机会成本越高，货币需求越少（β2<0），符合流动性偏好理论。", "is_revised": false, "kp": {"code": "1.5.5", "title": "经济意义检验"}}, {"id": 12, "type": "单选", "stem": "计量经济学的核心研究目标是什么？", "options": {"A": "研究经济理论的哲学基础", "B": "通过数学模型分析经济现象", "C": "研究经济制度的历史演变", "D": "分析经济政策的政治影响"}, "answer": "B", "analysis": "四个选项中只有 B 点到了计量经济学的核心手段——用数学模型定量分析经济现象；其余是哲学、历史或政治视角。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 13, "type": "单选", "stem": "计量经济学模型的被解释变量一定是（ ）", "options": {"A": "控制变量", "B": "内生变量", "C": "外生变量", "D": "政策变量"}, "answer": "B", "analysis": "被解释变量的值由模型内其他变量和随机误差共同决定，属于内生变量；外生变量由模型外部给定，政策变量通常也是外生的。", "is_revised": false, "kp": {"code": "1.2.4", "title": "内生变量与外生变量"}}, {"id": 14, "type": "单选", "stem": "下列哪个原则不属于计量经济学建模的基本原则？", "options": {"A": "模型应具备可识别性", "B": "模型应尽可能复杂以提高拟合优度", "C": "模型应具有经济意义和理论依据", "D": "模型应满足估计方法的前提条件", "E": "模型应尽量避免多重共线性问题"}, "answer": "B", "analysis": "建模追求「适度」而非越复杂越好，过度复杂会过拟合、损失自由度、降低可解释性；其余都是基本原则。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 15, "type": "单选", "stem": "在计量经济学中，模型设定的检验通常包括哪些步骤？", "options": {"A": "仅进行t检验", "B": "仅进行F检验", "C": "进行t检验和F检验", "D": "进行t检验、F检验和拉格朗日乘数检验"}, "answer": "D", "analysis": "模型设定偏误既要看单个变量是否显著（t 检验）、方程整体是否显著（F 检验），也要用拉格朗日乘数（LM）检验等检查遗漏变量、自相关、异方差等设定问题，D 最完整。", "is_revised": false, "kp": {"code": "1.5.6", "title": "统计推断检验"}}, {"id": 16, "type": "单选", "stem": "下列说法正确的是（ ）", "options": {"A": "计量经济学是经济学、统计学和数学合流而构成的一门交叉学科。", "B": "计量经济学是经济学、数理统计学和政治经济学合流而构成的一门交叉学科。", "C": "计量经济学是数理经济学和政治经济学合流而构成的一门交叉学科。", "D": "计量经济学就是数理经济学"}, "answer": "A", "analysis": "计量经济学是经济学、统计学、数学三门学科交叉融合形成的独立学科，不是数理经济学，也不是与政治经济学的简单组合。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 17, "type": "单选", "stem": "2005~2010年，每年在市场中随机抽取1000个雇员所搜集到的工资、学历、工龄、性别的数据属于()", "options": {"A": "时间序列数据", "B": "截面数据", "C": "面板数据", "D": "混合数据"}, "answer": "D", "analysis": "2005–2010 年每年都重新随机抽 1000 名雇员，每年样本不是同一批人，因此不是追踪同一对象的面板数据，而是把多个截面按年份拼在一起的混合数据（pooled data）。", "is_revised": false, "kp": {"code": "1.4.4", "title": "混合截面数据"}}, {"id": 18, "type": "单选", "stem": "对没有观测数据的变量人为赋值所给出的数据称为()", "options": {"A": "截面数据", "B": "时间序列数据", "C": "虚拟变量数据", "D": "原始数据"}, "answer": "C", "analysis": "对没有直接观测值的属性（如性别、政策实施前后）人为赋 0 或 1，得到的是虚拟变量数据。", "is_revised": false, "kp": {"code": "1.4.5", "title": "虚拟变量数据"}}, {"id": 19, "type": "单选", "stem": "同一时间不同个体的相同统计指标的样本数据是()", "options": {"A": "原始数据", "B": "时点数据", "C": "时间序列数据", "D": "截面数据"}, "answer": "D", "analysis": "规范术语是「截面数据」：同一时间、不同个体的相同指标。B「时点数据」意思接近，但教材标准名称是截面数据。", "is_revised": false, "kp": {"code": "1.4.1", "title": "截面数据"}}, {"id": 20, "type": "单选", "stem": "以下哪一位学者被认为是计量经济学的奠基人之一?", "options": {"A": "亚当·斯密", "B": "约翰·梅纳德·凯恩斯", "C": "弗瑞希(Ragnar Frisch)", "D": "哈耶克(Friedrich Hayek)"}, "answer": "C", "analysis": "挪威经济学家弗瑞希（Ragnar Frisch）1926 年模仿「biometrics（生物计量学）」造出「econometrics」一词，是计量经济学的奠基人之一，与丁伯根同获首届诺贝尔经济学奖；亚当·斯密、凯恩斯、哈耶克不是计量经济学奠基人。", "is_revised": false, "kp": {"code": "1.1.4", "title": "奠基人与发展"}}, {"id": 21, "type": "单选", "stem": "同一统计指标按时间顺序记录的数据序列称为()", "options": {"A": "截面数据", "B": "虚拟变量数据", "C": "时间序列数据", "D": "平行数据"}, "answer": "C", "analysis": "同一统计指标按时间先后排列的序列，就是时间序列数据；平行数据是面板数据的别称。", "is_revised": false, "kp": {"code": "1.4.2", "title": "时间序列数据"}}, {"id": 22, "type": "单选", "stem": "在建立计量经济学模型时，变量需要满足以下哪个条件?", "options": {"A": "变量间存在高度共线性", "B": "变量间存在因果关系", "C": "变量具有可观测性", "D": "变量具有强非线性特征"}, "answer": "C", "analysis": "变量必须可观测，才能收集样本数据进行估计；变量间不宜高度共线，也不要求必须非线性；因果关系由经济理论与模型设定体现，不是变量本身的准入条件。", "is_revised": false, "kp": {"code": "1.2.6", "title": "变量可观测性与变量类型"}}, {"id": 23, "type": "单选", "stem": "回归模型中，由模型本身决定的变量是()", "options": {"A": "外生变量", "B": "内生变量", "C": "先决变量", "D": "滞后变量"}, "answer": "B", "analysis": "由模型本身决定的变量叫内生变量；外生变量、先决变量不由当期模型内部决定，滞后变量属于先决变量。", "is_revised": false, "kp": {"code": "1.2.4", "title": "内生变量与外生变量"}}, {"id": 24, "type": "单选", "stem": "有人采用全国大中型煤炭企业的截面数据，估计生产函数模型，然后用该模型预测未来煤炭行业的产出量，这是违反了数据的哪一条原则?()", "options": {"A": "一致性", "B": "准确性", "C": "可比性", "D": "完整性"}, "answer": "A", "analysis": "样本是「企业」、要预测的对象是「行业」，母体与样本不一致，违反数据的一致性原则（李子奈教材原例）。可比性指统计口径、价格口径一致，本题错在样本层级与预测对象不匹配。", "is_revised": false, "kp": {"code": "1.4.8", "title": "一致性 vs 可比性"}}, {"id": 25, "type": "单选", "stem": "样本数据的质量问题，可以概括为完整性、准确性、可比性和()", "options": {"A": "时效性", "B": "一致性", "C": "广泛性", "D": "系统性"}, "answer": "B", "analysis": "样本数据质量四方面：完整性、准确性、可比性、一致性。时效性常被提及，但不属于这四项经典质量概括。", "is_revised": false, "kp": {"code": "1.4.7", "title": "数据质量四原则"}}, {"id": 26, "type": "单选", "stem": "在计量经济学中，评估模型预测能力最可靠的方法是?", "options": {"A": "检查模型在估计样本内的拟合优度(R²)", "B": "对模型估计的参数进行显著性检验(t检验)", "C": "使用模型对未被用于估计的\"样本外\"数据进行预测", "D": "检验模型残差是否服从正态分布"}, "answer": "C", "analysis": "真正检验预测能力要看没参与估计的「样本外」数据；样本内 R²、t 检验、残差正态性都不能保证样本外预测得准。", "is_revised": false, "kp": {"code": "1.5.8", "title": "模型预测检验"}}, {"id": 27, "type": "单选", "stem": "广义计量经济学不包括()", "options": {"A": "相关分析", "B": "回归分析", "C": "时间序列分析", "D": "投入产出分析"}, "answer": "A", "analysis": "按李子奈《计量经济学》定义，广义计量经济学包括回归分析、投入产出分析、时间序列分析等；相关分析只测度变量间相关程度，不单列为广义计量经济学的组成部分。", "is_revised": false, "kp": {"code": "1.1.3", "title": "学科分类与分支"}}, {"id": 28, "type": "单选", "stem": "在计量经济学模型中，一个参数估计值(例如，回归系数β = 0.5)的本质含义是?", "options": {"A": "它是总体参数(β)的绝对真实值。", "B": "它是在给定样本数据下，对总体参数(β)的一个最佳猜测值。", "C": "它代表了两个变量之间确定的、没有随机性的数学关系。", "D": "它是一个固定不变的常数，在不同样本下也不会改变。"}, "answer": "B", "analysis": "总体参数 β 未知且固定，样本估计值 β̂ 随样本而变，只是在给定样本下对 β 的一次最佳猜测，不是绝对真值，也不是无随机性的确定性关系。", "is_revised": false, "kp": {"code": "1.2.3", "title": "变量 · 参数 · 估计量 · 估计值"}}, {"id": 29, "type": "单选", "stem": "计量经济学从研究内容和目的上，最主流的分类是?", "options": {"A": "宏观计量与微观计量", "B": "理论计量经济学与应用计量经济学", "C": "横截面数据计量与时间序列计量", "D": "参数计量与非参数计量"}, "answer": "B", "analysis": "按研究内容和目的，最主流的划分是理论计量经济学（研究估计与检验方法的理论性质）与应用计量经济学（用方法解决实际问题）。", "is_revised": false, "kp": {"code": "1.1.3", "title": "学科分类与分支"}}, {"id": 30, "type": "单选", "stem": "下列模型属于静态模型的有()", "options": {"A": "Ct=β0+β1Yt+β2Ct-1+μ", "B": "Ct=β0+β1Yt+β2Yt-1+μ", "C": "Ct=β0+β1Yt+μ", "D": "Ct=β0+β1Yt+β2Yt-1+β3Ct-1+μ"}, "answer": "C", "analysis": "静态模型不含滞后项，只涉及同一时期变量；A、B、D 均含 Ct-1 或 Yt-1 等滞后项，属于动态模型。", "is_revised": false, "kp": {"code": "1.3.2", "title": "静态模型与动态模型"}}, {"id": 31, "type": "单选", "stem": "以下关于计量经济学模型设定的说法中，哪一项是正确的?", "options": {"A": "模型设定越复杂越好，以提高拟合效果", "B": "模型应尽可能包含所有可能的解释变量，以避免遗漏变量偏差", "C": "模型设定应基于经济理论和数据特征，避免过度拟合", "D": "模型设定与经济理论无关，只需依赖统计方法", "E": "模型中不应引入交互作用项，以简化分析"}, "answer": "C", "analysis": "设定要「理论先行、数据支撑」，防止过度拟合；A 越复杂越好、B 变量越多越好、D 脱离理论、E 一概排斥交互项都不对。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 32, "type": "单选", "stem": "在满足经典假设的回归分析中，下列说法正确的是()", "options": {"A": "被解释变量和解释变量均为随机变量", "B": "被解释变量和解释变量均为非随机变量", "C": "被解释变量为随机变量，解释变量为非随机变量", "D": "被解释变量为非随机变量，解释变量为随机变量"}, "answer": "C", "analysis": "经典线性回归假设解释变量 x 为非随机变量（或条件于 x 给定），被解释变量 y 因含随机误差项 u 而是随机变量。", "is_revised": false, "kp": {"code": "1.5.9", "title": "估计量性质与变量随机性"}}, {"id": 33, "type": "单选", "stem": "半对数模型Y=β0+β1lnX+μ中，参数β1的含义是()", "options": {"A": "X的绝对变化引起的Y的绝对变化", "B": "Y关于X的边际变化", "C": "X的相对变化引起的Y的绝对变化", "D": "Y关于X的弹性"}, "answer": "C", "analysis": "Y 对 lnX 求导：β1 = dY/dlnX ≈ ΔY ÷ (ΔX/X)，即 X 每增加 1%，Y 绝对变动约 β1/100 个单位（半弹性）。口诀「有 ln 读百分比」：解释变量带 ln、被解释变量不带 ln，读作相对变化引起绝对变化。D「弹性」是双对数模型。", "is_revised": false, "kp": {"code": "1.3.5", "title": "函数形式与弹性"}}, {"id": 34, "type": "单选", "stem": "判断模型参数估计量的符号、大小、相互之间关系的合理性属于什么检验?()", "options": {"A": "经济意义检验", "B": "统计检验", "C": "计量经济学检验", "D": "模型的预测检验"}, "answer": "A", "analysis": "经济意义检验判断参数符号、大小及相互关系是否符合经济理论；显著性属于统计推断检验，预测能力属于模型预测检验。", "is_revised": false, "kp": {"code": "1.5.5", "title": "经济意义检验"}}, {"id": 35, "type": "单选", "stem": "计量经济学模型的基本形式通常为Y=f(X)+ε，其中X代表什么?", "options": {"A": "被解释变量", "B": "随机扰动项", "C": "解释变量", "D": "估计系数", "E": "误差方差"}, "answer": "C", "analysis": "Y = f(X) + ε 中，Y 是被解释变量，X 是解释变量，ε 是随机扰动项。", "is_revised": false, "kp": {"code": "1.2.2", "title": "被解释变量与解释变量"}}, {"id": 36, "type": "单选", "stem": "计量经济学最为核心的工具手段是:", "options": {"A": "微积分与最优化理论，用于求解经济主体的最优决策", "B": "概率论与数理统计，用于在随机环境中进行推断和决策", "C": "线性代数，用于处理经济模型中的矩阵运算", "D": "博弈论，用于分析经济主体间的策略互动"}, "answer": "B", "analysis": "计量经济学的推断都在随机环境下进行，核心工具是概率论与数理统计；微积分、线性代数、博弈论是辅助或相邻学科工具。", "is_revised": false, "kp": {"code": "1.1.5", "title": "核心工具与基本思想"}}, {"id": 37, "type": "单选", "stem": "下列数据类型不属于面板数据的是()", "options": {"A": "100户家庭过去10年的收入、消费、储蓄、就业、医疗等方面的数据", "B": "我国内地31个省级行政区域过去30年地区生产总值、价格的数据", "C": "我国过去30年GDP、价格、就业的数据", "D": "100个国家过去10年的基尼系数"}, "answer": "C", "analysis": "面板数据要求「多个个体 × 多个时期」。C 只有我国一个国家的时间序列，没有个体维度；A、B、D 都是多个个体跨多期。", "is_revised": false, "kp": {"code": "1.4.3", "title": "面板数据及优势"}}, {"id": 38, "type": "单选", "stem": "双对数模型lnY=β0+β1lnX+μ中，参数β1的含义是()", "options": {"A": "X的相对变化引起的Y的绝对变化", "B": "Y关于X的边际变化", "C": "X的绝对变化引起的Y的相对变化", "D": "Y关于X的弹性"}, "answer": "D", "analysis": "双对数模型两边取微分：β1 = dlnY/dlnX，正是 Y 关于 X 的弹性，表示 X 每增加 1%，Y 平均变动约 β1%。口诀：两边都有 ln，系数读作弹性（百分比对百分比）。", "is_revised": false, "kp": {"code": "1.3.5", "title": "函数形式与弹性"}}, {"id": 39, "type": "单选", "stem": "对于消费函数模型Ct=β1+β2Yt+μ，β2为负值，则()", "options": {"A": "不能通过经济意义检验", "B": "结果是合理的", "C": "无法通过统计推断检验", "D": "无法通过计量经济检验"}, "answer": "A", "analysis": "消费随收入增加而增加，边际消费倾向应在 0 到 1 之间；β2 为负意味着收入越高消费越少，违背经济意义，通不过经济意义检验，这与统计显著性是两回事。", "is_revised": false, "kp": {"code": "1.5.5", "title": "经济意义检验"}}, {"id": 40, "type": "单选", "stem": "计量经济学中应用的数据质量不包括（）", "options": {"A": "完整性", "B": "准确性", "C": "可比性", "D": "时效性"}, "answer": "D", "analysis": "样本数据质量四方面是完整性、准确性、可比性、一致性，不含时效性。", "is_revised": false, "kp": {"code": "1.4.7", "title": "数据质量四原则"}}, {"id": 41, "type": "多选", "stem": "计量经济模型的应用在于（ ）", "options": {"A": "经济结构分析", "B": "经济预测", "C": "政策评价", "D": "检验和发展经济理论"}, "answer": "ABCD", "analysis": "教材归纳的四大应用：经济结构分析、经济预测、政策评价、检验和发展经济理论。", "is_revised": false, "kp": {"code": "1.5.2", "title": "模型四大应用"}}, {"id": 42, "type": "多选", "stem": "下列属于统计推断检验的是()", "options": {"A": "拟合优度检验", "B": "变量显著性检验", "C": "模型预测检验", "D": "方程显著性检验"}, "answer": "ABD", "analysis": "统计推断检验包括拟合优度检验（R²）、变量显著性检验（t 检验）和方程显著性检验（F 检验）；模型预测检验单列为另一类。", "is_revised": false, "kp": {"code": "1.5.6", "title": "统计推断检验"}}, {"id": 43, "type": "多选", "stem": "下列选项中，属于计量经济学重要分支或专门领域的有?()", "options": {"A": "时间序列计量经济学", "B": "微观计量经济学", "C": "金融计量经济学", "D": "面板数据计量经济学", "E": "计算计量经济学"}, "answer": "ABCDE", "analysis": "时间序列、微观、金融、面板数据、计算计量经济学都是现代计量经济学的重要分支或专门领域。", "is_revised": false, "kp": {"code": "1.1.3", "title": "学科分类与分支"}}, {"id": 44, "type": "多选", "stem": "在计量经济学中，下列哪些变量是模型外部决定的?", "options": {"A": "解释变量", "B": "被解释变量", "C": "内生变量", "D": "外生变量"}, "answer": "AD", "analysis": "在单方程模型中，解释变量被视为由模型外部给定（外生），被解释变量与内生变量由模型内部决定。", "is_revised": false, "kp": {"code": "1.2.4", "title": "内生变量与外生变量"}}, {"id": 45, "type": "多选", "stem": "下列哪些内容属于计量经济学的主要研究对象或任务?()", "options": {"A": "设定并量化经济变量之间的数学关系式(即经济模型)", "B": "发展新的数理经济学理论以解释经济现象", "C": "利用数据对模型中的参数进行估计", "D": "对模型估计结果的可靠性和有效性进行检验", "E": "基于估计好的模型进行经济预测或政策效果评估"}, "answer": "ACDE", "analysis": "计量经济学的任务是设定并量化经济模型、估计参数、检验可靠性、用于预测与政策评估；发展新的数理经济学理论属于数理经济学，不是它的任务。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 46, "type": "多选", "stem": "在单方程计量经济模型中可作为解释变量的有()", "options": {"A": "政策变量", "B": "控制变量", "C": "内生变量", "D": "外生变量"}, "answer": "ABD", "analysis": "单方程模型中解释变量必须是外生或先决的：政策变量、控制变量、外生变量都可充当；内生变量进入解释变量会造成联立内生性偏误，需用联立方程或工具变量处理。", "is_revised": false, "kp": {"code": "1.2.4", "title": "内生变量与外生变量"}}, {"id": 47, "type": "多选", "stem": "在建立计量经济学模型时，应遵循哪些基本原则?", "options": {"A": "变量要具有可观测性", "B": "模型要选择适当的数学形式", "C": "必须基于科学的经济理论", "D": "模型越复杂越好", "E": "只需考虑统计显著性，忽略经济意义", "F": "尽量使用非线性模型", "G": "模型必须完全基于数据驱动"}, "answer": "ABC", "analysis": "基本原则是变量可观测、数学形式适当、以科学经济理论为依据；「越复杂越好」「只看显著性」「纯数据驱动」「一律非线性」都不是原则。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 48, "type": "多选", "stem": "计量经济学的研究主体可以包括以下哪些方面?", "options": {"A": "家庭消费行为", "B": "企业投资决策", "C": "国家宏观经济政策效果", "D": "个人心理活动", "E": "市场利率变化趋势"}, "answer": "ABCE", "analysis": "家庭消费、企业投资、宏观政策效果、市场利率都是可观测的经济现象；个人心理活动难以直接观测和量化，通常不作为计量模型的直接研究对象。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 49, "type": "多选", "stem": "关于参数估计的\"抽样分布\"，以下描述正确的有?()", "options": {"A": "它描述了同一个总体中，不同随机样本得到的参数估计值是如何分布的。", "B": "抽样分布的中心(均值)是评价估计量无偏性的关键。", "C": "抽样分布的方差(或标准误)是衡量参数估计值精确度的指标。", "D": "只要样本容量足够大，任何估计量的抽样分布都必然是正态分布。", "E": "在实践中，我们通常只能从一个样本得到一个估计值，而无法直接画出完整的抽样分布。"}, "answer": "ABCE", "analysis": "抽样分布描述不同随机样本下估计量的取值分布，其均值用于判断无偏性、方差用于衡量精确度，实践中通常只有一个样本。D 错在「任何估计量必然正态」：大样本渐近正态需要正则条件，小样本更不一定。", "is_revised": false, "kp": {"code": "1.2.3", "title": "变量 · 参数 · 估计量 · 估计值"}}, {"id": 50, "type": "多选", "stem": "以下哪些是计量经济学模型的常见应用领域?", "options": {"A": "经济结构分析", "B": "经济预测", "C": "政策评价", "D": "检验和发展经济理论", "E": "金融产品设计", "F": "企业市场分析", "G": "社交媒体数据分析"}, "answer": "ABCD", "analysis": "教材标准的四大应用领域；金融产品设计、企业市场分析、社交媒体数据分析属于更具体的行业用途，不是经典分类。", "is_revised": false, "kp": {"code": "1.5.2", "title": "模型四大应用"}}, {"id": 51, "type": "多选", "stem": "计量经济学分析过程包括()", "options": {"A": "理论模型的设定", "B": "模型参数的估计", "C": "模型的检验", "D": "模型的应用"}, "answer": "ABCD", "analysis": "完整流程：理论模型设定 → 样本数据收集与参数估计 → 模型检验 → 模型应用。", "is_revised": false, "kp": {"code": "1.5.1", "title": "建模四步骤"}}, {"id": 52, "type": "多选", "stem": "数据常见的几种类型有()", "options": {"A": "截面数据", "B": "时间序列数据", "C": "面板数据", "D": "虚拟变量数据"}, "answer": "ABCD", "analysis": "常见数据类型为截面数据、时间序列数据、面板数据和虚拟变量数据（虚拟变量数据也常单列一类）。", "is_revised": false, "kp": {"code": "1.4.6", "title": "数据类型举例与识别"}}, {"id": 53, "type": "多选", "stem": "在计量经济学模型中，哪些变量是模型试图解释的对象?", "options": {"A": "解释变量", "B": "被解释变量", "C": "内生变量", "D": "外生变量"}, "answer": "BC", "analysis": "模型要解释的对象是被解释变量，它在模型中属于内生变量；解释变量和外生变量是用来解释它的。", "is_revised": false, "kp": {"code": "1.2.2", "title": "被解释变量与解释变量"}}, {"id": 54, "type": "多选", "stem": "以下哪些内容是计量经济学学科属性的重要组成部分?", "options": {"A": "交叉性", "B": "实证性", "C": "理论优先性", "D": "预测导向性", "E": "纯粹抽象性"}, "answer": "ABD", "analysis": "计量经济学具有交叉性（经济学+数学+统计学）、实证性（以数据检验理论）和预测导向性；「理论优先性」「纯粹抽象性」不符合其经验实证特征。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 55, "type": "多选", "stem": "在设定一个计量经济模型时，其方程形式必须依赖于特定的理论关系。以下关于模型设定基础的描述，正确的有哪些?()", "options": {"A": "一个用于估计Cobb-Douglas生产函数 Y=AK^αL^β 的模型，其理论基础主要是一种技术关系，描述了投入与产出之间的工程技术约束。", "B": "在构建消费函数模型 Ct=β0+β1Yt+β2Wt+μt 时，其核心是设定一种行为关系，旨在刻画消费者在收入、财富等约束下的决策规律。", "C": "如果研究\"最低工资法\"对就业率的影响，模型中必须引入一个代表该法律的虚拟变量，这实质上是引入了一种制度关系，将法律这一制度因素量化并纳入分析框架。", "D": "在国民收入核算中，将模型设定为 Y=C+I+G+NX，这严格遵循了一种定义关系，是宏观经济变量之间的恒等式，无需进行估计。", "E": "定义关系通常不包含随机扰动项，因为它是一个会计恒等式,而行为关系和技术关系的模型中必须包含随机扰动项，以捕捉模型无法解释的随机因素。"}, "answer": "ABCDE", "analysis": "技术关系（生产函数）、行为关系（消费函数）、制度关系（最低工资法虚拟变量）、定义关系（国民收入恒等式），以及「定义关系不含随机扰动项、行为与技术关系含扰动项」的表述全部正确。", "is_revised": false, "kp": {"code": "1.3.1", "title": "四类经济关系"}}, {"id": 56, "type": "多选", "stem": "在具体的计量经济学建模实践中，准确识别变量间的内在关系类型至关重要。下列建模场景与所依据的关系类型，匹配正确的有哪些?()", "options": {"A": "场景:为研究美联储加息对企业投资的影响，在投资方程中加入联邦基金利率变量。关系:这主要是在模型中引入了一种制度关系，因为利率是美联储这一制度主体设定的关键政策变量。", "B": "场景:在估计菲利普斯曲线时，使用通货膨胀率对失业率及其滞后项进行回归。关系:这试图刻画一种行为关系，反映了经济主体(如工人、企业)在工资/价格设定过程中，对劳动力市场紧张程度(失业率)的反应模式。", "C": "场景:在研究农业产出时，设定一个包含降雨量、气温和日照时数的模型。关系:这主要依赖于一种技术关系，因为这些是影响农作物生长的自然技术条件。", "D": "场景:在构建一个包含\"利润 = 营收 - 成本\"等式的联立方程模型时。关系:这是一个定义关系，它构成了模型系统的核算基础，通常作为恒等式出现。", "E": "场景:为分析贸易协定对双边贸易流量的影响，在引力模型中加入\"是否为协定成员国\"的虚拟变量。关系:这本质上是在检验一种制度关系，量化了特定制度安排(贸易协定)对经济行为(贸易)的因果效应。"}, "answer": "BCDE", "analysis": "B 菲利普斯曲线刻画主体行为反应，是行为关系；C 自然条件对农业产出是技术关系；D 利润恒等式是定义关系；E 贸易协定虚拟变量是制度关系。A 不准确：利率是政策变量，企业投资对利率的反应属投资行为关系，制度关系通常用政策/法规虚拟变量体现。", "is_revised": false, "kp": {"code": "1.3.1", "title": "四类经济关系"}}, {"id": 57, "type": "多选", "stem": "下列哪些属于计量经济学模型检验的主要内容?", "options": {"A": "经济意义检验", "B": "模型预测检验", "C": "统计推断检验", "D": "模型复杂度检验", "E": "模型一致性检验"}, "answer": "ABC", "analysis": "模型检验包含经济意义检验、统计推断检验、计量经济学检验和模型预测检验；「模型复杂度检验」「模型一致性检验」不是标准分类名称（一致性是数据质量要求）。", "is_revised": false, "kp": {"code": "1.5.4", "title": "四类检验总览与辨别"}}, {"id": 58, "type": "多选", "stem": "一个计量经济模型由以下哪些部分构成（ ）", "options": {"A": "解释变量", "B": "参数", "C": "随机误差项", "D": "方程式", "E": "被解释变量"}, "answer": "ABCDE", "analysis": "一个完整模型包含被解释变量、解释变量、参数、随机误差项和方程式五个基本要素。", "is_revised": false, "kp": {"code": "1.2.1", "title": "模型五要素与随机误差项"}}, {"id": 59, "type": "多选", "stem": "从变量性质看，经济变量可以分为（ ）", "options": {"A": "解释变量", "B": "被解释变量", "C": "内生变量", "D": "外生变量", "E": "控制变量"}, "answer": "CD", "analysis": "按变量性质（是否由模型内部决定）分为内生变量与外生变量；解释变量、被解释变量是按模型中的角色划分，控制变量是按用途称呼。", "is_revised": false, "kp": {"code": "1.2.4", "title": "内生变量与外生变量"}}, {"id": 60, "type": "多选", "stem": "在进行模型预测效果的比较和检验时，以下哪些指标或方法是常用的?()", "options": {"A": "均方根误差(RMSE)", "B": "平均绝对误差(MAE)", "C": "迪基-富勒检验(ADF Test)", "D": "将样本数据分为训练集和测试集", "E": "比较不同模型预测值与实际值的相关系数"}, "answer": "ABDE", "analysis": "RMSE、MAE、训练集/测试集划分、预测值与实际值相关系数都用于评估预测效果；ADF 检验是时间序列平稳性检验，不是预测效果指标。", "is_revised": false, "kp": {"code": "1.5.8", "title": "模型预测检验"}}, {"id": 61, "type": "多选", "stem": "参数估计量满足的小样本性质包括()", "options": {"A": "线性性", "B": "无偏性", "C": "有效性", "D": "一致性"}, "answer": "ABC", "analysis": "小样本性质：线性性、无偏性、有效性（三者合称 BLUE，最佳线性无偏估计）；一致性（渐近性质）属于大样本性质，不选 D。", "is_revised": false, "kp": {"code": "1.5.9", "title": "估计量性质与变量随机性"}}, {"id": 62, "type": "多选", "stem": "在进行一项完整的计量经济分析时，通常会使用到以下哪些工具或方法?()", "options": {"A": "回归分析(如普通最小二乘法OLS)", "B": "假设检验(如t检验、F检验)", "C": "经济理论与先验信息，用于模型设定", "D": "针对特定问题(如异方差、自相关)的稳健推断技术", "E": "计算机编程与计量软件(如Stata、R、Python)进行数值计算"}, "answer": "ABCDE", "analysis": "完整实证分析既需要 OLS 等估计方法、t/F 假设检验、经济理论与先验信息，也需要稳健推断技术和计量软件做数值计算。", "is_revised": false, "kp": {"code": "1.1.5", "title": "核心工具与基本思想"}}, {"id": 63, "type": "判断", "stem": "无论是单向因果关系还是双向因果关系都应用单方程模型进行分析。（）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "单向因果可用单方程模型；双向因果（互为因果）存在联立性，必须用联立方程模型，否则 OLS 估计有偏且不一致。", "is_revised": false, "kp": {"code": "1.3.3", "title": "因果方向与联立方程"}}, {"id": 64, "type": "判断", "stem": "计量模型有两类参数需要估计，即结构参数和随机误差项的分布参数。（）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "计量模型需要估计两类参数：结构参数（如 β）和随机误差项的分布参数（如 σ²），后者用于显著性检验与区间估计。", "is_revised": false, "kp": {"code": "1.2.5", "title": "两类参数"}}, {"id": 65, "type": "判断", "stem": "既有时间序列特征又有截面特征的数据，一定是面板数据。（）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "同时有时间与截面特征的数据未必是面板数据：若每期抽的是不同个体，则是混合数据（pooled data）；只有同一批个体跨期追踪才是面板数据。", "is_revised": false, "kp": {"code": "1.4.4", "title": "混合截面数据"}}, {"id": 66, "type": "判断", "stem": "在计量模型中，与随机方程一样，恒等方程也含有随机误差项。（）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "恒等方程（定义关系）是会计或逻辑恒等式，不含随机误差项；只有随机方程才含扰动项。", "is_revised": false, "kp": {"code": "1.3.1", "title": "四类经济关系"}}, {"id": 67, "type": "判断", "stem": "计量经济学模型的建立不需要考虑数据的质量，因为统计方法可以自动纠正这些问题。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "统计方法不能自动修好缺失、错报、口径不一致的数据，数据质量是建模前提，输入有问题输出就不可信。", "is_revised": false, "kp": {"code": "1.4.7", "title": "数据质量四原则"}}, {"id": 68, "type": "判断", "stem": "计量经济学只研究宏观经济问题，不涉及微观经济行为。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "计量经济学既研究宏观经济，也广泛用于微观经济行为（家庭消费、企业投资、劳动与教育回报等）。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 69, "type": "判断", "stem": "计量经济学模型中的变量可以是非可观测的虚拟变量。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "虚拟变量是人为赋 0/1 的类别变量，它是可观测、可构造的；「非可观测」的说法错误（真正不可观测的潜变量需另用专门方法处理）。", "is_revised": false, "kp": {"code": "1.2.6", "title": "变量可观测性与变量类型"}}, {"id": 70, "type": "判断", "stem": "参数估计的本质目标是找到一个唯一的数学公式，使得模型能够完美地拟合样本中的数据点。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "参数估计是用样本推断总体，目标是得到具有良好统计性质（如无偏、有效、一致）的估计量，不是追求样本内完美拟合，完美拟合往往意味着过拟合。", "is_revised": false, "kp": {"code": "1.2.3", "title": "变量 · 参数 · 估计量 · 估计值"}}, {"id": 71, "type": "判断", "stem": "计量经济学的发展与现代统计学及计算技术的进步密切相关。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "计量经济学的发展确实与数理统计（概率论与推断理论）及计算技术进步同步，现代方法高度依赖两者。", "is_revised": false, "kp": {"code": "1.1.4", "title": "奠基人与发展"}}, {"id": 72, "type": "判断", "stem": "在计量经济学中，参数估计方法的选择不影响模型的最终结论。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "估计方法直接影响结论：存在内生性时 OLS 有偏，需用工具变量法；存在异方差时普通标准误失效，需用稳健标准误。", "is_revised": false, "kp": {"code": "1.5.1", "title": "建模四步骤"}}, {"id": 73, "type": "判断", "stem": "计量经济学模型中的变量必须是连续变量，不可以是分类变量。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "变量可以是分类变量，通过虚拟变量（0/1）纳入模型，如性别、地区、政策前后。", "is_revised": false, "kp": {"code": "1.2.6", "title": "变量可观测性与变量类型"}}, {"id": 74, "type": "判断", "stem": "计量经济学与数理经济学的研究对象相同，都是利用数学工具研究经济现象，二者没有本质区别。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "数理经济学用数学演绎推导理论，一般不含随机误差、不给参数数值；计量经济学用统计方法对现实数据估计和检验参数，二者对象和方法有本质区别。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 75, "type": "判断", "stem": "计量经济学模型的应用包括但不限于经济结构分析、经济预测和政策评价。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "经济结构分析、经济预测、政策评价（以及检验和发展经济理论）是教材公认的四大应用。", "is_revised": false, "kp": {"code": "1.5.2", "title": "模型四大应用"}}, {"id": 76, "type": "判断", "stem": "计量经济学研究的目标之一是验证经济理论，而不只是描述经济现象。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "计量经济学不仅描述现象，更重要的功能之一是用数据检验经济理论是否成立，并据此修正或发展理论。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 77, "type": "判断", "stem": "计量经济学是一门纯理论性质的学科，不涉及实际经济数据的分析。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "计量经济学是实证性学科，离不开真实观测数据。", "is_revised": false, "kp": {"code": "1.1.1", "title": "定义与研究对象"}}, {"id": 78, "type": "判断", "stem": "计量经济学模型的建立可以完全依赖于数据驱动的方法，无需经济理论支持。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "模型设定必须以经济理论为先导，纯数据驱动容易得到毫无经济含义的伪相关。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 79, "type": "判断", "stem": "计量经济学模型的基本思想是通过样本数据推断总体特征。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "统计推断的基本逻辑就是用样本信息推断总体特征，参数估计与假设检验都建立在此之上。", "is_revised": false, "kp": {"code": "1.1.5", "title": "核心工具与基本思想"}}, {"id": 80, "type": "判断", "stem": "计量经济学检验包括异方差性检验、自相关性检验、多重共线性检验等。（）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "计量经济学检验包含异方差性检验、自相关性检验、多重共线性检验等针对模型假设的检验。", "is_revised": false, "kp": {"code": "1.5.7", "title": "计量经济学检验"}}, {"id": 81, "type": "判断", "stem": "在计量经济学中，模型的数学形式一旦选定，就无需再进行选择。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "数学形式需要在设定阶段反复比较（线性、双对数、半对数、非线性等），并通过设定检验与残差诊断调整。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 82, "type": "判断", "stem": "计量经济学可以被视为经济学的一个分支，同时它也具有强烈的交叉学科特征。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "计量经济学是经济学的一个分支，同时融合数学与统计学，具有鲜明的交叉学科特征。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 83, "type": "判断", "stem": "参数估计量是以公式形式表示的参数估计结果，是非随机变量。参数估计值是将具体的样本观察数据代入参数估计公式得到的参数估计结果，是具体的数值。（）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "题干前半句说「参数估计量是非随机变量」是错的：估计量是以公式形式表示的样本函数，抽样前随样本变化，是随机变量，有自己的抽样分布；只有把具体样本数据代入公式算出的参数估计值（如 0.72）才是确定的数值。后半句对，但整句判断为错误。", "is_revised": false, "kp": {"code": "1.2.3", "title": "变量 · 参数 · 估计量 · 估计值"}}, {"id": 84, "type": "判断", "stem": "计量经济学模型的最终目的是为了提高模型的准确性，而不需要考虑模型的解释性。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "模型既要准确也要可解释，经济意义解释是计量模型区别于纯预测算法的关键。", "is_revised": false, "kp": {"code": "1.5.3", "title": "模型可靠性"}}, {"id": 85, "type": "判断", "stem": "一个在估计样本内拟合优度(R²)非常高的模型，必然在样本外也具有优越的预测性能。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "样本内 R² 高可能来自过拟合，不能保证样本外预测好；预测能力须用样本外数据检验。", "is_revised": false, "kp": {"code": "1.5.8", "title": "模型预测检验"}}, {"id": 86, "type": "判断", "stem": "计量经济学是经济理论、数学、统计学的结合，是经济学、数学、统计学的交叉学科，但这三门学科简单地合起来，不能替代计量经济学。（）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "三门学科简单相加不能替代计量经济学：它以经济理论为指导、以随机模型刻画现实、用统计方法估计参数，是独立融合的学科。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 87, "type": "判断", "stem": "模型检验中，如果通过了统计推断检验，就不需要再进行计量经济学检验。（）", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "四类检验是并列的四关：通过统计推断检验（R²、t、F）只说明模型统计上显著，还必须做计量经济学检验（异方差、自相关、多重共线性）和模型预测检验，任何一关不过模型都不可靠。", "is_revised": false, "kp": {"code": "1.5.4", "title": "四类检验总览与辨别"}}, {"id": 88, "type": "判断", "stem": "平均工资和物价水平往往具有双向因果关系。（）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "物价上涨推动工资要求上升，工资上涨又增加需求推高物价，二者常存在双向因果，宜用联立方程处理。", "is_revised": false, "kp": {"code": "1.3.3", "title": "因果方向与联立方程"}}, {"id": 89, "type": "判断", "stem": "模型的经济意义检验主要是判断模型参数的显著性和符号是否合理。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "经济意义检验判断参数符号、大小和相互关系是否合理；「显著性」属于统计推断检验（t 检验）。", "is_revised": false, "kp": {"code": "1.5.5", "title": "经济意义检验"}}, {"id": 90, "type": "判断", "stem": "在模型设定时，变量之间的因果关系必须明确，否则可能导致模型误设。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "设定模型前必须理清因果方向，因果颠倒或遗漏关键因果链会导致模型误设与估计偏误。", "is_revised": false, "kp": {"code": "1.3.3", "title": "因果方向与联立方程"}}, {"id": 91, "type": "判断", "stem": "面板数据是结合了时间序列数据和截面数据特征的数据，面板数据在计量经济研究中的应用价值较大。（）", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "面板数据兼具截面与时间序列两维，能控制个体异质性、提供更多变异与样本量，应用价值较大。", "is_revised": false, "kp": {"code": "1.4.3", "title": "面板数据及优势"}}, {"id": 92, "type": "判断", "stem": "计量经济学模型的预测检验主要通过样本外数据来进行评估。", "options": {"A": "对", "B": "错"}, "answer": "正确", "analysis": "预测检验的核心就是把模型用于未参与估计的样本外数据，看预测误差大小。", "is_revised": false, "kp": {"code": "1.5.8", "title": "模型预测检验"}}, {"id": 93, "type": "判断", "stem": "计量经济学作为一门方法论学科，在经济学学科分类中通常被划归为理论经济学。", "options": {"A": "对", "B": "错"}, "answer": "错误", "analysis": "在我国学科分类中，计量经济学通常归入应用经济学（方法论学科），而非理论经济学。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 94, "type": "简答", "stem": "计量经济模型可用于经济结构分析、经济预测、政策评价等，但前提是计量经济模型是可靠的。如何判断计量经济模型是否可靠?", "options": {}, "answer": "判断模型是否可靠，要过五道关：\n(1) 数据关：样本满足完整性、准确性、可比性、一致性，样本与母体一致；\n(2) 经济意义关：参数符号、大小、相互关系符合经济理论；\n(3) 统计推断关：拟合优度 R²、变量 t 检验、方程 F 检验通过；\n(4) 计量经济学关：异方差、自相关、多重共线性、内生性等经典假设成立，不成立须修正；\n(5) 预测与稳健性关：样本外预测误差可接受，换样本区间、换函数形式或换估计方法后核心结论不变。", "analysis": "一句话记：理论说得通、统计显著、假设满足、样本外预测准、换方法结论不变，才算可靠。只做样本内 R² 高远远不够。", "is_revised": false, "kp": {"code": "1.5.3", "title": "模型可靠性"}}, {"id": 95, "type": "简答", "stem": "为什么对已经估计出参数的模型还要进行检验? 你能举一个例子说明各种检验的必要性吗?", "options": {}, "answer": "估计只是算出一组数字，只有在模型设定、数据质量和经典假设都成立时，OLS 才具有 BLUE 性质，t/F 检验才有效，结果才能用于解释和预测。不检验就会把伪相关、符号错误或失真的标准误当成结论。\n举例：估计消费函数 Ct=β0+β1Yt+μt。若 β1<0（收入越高消费越低），通不过经济意义检验，说明设定或数据有问题；若 β1=0.8 但 t 值很小，不能说收入影响显著；若残差存在自相关或异方差，普通标准误不可靠，需稳健标准误或 GLS；若遗漏财富变量造成内生性，β1 有偏，需补变量或用工具变量；再用样本外年份预测，若误差远大于样本内，说明模型不能用于预测。", "analysis": "四种检验各有分工：经济意义看常识，统计推断看显著性，计量经济学检验看假设，预测检验看样本外表现，缺一不可。", "is_revised": false, "kp": {"code": "1.5.3", "title": "模型可靠性"}}, {"id": 96, "type": "简答", "stem": "你能分别举出三个时间序列数据、截面数据、面板数据、虚拟变量数据的实际例子，并分别说明这些数据的来源吗?", "options": {}, "answer": "时间序列数据（同一对象跨多期）：①中国 2000–2024 年年度 GDP（国家统计局）；②某公司 2015–2024 年月度销售额（公司财务系统）；③某城市 2020–2024 年月度 CPI（统计局）。\n截面数据（同一时点多对象）：①2024 年 1000 户家庭的收入与消费（住户调查）；②2024 年全国 31 省人均可支配收入（统计年鉴）；③某交易日 500 只股票的收盘价与成交量（交易所行情）。\n面板数据（多个对象跨多期）：①100 户家庭 2019–2024 年逐年收入与消费（追踪调查如 CFPS）；②31 个省 2000–2024 年 GDP（统计年鉴）；③100 家上市公司 2015–2024 年财务指标（CSMAR/Wind 数据库）。", "analysis": "区分窍门：看「个体」和「时间」两个维度。只有时间变是时间序列，只有个体变是截面，两个都变且是同一批个体才是面板；若每期换一批人，则是混合数据。", "is_revised": false, "kp": {"code": "1.4.6", "title": "数据类型举例与识别"}}, {"id": 97, "type": "简答", "stem": "如果要用计量经济方法评价广告支出对产品销售量的影响，你认为应当怎样设定计量经济模型?", "options": {}, "answer": "(1) 变量：被解释变量为销售量（或销售额）Qt，核心解释变量为广告支出 At；控制变量应包括价格 Pt、居民收入 Yt、竞争者广告、渠道/门店数、季节虚拟变量和时间趋势。\n(2) 形式：可设线性 Qt=β0+β1At+β2Pt+β3Yt+μt，或双对数 lnQt=β0+β1lnAt+β2lnPt+β3lnYt+μt（β1 即广告弹性，更便于解释）。\n(3) 数据：用月度/季度时间序列要检验平稳性与自相关；用多地区多期数据可用面板固定效应控制地区固有特征。\n(4) 关键难点：广告与销售可能双向因果（卖得好才多投广告），且存在遗漏变量，OLS 会有内生性偏误；可用滞后一期广告 At-1、工具变量（如媒体投放价格、对手广告）或实验法缓解。\n(5) 检验：β1 应显著为正，并做异方差、自相关与样本外预测检验。", "analysis": "这题的核心不是把公式写出来，而是指出「广告是内生变量」：企业往往根据销量决定广告预算，直接把当期广告放回归集会高估广告效果。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 98, "type": "简答", "stem": "如果要根据历史经验预测一个城市明年的住房价格，你认为应当考虑哪些因素? 应当怎样来设定计量经济模型?", "options": {}, "answer": "应考虑的因素：居民可支配收入、人口净流入与常住人口、住房供给（新开工/竣工面积、库存）、土地价格、房贷利率与信贷政策、预期与投机需求、区位与公共服务、滞后房价（价格惯性）、调控政策虚拟变量。\n可设定模型：Pt=β0+β1Pt-1+β2Yt+β3PopT+β4SupplyT+β5RateT+β6Dpolicy+μt，也可取双对数形式；Pt-1 体现房价惯性，Dpolicy 表示限购/信贷政策（0/1）。\n数据注意：使用该城市季度或年度历史数据，统一价格口径（可比价）和统计口径；单城样本不足时可用多城市面板。含滞后因变量时不能用普通 DW 检验，改用 LM 检验自相关；预测未来还需先给出解释变量的预测值。", "analysis": "别忽略两点：一是房价有惯性、政策会突变，历史规律外推存在 Lucas 批判，应做情景分析和样本外回测；二是价格口径若不剔除通胀，估计出的收入弹性会失真。", "is_revised": false, "kp": {"code": "1.3.4", "title": "模型设定原则"}}, {"id": 99, "type": "简答", "stem": "计量经济学与经济理论是什么关系? 为什么计量经济模型可以用于检验与发展经济理论?", "options": {}, "answer": "经济理论给出变量关系的定性判断（如需求定律：价格上升、需求量下降），计量经济学把这种关系写成含随机误差项的模型，用真实数据估计参数并检验符号、大小与显著性。\n检验理论：若估计结果与理论预期一致且显著，理论获得数据支持；若符号相反或不显著，则理论可能不适用于该样本或时期，也可能是设定、数据出了问题，需要回头检查。\n发展理论：量化结果能揭示理论没说清的数量规律（需求价格弹性多大、政策效应多强），据此修正假设、发现新机制。例如消费函数从绝对收入假说发展到相对收入、生命周期、永久收入假说，正是一轮轮实证检验推动的。\n边界：计量检验只能说「未拒绝」或「拒绝」某个理论，不能在逻辑上彻底证明理论为真，因果识别还需理论、外生性假设与合适方法支撑。", "analysis": "关系是「理论指路、数据验证、实证反哺」。没有理论，回归只是一堆数字；没有数据检验，理论就停留在猜想。", "is_revised": false, "kp": {"code": "1.5.2", "title": "模型四大应用"}}, {"id": 100, "type": "简答", "stem": "考虑以下一个简化的宏观经济联立方程模型:\n行为方程（消费函数）：Ct=α0+α1Yt+α2Ct-1+ut\n定义方程（收入恒等式）：Yt=Ct+It+Gt\n其中，Ct为总消费，Yt为总收入，It为总投资，Gt为政府支出。\n问题:\n请指出上述模型中的行为关系和定义关系，并阐述二者在模型中的作用和计量处理上有何根本不同。\n假设政府希望通过调整Gt（政府支出）来刺激经济。请分析在这一政策干预下，定义关系和行为关系是如何相互作用，共同决定最终的政策效果的。", "options": {}, "answer": "(1) 行为关系：消费函数 Ct=α0+α1Yt+α2Ct-1+ut，刻画消费者在收入和前期消费约束下的决策规律，含随机误差项 ut，参数 α 需要估计。定义关系：收入恒等式 Yt=Ct+It+Gt，是国民收入核算的会计恒等式，不含随机误差项、无需估计参数。\n作用不同：行为方程是模型有经济内容的核心，决定消费如何随收入和习惯变化；定义方程保证各总量核算一致并把模型闭合。\n计量处理根本不同：行为方程要设定随机误差并选估计方法，但在联立系统中 C 与 Y 互为因果、且含滞后因变量，直接用 OLS 会产生联立偏误与自相关问题，需用 2SLS 等工具变量法；定义方程是精确恒等式，直接联立求解，不估参数、不设扰动项。\n(2) Gt 增加先通过定义方程直接抬高 Yt；Yt 上升经行为方程使 Ct 增加（α1 为边际消费倾向）；消费增加又反馈到定义方程进一步推高 Yt，循环放大，最终产出增量约为 ΔY = ΔG/(1−α1)（忽略滞后项的静态简化）；Ct-1 使消费有惯性，政策效果分期释放。可见定义关系负责传导冲击，行为关系决定放大倍数。", "analysis": "抓住一句话：定义关系是「账本」，不含误差、不用估；行为关系是「人的反应」，含误差、要估参数。政策效果就是账本与反应来回放大出来的乘数。", "is_revised": false, "kp": {"code": "1.3.1", "title": "四类经济关系"}}, {"id": 101, "type": "简答", "stem": "碳中和目标是当前重要的制度变迁。试设计一个计量经济研究方案，旨在评估\"碳排放权交易市场\"（一种为实现碳中和而设计的制度）对中国重点排放企业全要素生产率的影响。\n问题:\n模型设定: 请为你的研究设计一个核心的计量经济模型（写出方程）。在模型中，你需要:\na) 明确你的被解释变量和核心解释变量。\nb) 解释为何需要在模型中控制技术关系（至少举一例并说明）和行为关系（至少举一例并说明）的代表变量。\n关系互动分析: 基于你的模型，请论述:\na) 你所关注的制度关系（即碳排放权交易市场）可能通过哪些途径影响企业的行为关系（如研发决策、要素投入调整），进而影响全要素生产率?\nb) 在评估这一制度关系的效应时，如果忽略了企业固有的技术关系（如行业的生产技术特征），可能会导致怎样的估计偏差? 请说明理由。", "options": {}, "answer": "(1) 模型设定（双重差分 DID）：lnTFP_it = β0 + β1(treated_i × post_t) + γX_it + μ_i + λ_t + ε_it。被解释变量 lnTFP_it 为企业全要素生产率（可用 LP 法或 OP 法测算）；核心解释变量 treated_i×post_t 表示「重点排放企业 × 碳市场上线后」，β1 即政策净效应；X_it 为企业规模、资本密集度、研发强度、资产负债率等控制变量，μ_i、λ_t 为企业与年份固定效应。\n(2) 控制技术关系：如资本劳动比、研发资本存量或行业技术特征，反映生产函数的技术约束，不同行业技术差异大，不控制会把技术差异误算成政策效应。控制行为关系：如研发投入强度、能源效率或管理层特征，反映企业在成本约束下的决策反应，本身也是 TFP 的来源。\n(3) 关系互动：碳交易把排放额度变成有价要素（制度关系），收紧企业预算约束 → 企业加大节能研发、更新设备、调整能源与要素投入（行为关系变化）→ 资源配置效率与技术效率提升 → TFP 提高；但合规成本上升也可能挤出生产投资，短期压低 TFP，需实证判断净效应。\n(4) 忽略技术关系的偏差：行业固有生产技术特征既决定企业是否容易被纳入重点排放名单，又直接影响 TFP，属于遗漏变量；不控制会使 β1 混入行业技术差异，产生遗漏变量偏误，违背 E(ε|X)=0。可用行业固定效应、PSM-DID 与平行趋势检验缓解。", "analysis": "这题的得分点是把「制度→行为→绩效」的传导链讲清楚，并说明遗漏变量偏误的方向逻辑；同时别忘 DID 需要平行趋势检验。", "is_revised": false, "kp": {"code": "1.3.1", "title": "四类经济关系"}}, {"id": 102, "type": "简答", "stem": "请用通俗易懂的语言，向一位没有统计学背景的经济学学生解释以下问题：\n\"当我们用最小二乘法得到一个回归系数（比如，教育回报率的系数是8%）时，这个数字到底意味着什么？为什么我们不能把它直接等同于多读一年书，工资一定增加8%这样的确定性因果关系？\"", "options": {}, "answer": "分三层跟没学过统计的同学讲：\n第一层，8% 是什么：在数据里平均看，多读一年书的人工资比少读一年的人高约 8%。它是「样本里的平均差距」，不是「同一个人多读一年书，工资保证涨 8%」。\n第二层，为什么不能直接当因果：读书多的人和读书少的人不是随机分组的。能力更强、家庭条件更好、更自律的人往往既读得多、工资也高，这些第三因素同时影响教育和工资（遗漏变量）；还可能是预期收入高才愿意多读书（反向因果）。所以回归抓到的是相关，不一定是把「教育本身」单独拎出来的作用。\n第三层，什么时候才更接近因果：要把其他影响因素控制住，或借助外生的自然实验（如义务教育法、高校扩招、抽签入学）做工具变量或准实验，并检验「其他条件相同」是否成立。\n打个比方：夏天冰激凌销量和溺水人数一起上升，不是吃冰激凌导致溺水，而是「高温」这个共同原因。", "analysis": "核心口诀：相关不等于因果。最小二乘法只算出条件均值差，因果要靠理论、识别策略和外生性假设，不是系数本身能给的。", "is_revised": false, "kp": {"code": "1.2.3", "title": "变量 · 参数 · 估计量 · 估计值"}}, {"id": 103, "type": "简答", "stem": "在对某商品的消费需求研究中建立了如下模型:\nlnCi=β0+β1lnYi+β2lnPi+μi\n其中，C表示对该商品的消费支出;Y表示居民可支配收入;P表示该商品的价格;i表示观察值下标。经过参数估计得到如下回归结果:\nlnCi=3.1+3.2lnYi-1.1lnPi+μi\n(1)解释β1、β2的经济含义。\n(2)根据参数的经济意义，解释模型的参数估计结果是否合理。", "options": {}, "answer": "(1) β1=3.2 是需求的收入弹性：居民可支配收入每增加 1%，该商品消费支出平均增加约 3.2%；β2=−1.1 是需求的价格弹性：该商品价格每上涨 1%，消费支出平均减少约 1.1%。\n(2) 收入弹性为正且大于 0，符合「收入越高、消费越多」；价格弹性为负，符合需求定律（涨价则需求减少），且 |−1.1|>1 属于富有弹性，说明需求量对价格较敏感。两个系数的符号和大小总体符合经济意义，估计结果合理。需注意 3.2 偏高，更接近奢侈品或高档耐用品特征；若研究对象是食品等必需品，就要回头怀疑设定或数据。", "analysis": "双对数模型里系数直接就是弹性，判断合理性主要看符号是否符合需求定律、弹性大小是否符合商品属性，而不是看 R² 高不高。", "is_revised": false, "kp": {"code": "1.3.5", "title": "函数形式与弹性"}}, {"id": 104, "type": "简答", "stem": "教育回报模型为wage=f(edu, exp, gen, ind, city, fatwage)，其中，wage表示个人薪水，edu表示教育水平，exp表示工作经验，gen表示性别，ind表示工作所在行业，city表示工作所在城市，fatwage表示其父亲的薪水。建立如下模型:\nlnwage\\_i=β0+β1lnedu\\_i+β2lnexp\\_i+β3lngen\\_i+β4lnind\\_i+β5lncity\\_i+β6lnfatwage\\_i+μi\n(1)请解释β1的经济含义。\n(2)如果在模型中增加解释变量edu²，意味着教育水平和个人薪水对数值之间的关系有怎样的变化?\n(3)请解释β3的经济含义。\n(4)请解释β6的经济含义，如果其估计值为0.6，意味着什么?", "options": {}, "answer": "(1) β1 是工资对教育水平的弹性：其他条件不变时，教育水平每提高 1%，薪水平均变化 β1%（该模型 edu 取了对数）。\n(2) 加入 edu² 后，教育对 lnwage 的边际影响变成 β1+2β2·edu，不再恒定，而随教育水平变化，可刻画教育回报的边际递增或递减（如倒 U 形）；模型由恒定弹性变为二次非线性关系。\n(3) β3 反映性别差异对薪水的影响。但要指出题目设定的瑕疵：性别 gen 是 0/1 虚拟变量，不能取对数（ln0 无定义、ln1=0 会变成全零列）。规范做法是把性别虚拟变量直接放入模型：lnwage=…+β3gen+…，此时 β3 衡量女性（gen=1）相对男性的工资差异，精确百分比约为 100×(e^β3−1)%，β3<0 表示女性工资偏低。\n(4) β6 是代际收入弹性：父亲薪水每高 1%，子女薪水平均高 β6%。若 β6=0.6，则父亲薪水高 10%，子女薪水平均高约 6%，说明代际收入传递较强、代际流动性偏低。", "analysis": "易错点就在第 (3) 问：虚拟变量只能以 0/1 原值进模型，不能取对数；识别出来并给出规范写法，比硬套弹性解释更专业。", "is_revised": false, "kp": {"code": "1.3.5", "title": "函数形式与弹性"}}, {"id": 105, "type": "简答", "stem": "计量经济模型的应用包括哪几个方面?", "options": {}, "answer": "计量经济模型的应用包括四方面：\n(1) 经济结构分析：量化各因素对因变量的影响程度，如边际消费倾向、需求价格弹性；\n(2) 经济预测：把解释变量的未来值代入已估模型，预测被解释变量；\n(3) 政策评价：模拟政策变动（如调整税率、政府支出）带来的影响，比较方案优劣；\n(4) 检验和发展经济理论：用实际数据检验理论预期，并据以修正、完善理论。", "analysis": "口诀「结构、预测、政策、理论」，四者都建立在模型通过检验、参数可靠的前提上。", "is_revised": false, "kp": {"code": "1.5.2", "title": "模型四大应用"}}, {"id": 106, "type": "简答", "stem": "请分别举出时间序列数据、截面数据、面板数据的1个实际例子。", "options": {}, "answer": "时间序列数据：中国 2015–2024 年逐年 GDP（国家统计局）。\n截面数据：2024 年某市 500 户家庭的年收入与消费支出（住户调查）。\n面板数据：100 家上市公司 2018–2024 年的营业收入、净利润与资产负债率（CSMAR/Wind 数据库）。", "analysis": "举例时务必说清「谁」和「哪段时间」，并标明出处；三类的区别看个体维度和时间维度是否同时变化。", "is_revised": false, "kp": {"code": "1.4.6", "title": "数据类型举例与识别"}}, {"id": 107, "type": "简答", "stem": "模型的检验包括哪几个方面?具体含义是什么?", "options": {}, "answer": "模型检验包括四方面：\n(1) 经济意义检验：判断参数符号、大小及相互关系是否符合经济理论和经验常识；\n(2) 统计推断检验：拟合优度检验（R²）、变量显著性检验（t 检验）、方程显著性检验（F 检验），判断估计结果在统计上是否可靠；\n(3) 计量经济学检验：检验经典假设是否成立，包括异方差性、序列相关性、多重共线性（以及内生性），不成立须修正；\n(4) 模型预测检验：用未参与估计的样本外数据检验预测误差，评估实际预测能力。", "analysis": "四步层层递进：先问「合不合常理」，再问「统不显著」，再问「假设成不成立」，最后问「预测准不准」。", "is_revised": false, "kp": {"code": "1.5.4", "title": "四类检验总览与辨别"}}, {"id": 108, "type": "简答", "stem": "怎样理解计量经济学与经济统计学的关系?", "options": {}, "answer": "联系：两者都以经济数据为对象、都运用统计方法；经济统计学为计量经济学提供数据收集、整理、指标口径与描述统计的基础。\n区别：经济统计学侧重数据的搜集、整理、描述与指标体系建立，把数据「说清楚」，一般不作因果推断；计量经济学以经济理论为指导，建立含随机误差项的因果模型，用统计推断估计参数、检验假设、评价政策，回答「为什么」和「影响多大」。\n一句话：经济统计学是数据基础，计量经济学是模型与推断。", "analysis": "别把两者混成「都是统计」：经济统计学管数据怎么来、怎么描述，计量经济学管用数据检验经济规律。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 109, "type": "简答", "stem": "计量经济学研究的基本步骤是什么?", "options": {}, "answer": "计量经济学研究的基本步骤：\n(1) 设定理论模型：依据经济理论确定被解释变量、解释变量、函数形式与参数预期符号；\n(2) 收集与整理样本数据：检查完整性、准确性、可比性、一致性；\n(3) 估计参数：选择合适的估计方法（OLS、GLS、2SLS 等）算出参数估计值；\n(4) 检验模型：经济意义检验、统计推断检验、计量经济学检验、预测检验；\n(5) 应用模型：结构分析、经济预测、政策评价、检验与发展经济理论。若检验不通过，回到设定阶段修改模型，循环迭代。", "analysis": "记为「设定—取数—估计—检验—应用」五步，检验不过关要回头改，不是单向一条道走到黑。", "is_revised": false, "kp": {"code": "1.5.1", "title": "建模四步骤"}}, {"id": 110, "type": "简答", "stem": "参数估计量与参数估计值有什么区别?", "options": {}, "answer": "参数估计量是用来计算参数估计值的公式，是样本的函数，例如 β̂₁=Σ(xᵢ−x̄)(yᵢ−ȳ)/Σ(xᵢ−x̄)²；在抽样之前样本未定，所以估计量是随机变量，有自己的抽样分布。\n参数估计值是把具体一组样本数据代入估计量后算出的具体数字（例如 β̂₁=0.72），是一次抽样得到的确定数值。\n一句话：估计量是「公式/方法」，估计值是「算出来的数」。", "analysis": "这个区分是理解抽样分布、标准误和置信区间的基础：正因为估计量随机，不同样本才会算出不同的估计值。", "is_revised": false, "kp": {"code": "1.2.3", "title": "变量 · 参数 · 估计量 · 估计值"}}, {"id": 111, "type": "简答", "stem": "一个完整的计量经济学模型应包括哪些基本要素? 你能举一个例子说明吗?", "options": {}, "answer": "完整计量经济学模型包括四个基本要素：\n(1) 变量：被解释变量与解释变量；\n(2) 参数：待估计的结构参数；\n(3) 方程式：描述变量关系的方程（行为关系、技术关系或定义关系）；\n(4) 随机误差项：刻画未纳入模型的其他随机因素。\n例：消费函数 Ct=β0+β1Yt+μt。Ct 是被解释变量，Yt 是解释变量，β0、β1 是参数（β1 为边际消费倾向），μt 是随机误差项，整条等式是行为方程。", "analysis": "最容易漏掉的是随机误差项：少了它就成了确定性的数理经济模型，没法做统计推断。", "is_revised": false, "kp": {"code": "1.2.1", "title": "模型五要素与随机误差项"}}, {"id": 112, "type": "简答", "stem": "请解释什么是内生变量，并给出一个例子。", "options": {}, "answer": "内生变量是由模型内部结构决定的变量，其取值由模型内其他变量和随机误差共同决定，通常是模型要解释的对象，且与随机误差项相关。\n例：在消费函数 Ct=β0+β1Yt+μt 与收入恒等式 Yt=Ct+It+Gt 组成的联立系统中，C 与 Y 互相决定，都是内生变量；投资 It 和政府支出 Gt 由模型外部给定，属于外生变量。", "analysis": "判断标准：看这个变量的值是不是要在本模型系统内求解出来。需要联立求解的是内生，外部给定的是外生。", "is_revised": false, "kp": {"code": "1.2.4", "title": "内生变量与外生变量"}}, {"id": 113, "type": "简答", "stem": "计量经济学与经济理论、统计学、数学的联系是什么?", "options": {}, "answer": "经济理论提供建模依据：决定研究什么问题、选哪些变量、函数形式如何、参数符号预期是什么，是「向导」。\n数学提供形式化语言与推导工具：微积分、线性代数、最优化用于表达模型与推导估计量，是「语言」。\n统计学提供估计与推断方法：概率论、抽样分布、假设检验、OLS 性质等用于从样本推断总体，是「工具」。\n三者再结合实际观测数据与计算技术，才构成计量经济学；但简单相加并不等于计量经济学，它是一门以实证定量研究经济关系为目标的独立交叉学科。", "analysis": "可用一句话记：经济理论定方向，数学写式子，统计学做推断，数据给答案。", "is_revised": false, "kp": {"code": "1.1.2", "title": "交叉学科与学科属性"}}, {"id": 114, "type": "简答", "stem": "在计量经济学模型中被解释变量和解释变量的作用有什么不同?", "options": {}, "answer": "作用不同：被解释变量（因变量 Y）是模型要解释或预测的对象，其值由模型内部决定，是随机变量；解释变量（自变量 X）是用来解释 Y 变化的因素，在经典模型中视为模型外给定（外生、非随机）。\n二者地位不对称、不能互换：Y 对 X 回归与 X 对 Y 回归的系数含义不同，谁解释谁必须由经济理论和因果方向确定，不能仅凭相关系数高低判断。", "analysis": "相关分析里变量是对称的，回归分析里变量是不对称的——这正是回归能用于因果分析的前提。", "is_revised": false, "kp": {"code": "1.2.2", "title": "被解释变量与解释变量"}}, {"id": 115, "type": "简答", "stem": "变量与参数的本质区别是什么? 为什么对计量经济学模型中的参数通常只能用样本观测值去估计?", "options": {}, "answer": "本质区别：变量是在不同个体、时点或样本点上可以取不同数值的量（如收入、消费、价格），通常可直接观测或人为赋值；参数是刻画总体关系的固定未知常数（如 β0、β1），不随样本点变化，反映总体的真实结构，本身不可直接观测。\n为什么只能估计：总体包含全部个体或全部时期，现实中无法取得完整总体数据（或成本极高），参数又看不见摸不着，因此只能抽取一个样本，用样本观测值构造估计量去推断总体参数。所得结果是带抽样误差的「估计值」而非真值，需要靠抽样分布、标准误和置信区间评价其可靠性。", "analysis": "记住「变量随样本点变，参数随样本变」：参数对总体固定，但换一个样本就会算出一个不同的估计值，这就是抽样误差的来源。", "is_revised": false, "kp": {"code": "1.2.3", "title": "变量 · 参数 · 估计量 · 估计值"}}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+  const overviewBtn = document.getElementById("qbOverviewBtn");
+  const overviewFab = document.getElementById("qbOverviewFab");
+  const ovFabSub = document.getElementById("qbOvFabSub");
+  const overviewMask = document.getElementById("qbOverviewMask");
+  const overviewClose = document.getElementById("qbOverviewClose");
+  const overviewStats = document.getElementById("qbOverviewStats");
+  const overviewSub = document.getElementById("qbOverviewSub");
+  const overviewBody = document.getElementById("qbOverviewBody");
+  const ovBarOk = document.getElementById("qbOvBarOk");
+  const ovBarBad = document.getElementById("qbOvBarBad");
+  let overviewOpen = false;
+  let currentQid = null;
+  let overviewSource = "btn";
+
+  let state = { answers: {}, flagged: {} };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let studyMode = "quiz";
+  const multiDraft = {};
+  const subjOpen = {};
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtText(str) {
+    // 支持 markdown 表格：连续的 '| a | b |' 行渲染为 <table>，分隔行 '|---|---|
+    const raw = String(str == null ? "" : str);
+    const lines = raw.split(/\r?\n/);
+    let out = "", i = 0;
+    const isRow = (l) => /^\s*\|.*\|\s*$/.test(l);
+    // 注意：此处不能用 {2,} 之类的量词 —— 本模板是 f-string，花括号会被 Python 先解析掉
+    const isSep = (l) => /^\s*\|\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|\s*$/.test(l);
+    while (i < lines.length) {
+      if (isRow(lines[i]) && i + 1 < lines.length && isSep(lines[i + 1])) {
+        const parseRow = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+        const head = parseRow(lines[i]);
+        const rows = [];
+        i += 2;
+        while (i < lines.length && isRow(lines[i]) && !isSep(lines[i])) {
+          rows.push(parseRow(lines[i]));
+          i++;
+        }
+        let t = '<div class="qb-md-table-wrap"><table class="qb-md-table"><thead><tr>';
+        head.forEach(h => t += "<th>" + escHtml(h) + "</th>");
+        t += "</tr></thead><tbody>";
+        rows.forEach(r => {
+          t += "<tr>";
+          for (let c = 0; c < head.length; c++) t += "<td>" + escHtml(r[c] == null ? "" : r[c]) + "</td>";
+          t += "</tr>";
+        });
+        t += "</tbody></table></div>";
+        out += t;
+        continue;
+      }
+      out += escHtml(lines[i]).replace(/\r?\n/g, "<br>");
+      i++;
+    }
+    return out;
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") return chosen === getJudgeLetter(q);
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    let objDone = 0, objOk = 0, allOk = 0, allBad = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++; if (rec.correct) { objOk++; allOk++; } else { allBad++; }
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML = `已做 <strong>${ansKeys.length} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+    if (ovFabSub) ovFabSub.textContent = `已做 ${ansKeys.length} / ${total}` + (objDone ? ` · 对${allOk} 错${allBad}` : "");
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => btn.addEventListener("click", () => { filterType = btn.dataset.type; renderAll(); }));
+    document.getElementById("qbRevBtn").addEventListener("click", () => { onlyRevised = !onlyRevised; renderAll(); });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => { onlyFlagged = !onlyFlagged; renderAll(); });
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) badges += `<span class="badge badge-rev">【修订】</span>`;
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded ? new Set(String(rec.chosen || "").toUpperCase().split("")) : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) { if (correctLetters.has(k)) cls += " correct"; }
+        else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) cls += " selected";
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions"><button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span></div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions"><button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button></div>`;
+      }
+    } else {
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button></div>`;
+    }
+
+    let fbCls = "qb-feedback" + (showAns ? " show" : "");
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const kpLine = q.kp
+      ? `<div class="qb-kp"><span class="qb-kp-code">考点 ${escHtml(q.kp.code)}</span><span class="qb-kp-title">${escHtml(q.kp.title)}</span></div>`
+      : "";
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head"><div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button></div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      kpLine +
+      bodyHtml +
+      `<div class="${fbCls}"><div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div><div>${fmtText(q.analysis || "暂无解析")}</div></div>` +
+      `</article>`;
+  }
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    listEl.innerHTML = items.map(renderCard).join("");
+
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) { alert("请先至少勾选一个选项再提交核对。"); return; }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    listEl.querySelectorAll("[data-redo]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.redo);
+      delete state.answers[qid]; delete multiDraft[qid];
+      saveState(); renderAll();
+    }));
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.toggleSubj);
+      subjOpen[qid] = !subjOpen[qid];
+      renderAll();
+    }));
+    listEl.querySelectorAll("[data-rate]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.rate);
+      const ok = btn.dataset.val === "ok";
+      state.answers[qid] = { chosen: "self", correct: ok };
+      if (ok) delete state.flagged[qid]; else state.flagged[qid] = true;
+      saveState(); renderAll();
+    }));
+    listEl.querySelectorAll("[data-flag]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.flag);
+      if (state.flagged[qid]) delete state.flagged[qid]; else state.flagged[qid] = true;
+      saveState(); renderAll();
+    }));
+  }
+
+  function detectCurrentQid() {
+    const cards = listEl.querySelectorAll(".qb-card");
+    if (!cards.length) return null;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const mid = vh * 0.5;
+    let best = null, bestDist = Infinity;
+    for (let i = 0; i < cards.length; i++) {
+      const r = cards[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) return Number(cards[i].id.replace("qb-card-", ""));
+      const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (dist < bestDist) { bestDist = dist; best = cards[i]; }
+    }
+    return best ? Number(best.id.replace("qb-card-", "")) : null;
+  }
+
+  function buildOverview() {
+    const total = QB_DATA.length;
+    const groups = {};
+    let done = 0, ok = 0, bad = 0, todo = 0, flagCnt = 0;
+    if (currentQid == null) currentQid = detectCurrentQid();
+    TYPE_ORDER.forEach(t => { groups[t] = []; });
+    QB_DATA.forEach(q => {
+      const rec = state.answers[q.id];
+      const hasRec = Boolean(rec && typeof rec.correct === "boolean");
+      let stat = "todo";
+      if (hasRec) { stat = rec.correct ? "ok" : "bad"; done++; if (rec.correct) ok++; else bad++; }
+      else todo++;
+      const flagged = Boolean(state.flagged[q.id]);
+      if (flagged) flagCnt++;
+      const type = groups[q.type] ? q.type : "其他";
+      if (!groups[type]) groups[type] = [];
+      groups[type].push({ q, stat, flagged });
+    });
+    const acc = done > 0 ? Math.round((ok / done) * 100) + "%" : "—";
+    const curQ = currentQid != null ? QB_DATA.find(x => x.id === currentQid) : null;
+    overviewSub.textContent = (curQ ? `当前 Q${curQ.id}（已定位） · ` : "") + `共 ${total} 题 · 正确率 ${acc} · 点击任意题号可跳到对应题目`;
+    overviewStats.innerHTML =
+      `<div class="qb-ov-stat"><strong>${done} / ${total}</strong><span>已做</span></div>` +
+      `<div class="qb-ov-stat is-ok"><strong>${ok}</strong><span>答对</span></div>` +
+      `<div class="qb-ov-stat is-bad"><strong>${bad}</strong><span>答错</span></div>` +
+      `<div class="qb-ov-stat is-todo"><strong>${todo}</strong><span>未做</span></div>` +
+      `<div class="qb-ov-stat"><strong>${acc}</strong><span>正确率</span></div>` +
+      `<div class="qb-ov-stat"><strong>${flagCnt}</strong><span>待二刷</span></div>`;
+    ovBarOk.style.width = total ? (ok / total * 100) + "%" : "0%";
+    ovBarBad.style.width = total ? (bad / total * 100) + "%" : "0%";
+
+    const order = TYPE_ORDER.concat(Object.keys(groups).filter(t => TYPE_ORDER.indexOf(t) === -1));
+    let html = "";
+    order.forEach(t => {
+      const arr = groups[t] || [];
+      if (!arr.length) return;
+      let gOk = 0, gBad = 0, gTodo = 0;
+      const cells = arr.map(item => {
+        if (item.stat === "ok") gOk++; else if (item.stat === "bad") gBad++; else gTodo++;
+        const stateText = item.stat === "ok" ? "答对" : (item.stat === "bad" ? "答错" : "未做");
+        const isCur = currentQid != null && item.q.id === currentQid;
+        const tip = `Q${item.q.id} · ${item.q.type} · ${stateText}${item.flagged ? " · 已标记待二刷" : ""}${isCur ? " · 当前题目" : ""}`;
+        return `<button type="button" class="qb-ov-cell is-${item.stat}${item.flagged ? " has-flag" : ""}${isCur ? " is-current" : ""}" data-ov-qid="${item.q.id}" title="${escHtml(tip)}" aria-label="${escHtml(tip)}">Q${item.q.id}</button>`;
+      }).join("");
+      html += `<section class="qb-ov-group"><div class="qb-ov-group-head"><span class="qb-ov-group-title">${escHtml(t)}</span><span class="qb-ov-group-meta">${arr.length} 题 · 对 ${gOk} · 错 ${gBad} · 未做 ${gTodo}</span></div><div class="qb-ov-grid">${cells}</div></section>`;
+    });
+    overviewBody.innerHTML = html || `<div class="qb-ov-empty">本章暂无题目。</div>`;
+  }
+
+  function scrollOverviewToCurrent() {
+    const cur = overviewBody.querySelector(".qb-ov-cell.is-current");
+    if (!cur) { overviewBody.scrollTop = 0; return; }
+    const cellRect = cur.getBoundingClientRect();
+    const bodyRect = overviewBody.getBoundingClientRect();
+    const delta = (cellRect.top + cellRect.height / 2) - (bodyRect.top + bodyRect.height / 2);
+    overviewBody.scrollTop = Math.max(0, overviewBody.scrollTop + delta);
+  }
+
+  function openOverview(source) {
+    overviewSource = source === "fab" ? "fab" : "btn";
+    currentQid = detectCurrentQid();
+    buildOverview();
+    overviewOpen = true;
+    overviewMask.hidden = false;
+    if (overviewBtn) overviewBtn.setAttribute("aria-expanded", "true");
+    if (overviewFab) overviewFab.setAttribute("aria-expanded", "true");
+    document.body.classList.add("qb-ov-open");
+    scrollOverviewToCurrent();
+    window.requestAnimationFrame(scrollOverviewToCurrent);
+    overviewClose.focus({ preventScroll: true });
+  }
+
+  function closeOverview(restoreFocus) {
+    if (!overviewOpen) return;
+    overviewOpen = false;
+    overviewMask.hidden = true;
+    if (overviewBtn) overviewBtn.setAttribute("aria-expanded", "false");
+    if (overviewFab) overviewFab.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("qb-ov-open");
+    if (restoreFocus) {
+      const target = overviewSource === "fab" ? overviewFab : overviewBtn;
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function jumpFromOverview(qid) {
+    const q = QB_DATA.find(x => x.id === qid);
+    if (!q) return;
+    closeOverview(false);
+    filterType = "全部";
+    onlyRevised = false;
+    onlyFlagged = false;
+    renderAll();
+    window.requestAnimationFrame(() => {
+      const card = document.getElementById("qb-card-" + qid);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("qb-flash");
+      void card.offsetWidth;
+      card.classList.add("qb-flash");
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+    if (overviewOpen) buildOverview();
+  }
+
+  if (overviewBtn) overviewBtn.addEventListener("click", () => openOverview("btn"));
+  if (overviewFab) overviewFab.addEventListener("click", () => openOverview("fab"));
+  if (overviewClose) overviewClose.addEventListener("click", () => closeOverview(true));
+  if (overviewMask) overviewMask.addEventListener("click", (e) => { if (e.target === overviewMask) closeOverview(true); });
+  if (overviewBody) overviewBody.addEventListener("click", (e) => {
+    const cell = e.target.closest ? e.target.closest(".qb-ov-cell") : null;
+    if (!cell) return;
+    jumpFromOverview(Number(cell.dataset.ovQid));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (overviewOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeOverview(true); }
+  });
+
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState(); renderAll();
+    }
+  });
+
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  loadState(); updateStats(); renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+</body>
+</html>
