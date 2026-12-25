@@ -1,12 +1,14 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
-// econfolio-v8 · 2026-12-25 预缓存强制回源（cache:reload）；「有新版本」提示只在首页
-const CACHE_NAME = "econfolio-v9";
+// econfolio-v10 · 2026-12-25 增加 review.html 与 assets/review-bank.js
+const CACHE_NAME = "econfolio-v10";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./mistakes.html",
   "./exam.html",
   "./stats.html",
+  "./review.html",
+  "./assets/review-bank.js",
   "./chapters/ch01.html",
   "./chapters/ch02.html",
   "./chapters/ch03.html",
