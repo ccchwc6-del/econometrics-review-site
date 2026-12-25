@@ -4,6 +4,7 @@
 
 - 首页：`index.html`
 - 今日复习卷：`review.html`
+- 考点热力图：`heatmap.html`
 - 刷题：`exam.html`
 - 错题本：`mistakes.html`
 - 学习看板：`stats.html`
