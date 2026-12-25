@@ -4121,14 +4121,18 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
-  z-index: 1200; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
-  background: #141413; color: #FAF9F5; border-radius: 999px; padding: 10px 12px 10px 16px;
+  z-index: 1200; display: flex; align-items: center; gap: 8px; width: max-content;
+  max-width: calc(100vw - 24px); box-sizing: border-box;
+  background: #141413; color: #FAF9F5; border-radius: 999px; padding: 8px 8px 8px 16px;
   font-size: 13px; box-shadow: 0 10px 30px rgba(20,20,19,.24); transition: transform .28s ease; }
 .ux-toast.show { transform: translateX(-50%) translateY(0); }
 body.ux-focus .ux-toast { bottom: 84px; }
-.ux-toast button { border: none; background: #CC785C; color: #fff; border-radius: 999px;
-  padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
-.ux-toast .ux-x { background: transparent; color: #B8B2A7; padding: 4px 6px; font-weight: 400; }
+.ux-toast .ux-msg { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-toast button { flex: 0 0 auto; border: none; background: #CC785C; color: #fff; border-radius: 999px;
+  padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.ux-toast .ux-x { background: transparent; color: #C9C3B8; font-weight: 400; font-size: 18px;
+  line-height: 1; min-width: 34px; min-height: 34px; padding: 0; display: inline-flex;
+  align-items: center; justify-content: center; }
 
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
@@ -4137,7 +4141,9 @@ body.ux-focus .ux-toast { bottom: 84px; }
 .ux-tip b { color: #a9583e; }
 .ux-tip button { border: 1px solid rgba(169,88,62,.4); background: #fff; color: #a9583e;
   border-radius: 6px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
-.ux-tip .ux-tip-x { margin-left: auto; border: none; background: transparent; color: #8a7b70; }
+.ux-tip .ux-tip-x { margin-left: auto; border: none; background: transparent; color: #8a7b70;
+  min-width: 34px; min-height: 34px; font-size: 17px; line-height: 1; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 
 /* ===== 4. 单题模式（手机友好） ===== */
 body.ux-focus { padding-bottom: 84px; }
@@ -4166,15 +4172,23 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "2026-12-25.5";
-    var KEY_SEEN = "ux_seen_ver";
+    var SITE_VERSION = "2026-12-25.6";
+    var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
     var box = document.createElement("div");
     box.className = "ux-toast";
     box.innerHTML = '<span class="ux-msg">站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
-      '<button type="button" class="ux-x" aria-label="关闭">×</button>';
+      '<button type="button" class="ux-x" aria-label="关闭提示">×</button>';
     document.body.appendChild(box);
-    box.querySelector(".ux-x").addEventListener("click", function () { box.classList.remove("show"); });
-    box.querySelector(".ux-go").addEventListener("click", function () { location.reload(); });
+    var msgEl = box.querySelector(".ux-msg");
+    function hide() { box.classList.remove("show"); }
+    box.querySelector(".ux-x").addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      hide();
+    });
+    box.querySelector(".ux-go").addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation();
+      location.reload();
+    });
 
     function base() {
       return location.pathname.indexOf("/chapters/") !== -1 ? "../" : "./";
@@ -4185,10 +4199,11 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (!d || !d.v) return;
-          if (d.v === SITE_VERSION) { localStorage.removeItem(KEY_SEEN); return; }  // 已经是最新：清掉旧记录
-          if (localStorage.getItem(KEY_SEEN) === d.v) return;                        // 这个版本提示过一次就不再烦
-          localStorage.setItem(KEY_SEEN, d.v);
-          box.querySelector(".ux-msg").textContent = "站点有新版本（" + d.v + "）";
+          if (d.v === SITE_VERSION) return;                      // 本地页面已是最新
+          if (localStorage.getItem(KEY_ACK) === d.v) return;     // 这个版本提示过一次，永久不再弹
+          localStorage.setItem(KEY_ACK, d.v);
+          msgEl.textContent = "站点有新版本";
+          box.title = "当前页面 " + SITE_VERSION + " · 线上 " + d.v;
           box.classList.add("show");
         })
         .catch(function () {});
@@ -4225,7 +4240,10 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     if (!exportBtn) return;
     document.addEventListener("click", function (e) {
       var el = e.target && e.target.closest ? e.target.closest("button, a") : null;
-      if (el && /导出/.test(el.textContent)) localStorage.setItem(KEY_BACKUP, String(Date.now()));
+      if (el && /导出/.test(el.textContent)) {
+        localStorage.setItem(KEY_BACKUP, String(Date.now()));
+        localStorage.removeItem("ux_tip_muted");   // 导出过就解除静默，下次超期再提醒
+      }
     }, true);
 
     var done = progressCount();
@@ -4233,7 +4251,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     var ts = Number(localStorage.getItem(KEY_BACKUP) || 0);
     var days = ts ? Math.floor((Date.now() - ts) / 86400000) : null;
     if (ts && days < 7) return;
-    if (sessionStorage.getItem("ux_tip_closed") === "1") return;
+    if (localStorage.getItem("ux_tip_muted") === "1") return;   // 用户点过「×」：一直静默，直到下次导出
 
     var host = document.querySelector("main") || document.body;
     var tip = document.createElement("div");
@@ -4249,11 +4267,13 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     }
     tip.querySelector(".ux-export").addEventListener("click", function () {
       localStorage.setItem(KEY_BACKUP, String(Date.now()));
+      localStorage.removeItem("ux_tip_muted");
       exportBtn.click();
       tip.remove();
     });
-    tip.querySelector(".ux-tip-x").addEventListener("click", function () {
-      sessionStorage.setItem("ux_tip_closed", "1");
+    tip.querySelector(".ux-tip-x").addEventListener("click", function (e) {
+      e.preventDefault();
+      localStorage.setItem("ux_tip_muted", "1");   // 一直静默，除非之后又导出过一次
       tip.remove();
     });
   }
