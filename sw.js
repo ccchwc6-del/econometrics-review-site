@@ -1,5 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
-const CACHE_NAME = "econfolio-v4";
+// econfolio-v5 · 2026-12-25 单题模式 / 备份提醒 / 在线更新提示
+const CACHE_NAME = "econfolio-v5";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -21,10 +22,10 @@ const PRECACHE_ASSETS = [
 ];
 
 self.addEventListener("install", (event) => {
+  // 不自动 skipWaiting：新版本先进入 waiting，由页面提示「有新版本，点此刷新」后再切换。
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE_ASSETS))
   );
-  self.skipWaiting();
 });
 
 self.addEventListener("activate", (event) => {
@@ -38,6 +39,10 @@ self.addEventListener("activate", (event) => {
     )
   );
   self.clients.claim();
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "SKIP_WAITING") self.skipWaiting();
 });
 
 self.addEventListener("fetch", (event) => {

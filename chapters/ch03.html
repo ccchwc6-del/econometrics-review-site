@@ -1173,8 +1173,6 @@ footer {
   display: block;
 }
 
-
-
 /* wf-back-index */
 .topbar-inner { gap: 12px; }
 .topbar-inner .brand { margin-right: auto; flex-shrink: 0; white-space: nowrap; }
@@ -1305,52 +1303,6 @@ footer.cf-sig-footer .cf-footer-copy { flex: 1 1 380px; min-width: 0; }
   .wf-kbd-hint, .wf-kbd-pop { display: none !important; }
   #qbList .qb-card.wf-kbd-focus { background: none !important; border-left-color: transparent !important; }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /* === QB-INJECT-STYLE-START === */
 /* Dual-Tab Switcher in Sticky Topbar */
@@ -1852,15 +1804,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
     </nav>
   </div>
 </header>
-
-
-
-
-
-
-
-
-
 
 <style>
 .kp-refs { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--hairline); border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; vertical-align: middle; letter-spacing: 0; }
@@ -2854,7 +2797,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
     </div>
     <p class="note-line"><strong>随机解释变量：</strong>解释变量本身是随机变量并不违背古典假定——只要它与扰动项不相关，OLS 仍无偏、一致。真正的麻烦是 <strong>Cov(X, u) ≠ 0</strong>（内生性：遗漏变量、测量误差、联立性），这会让 OLS 有偏且不一致。<strong>多元 vs 一元：</strong>多元有多个解释变量、系数是偏回归系数、用矩阵解估计、多一条无共线性假定、自由度为 n−k−1、比较模型用 R̄²、F 与 t 分开检验；一元回归只有一个斜率，F 检验与 t 检验等价（F = t²）。</p>
 
-
     <div class="table-wrap">
       <table>
         <thead><tr><th>课件引例（P2–5、P13）</th><th>揭示的问题</th></tr></thead>
@@ -2909,7 +2851,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
     </div>
     <p class="note-line"><strong>R̄² 与 F 的换算关系：</strong>只给 R²、n、k 就能算 F（见 Q13），不必知道 ESS、RSS 的具体数值；反过来由 F 也能解出 R²。考试里 t 值常是干扰信息，先数清 k。</p>
 
-
     <div class="table-wrap">
       <table>
         <thead><tr><th>课件 P27：R² 与 Adjusted R² 对照</th><th>可决系数 R²</th><th>调整后可决系数 R̄²</th></tr></thead>
@@ -2957,7 +2898,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
       <span class="callout-title">F 检验的标准步骤：</span>① 写 H0 / H1；② 算 F = [ESS/k]/[RSS/(n−k−1)] 或 (R²/k)/[(1−R²)/(n−k−1)]；③ 查 Fα(k, n−k−1) 或 P 值；④ 结论要写“解释变量联合起来对 Y 有显著影响”。
     </div>
     <p class="note-line"><strong>易错辨析：</strong>F 显著只说明“一群人合起来有用”，不等于“每个都测得显著”；反过来 F 不显著时也可能个别 t 显著（少见，多与设定或共线有关）。Q111 原表在 RSS 处被截断，但<strong>课件 P44 练习给出完整数值</strong>（见下方表），可算出 F ≈ 5140.13；若考试真的只给 ESS 而自由度不足，则只能列公式不能硬算。</p>
-
 
     <div class="table-wrap">
       <table>
@@ -3026,7 +2966,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
     </div>
     <p class="note-line"><strong>VIF 读法与 TOL：</strong>若 Xj 与其余变量回归得 Rj² = 0.9，则 VIF = 1/0.1 = 10，正好在警戒线上；TOL = 0.1。VIF = 1 表示完全不相关；VIF 没有上界。</p>
 
-
     <div class="callout callout-idea">
       <span class="callout-title">课件 P49–50 共线实证信号：</span>财政收入模型 F=12953.93 极显著、R²=0.999563，但 GDP 的 t=1.476（p=0.1581） 不显著、IAV 系数 −0.183883（t=−4.267） 与经济直觉相反。GDP 与 IAV 高度相关导致<strong>方差变大、标准误变大、t 变小、符号可能反常</strong>，而 OLS 仍无偏。补救思路：增样本、依理论剔除或合并高度相关变量、岭回归等；<strong>不要因为单个 t 小就机械删变量</strong>。
     </div>
@@ -3080,7 +3019,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
       <span class="callout-title">遗漏变量的偏误方向：</span>偏误 = 遗漏变量的真实效应 β3 × 它与已含变量的相关方向 δ。两者同号 → 高估；异号 → 低估；有一个为 0 → 无偏误。只有遗漏变量与已含变量不相关（δ=0）或它对 Y 无影响（β3=0）时才不产生偏误。
     </div>
     <p class="note-line"><strong>取对数把乘法变加法：</strong>C-D 生产函数两边取对数后变成线性模型，α、β 成为可直接估计的弹性；A 虽然也出现在回归里，但它是截距对应的技术效率项而非弹性（Q75 的错点）。</p>
-
 
     <div class="callout callout-warn">
       <span class="callout-title">课件 P13 与 P60 两处提醒：</span>①工资方程漏掉工作年限 exper 会使教育系数有偏（对应 Q94），<strong>遗漏变量是设定误差，比方差问题更严重</strong>；②多元回归完成估计与各项检验之后，<strong>还须做异方差、自相关、多重共线性、参数稳定性等一系列后续计量检验</strong>（P60 应用总结注），不能凭一次 OLS 输出直接给出政策结论。
@@ -3137,7 +3075,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
       <span class="callout-title">比较 R² 之前先问一句：</span>“两个模型的因变量是不是同一个？”是，才可以比 R² / R̄²；不是（如 Y 对 X 与 Y−X2 对 X），比了也没意义。
     </div>
     <p class="note-line"><strong>证明题写法要点：</strong>先写出离差形式与正规方程，再代入 r23 = 0 对应的 Σx2x3 = 0，交叉项消失即得结论；不要跳步，也不要只写结论。</p>
-
 
     <div class="table-wrap">
       <table>
@@ -3515,22 +3452,6 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
 </section>
 <!-- === QB-INJECT-PANEL-END === -->
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <script>
 (function () {
   const sec = document.getElementById("formulas");
@@ -3647,10 +3568,6 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   window.addEventListener("load", function () { navigator.serviceWorker.register("../sw.js").catch(function () {}); });
 }
 </script>
-
-
-
-
 
 <!-- === QB-INJECT-SCRIPT-START === -->
 <script>
@@ -4142,5 +4059,303 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 })();
 </script>
 <!-- === QB-INJECT-SCRIPT-END === -->
+
+<!-- HAT-FIX-START -->
+<style>
+/* 组合符号可视替代：β̂ / σ̂² / R̄² / X̄ 等（不依赖字体是否含组合字形） */
+.mh { position: relative; display: inline-block; line-height: 1; white-space: nowrap; }
+.mh::after { position: absolute; left: 50%; pointer-events: none; background: currentColor; transform: translateX(-50%); }
+.mh.hat::after { content: ""; top: -0.18em; width: 0.46em; height: 0.26em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 6 L6 1 L11 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 6 L6 1 L11 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.mh.bar::after { content: ""; top: -0.06em; width: 0.62em; height: 1.4px; }
+.mh.tilde::after { content: ""; top: -0.22em; width: 0.44em; height: 0.20em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 5'%3E%3Cpath d='M1 3.4 C2.6 1 4.2 1 6 2.6 C7.8 4.2 9.4 4.2 11 1.8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 5'%3E%3Cpath d='M1 3.4 C2.6 1 4.2 1 6 2.6 C7.8 4.2 9.4 4.2 11 1.8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+</style>
+<script>
+(function () {
+  var MAP = { "\u0302": "hat", "\u0303": "tilde", "\u0304": "bar" };
+  function fixText(node) {
+    var t = node.nodeValue;
+    if (!t || !/[\u0302\u0303\u0304]/.test(t)) return;
+    var frag = document.createDocumentFragment(), last = 0, changed = false;
+    var re = /([^\s\u0300-\u036f])([\u0302\u0303\u0304])/g, m;
+    while ((m = re.exec(t))) {
+      changed = true;
+      if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.className = "mh " + MAP[m[2]];
+      sp.textContent = m[1];
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (!changed) return;
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { fixText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (root.classList && root.classList.contains("mh")) return;
+    var tag = root.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    for (var i = 0; i < list.length; i++) fixText(list[i]);
+  }
+  function boot() {
+    walk(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var added = ms[i].addedNodes;
+        for (var j = 0; j < added.length; j++) walk(added[j]);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- HAT-FIX-END -->
+<!-- UX1-START -->
+<style>
+/* ===== 1. 新版本提示 ===== */
+.ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
+  z-index: 1200; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+  background: #141413; color: #FAF9F5; border-radius: 999px; padding: 10px 12px 10px 16px;
+  font-size: 13px; box-shadow: 0 10px 30px rgba(20,20,19,.24); transition: transform .28s ease; }
+.ux-toast.show { transform: translateX(-50%) translateY(0); }
+body.ux-focus .ux-toast { bottom: 84px; }
+.ux-toast button { border: none; background: #CC785C; color: #fff; border-radius: 999px;
+  padding: 6px 12px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+.ux-toast .ux-x { background: transparent; color: #B8B2A7; padding: 4px 6px; font-weight: 400; }
+
+/* ===== 3. 备份提醒 ===== */
+.ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
+  border: 1px solid rgba(169,88,62,.28); background: rgba(204,120,92,.08); color: #5c3a2c;
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.6; }
+.ux-tip b { color: #a9583e; }
+.ux-tip button { border: 1px solid rgba(169,88,62,.4); background: #fff; color: #a9583e;
+  border-radius: 6px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
+.ux-tip .ux-tip-x { margin-left: auto; border: none; background: transparent; color: #8a7b70; }
+
+/* ===== 4. 单题模式（手机友好） ===== */
+body.ux-focus { padding-bottom: 84px; }
+body.ux-focus #qbList .qb-card { min-height: 46vh; scroll-margin-top: 92px; padding-top: 16px; }
+.ux-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100; display: none;
+  align-items: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(250,249,245,.96); border-top: 1px solid #e6dfd8;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+body.ux-focus.mode-qb .ux-bar { display: flex; }
+.ux-bar button { flex: 0 0 auto; border: 1px solid #dcd4c8; background: #fff; color: #141413;
+  border-radius: 8px; padding: 9px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.ux-bar button:disabled { opacity: .38; cursor: default; }
+.ux-bar .ux-count { flex: 1 1 auto; text-align: center; font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px; color: #6c6a64; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ux-bar .ux-ans { border-color: #cc785c; color: #a9583e; font-weight: 600; }
+.ux-toggle { border: 1px solid #dcd4c8; background: #fff; color: #6c6a64; border-radius: 6px;
+  padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
+.ux-toggle.on { background: #141413; border-color: #141413; color: #FAF9F5; }
+.ux-bar-close { border: none !important; background: transparent !important; color: #8a7b70 !important; padding: 6px !important; }
+</style>
+<script>
+(function () {
+  var hasQB = !!document.getElementById("qbList");
+  var KEY_FOCUS = "warmfolio_focus_v1";
+  var KEY_BACKUP = "warmfolio_backup_ts";
+
+  /* ---------- 1. 新版本提示 ---------- */
+  function mountSW() {
+    if (!("serviceWorker" in navigator)) return;
+    var box = document.createElement("div");
+    box.className = "ux-toast";
+    box.innerHTML = '<span>站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
+      '<button type="button" class="ux-x" aria-label="关闭">×</button>';
+    document.body.appendChild(box);
+    var worker = null, reloading = false;
+    function ask(w) {
+      worker = w;
+      if (!box.classList.contains("show")) box.classList.add("show");
+    }
+    box.querySelector(".ux-x").addEventListener("click", function () { box.classList.remove("show"); });
+    box.querySelector(".ux-go").addEventListener("click", function () {
+      reloading = true;
+      if (worker) { try { worker.postMessage({ type: "SKIP_WAITING" }); } catch (e) {} }
+      setTimeout(function () { location.reload(); }, 260);
+    });
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (reloading) return;
+      if (box.classList.contains("show")) location.reload();
+    });
+    navigator.serviceWorker.getRegistration().then(function (reg) {
+      if (!reg) return;
+      if (reg.waiting && navigator.serviceWorker.controller) ask(reg.waiting);
+      reg.addEventListener("updatefound", function () {
+        var w = reg.installing;
+        if (!w) return;
+        w.addEventListener("statechange", function () {
+          if (w.state === "installed" && navigator.serviceWorker.controller) ask(w);
+        });
+      });
+      try { reg.update(); } catch (e) {}
+    }).catch(function () {});
+  }
+
+  /* ---------- 3. 备份提醒 ---------- */
+  function progressCount() {
+    var n = 0;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!/^warmfolio_qb_ch\d+$/.test(k)) continue;
+      try {
+        var o = JSON.parse(localStorage.getItem(k) || "{}");
+        n += Object.keys(o.answers || {}).length;
+      } catch (e) {}
+    }
+    return n;
+  }
+  function mountBackup() {
+    var exportBtn = null;
+    var btns = document.querySelectorAll("button, a");
+    for (var i = 0; i < btns.length; i++) {
+      if (/导出\s*\/?\s*导入/.test(btns[i].textContent)) { exportBtn = btns[i]; break; }
+    }
+    if (!exportBtn) return;
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("button, a") : null;
+      if (el && /导出/.test(el.textContent)) localStorage.setItem(KEY_BACKUP, String(Date.now()));
+    }, true);
+
+    var done = progressCount();
+    if (!done) return;
+    var ts = Number(localStorage.getItem(KEY_BACKUP) || 0);
+    var days = ts ? Math.floor((Date.now() - ts) / 86400000) : null;
+    if (ts && days < 7) return;
+    if (sessionStorage.getItem("ux_tip_closed") === "1") return;
+
+    var host = document.querySelector("main") || document.body;
+    var tip = document.createElement("div");
+    tip.className = "ux-tip";
+    tip.innerHTML = "<span>" + (days === null ? "还没有备份过刷题进度" : "已 " + days + " 天没有备份刷题进度") +
+      "（本机共 <b>" + done + "</b> 题记录，仅存在浏览器里）。建议导出一份 JSON 存到网盘或聊天记录。</span>" +
+      '<button type="button" class="ux-export">立即导出备份</button>' +
+      '<button type="button" class="ux-tip-x" aria-label="关闭">×</button>';
+    host.insertBefore(tip, host.firstChild);
+    var hdr = document.querySelector("header");
+    if (hdr && getComputedStyle(hdr).position === "fixed") {
+      tip.style.marginTop = (hdr.offsetHeight + 14) + "px";
+    }
+    tip.querySelector(".ux-export").addEventListener("click", function () {
+      localStorage.setItem(KEY_BACKUP, String(Date.now()));
+      exportBtn.click();
+      tip.remove();
+    });
+    tip.querySelector(".ux-tip-x").addEventListener("click", function () {
+      sessionStorage.setItem("ux_tip_closed", "1");
+      tip.remove();
+    });
+  }
+
+  /* ---------- 4. 单题模式 ---------- */
+  function mountFocus() {
+    if (!hasQB) return;
+    var listEl = document.getElementById("qbList");
+    var saved = localStorage.getItem(KEY_FOCUS);
+    var isMobile = window.matchMedia("(max-width: 720px)").matches;
+    var on = saved === "1" ? true : (saved === "0" ? false : isMobile);
+
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "ux-toggle";
+    toggle.textContent = "单题模式";
+    var anchor = document.getElementById("qbOverviewBtn");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(toggle, anchor.nextSibling);
+
+    var bar = document.createElement("div");
+    bar.className = "ux-bar";
+    bar.innerHTML = '<button type="button" class="ux-prev">← 上一题</button>' +
+      '<span class="ux-count">—</span>' +
+      '<button type="button" class="ux-ans">看答案</button>' +
+      '<button type="button" class="ux-next">下一题 →</button>' +
+      '<button type="button" class="ux-bar-close" aria-label="退出单题模式">×</button>';
+    document.body.appendChild(bar);
+    var countEl = bar.querySelector(".ux-count");
+    var prevBtn = bar.querySelector(".ux-prev");
+    var nextBtn = bar.querySelector(".ux-next");
+    var ansBtn = bar.querySelector(".ux-ans");
+
+    function cards() { return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card")); }
+    function headOffset() {
+      var tab = document.querySelector(".qb-topbar-tabs");
+      var r = tab ? tab.getBoundingClientRect() : { bottom: 0 };
+      return Math.max(0, r.bottom + 6);
+    }
+    function currentIndex() {
+      var arr = cards(), best = 0, bestD = Infinity, off = headOffset();
+      for (var i = 0; i < arr.length; i++) {
+        var t = arr[i].getBoundingClientRect().top - off;
+        var d = t <= 4 ? Math.abs(t) : t * 1.6;
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      return best;
+    }
+    function sync() {
+      var arr = cards();
+      if (!arr.length) { countEl.textContent = "—"; prevBtn.disabled = nextBtn.disabled = true; return; }
+      var i = currentIndex();
+      countEl.textContent = "第 " + (i + 1) + " / " + arr.length + " 题";
+      prevBtn.disabled = i === 0;
+      nextBtn.disabled = i === arr.length - 1;
+    }
+    function go(step) {
+      var arr = cards();
+      var i = currentIndex() + step;
+      if (i < 0 || i >= arr.length) return;
+      arr[i].scrollIntoView({ block: "start", behavior: "smooth" });
+      setTimeout(sync, 320);
+    }
+    prevBtn.addEventListener("click", function () { go(-1); });
+    nextBtn.addEventListener("click", function () { go(1); });
+    ansBtn.addEventListener("click", function () {
+      var arr = cards(); if (!arr.length) return;
+      var card = arr[currentIndex()];
+      var subj = card.querySelector("[data-toggle-subj]");
+      if (subj) { subj.click(); return; }
+      var fb = card.querySelector(".qb-feedback");
+      if (!fb) return;
+      fb.classList.add("show");
+      fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    bar.querySelector(".ux-bar-close").addEventListener("click", function () { setOn(false, true); });
+
+    function setOn(v, persist) {
+      on = v;
+      if (persist) localStorage.setItem(KEY_FOCUS, v ? "1" : "0");
+      document.body.classList.toggle("ux-focus", v);
+      toggle.classList.toggle("on", v);
+      if (v) sync();
+    }
+    toggle.addEventListener("click", function () { setOn(!on, true); });
+    setOn(on, false);
+
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (!on || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; if (document.body.classList.contains("mode-qb")) sync(); });
+    }, { passive: true });
+    if (window.MutationObserver) new MutationObserver(function () { if (on) sync(); }).observe(listEl, { childList: true });
+  }
+
+  function boot() {
+    mountSW();
+    mountBackup();
+    mountFocus();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- UX1-END -->
 </body>
 </html>
