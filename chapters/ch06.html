@@ -1761,7 +1761,7 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="../assets/theme.css?v=1.12">
+  <link rel="stylesheet" href="../assets/theme.css?v=1.13">
 </head>
 <body>
 <header class="topbar">
@@ -2367,7 +2367,7 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
       if (b && b.classList.contains("active")) b.click();
     });
     window.requestAnimationFrame(function () {
-      var card = document.getElementById("qb-card-" + qid);
+      var card = window.__qbEnsureCard ? window.__qbEnsureCard(qid) : document.getElementById("qb-card-" + qid);
       if (!card) return;
       card.scrollIntoView({ behavior: "smooth", block: "center" });
       card.classList.remove("mm-flash");
@@ -3110,10 +3110,10 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>` +
       `<button type="button" class="qb-chip chip-todo${onlyTodo ? " active" : ""}" id="qbTodoBtn">只看未做 (${todoCnt})</button>`;
 
-    typeBar.querySelectorAll(".qb-chip").forEach(btn => btn.addEventListener("click", () => { filterType = btn.dataset.type; saveFilter(); renderAll(); }));
-    document.getElementById("qbRevBtn").addEventListener("click", () => { onlyRevised = !onlyRevised; saveFilter(); renderAll(); });
-    document.getElementById("qbFlagBtn").addEventListener("click", () => { onlyFlagged = !onlyFlagged; saveFilter(); renderAll(); });
-    document.getElementById("qbTodoBtn").addEventListener("click", () => { onlyTodo = !onlyTodo; saveFilter(); renderAll(); });
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => btn.addEventListener("click", () => { filterType = btn.dataset.type; saveFilter(); renderLimit = QB_BATCH; renderAll(); }));
+    document.getElementById("qbRevBtn").addEventListener("click", () => { onlyRevised = !onlyRevised; saveFilter(); renderLimit = QB_BATCH; renderAll(); });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => { onlyFlagged = !onlyFlagged; saveFilter(); renderLimit = QB_BATCH; renderAll(); });
+    document.getElementById("qbTodoBtn").addEventListener("click", () => { onlyTodo = !onlyTodo; saveFilter(); renderLimit = QB_BATCH; renderAll(); });
     modeQuizBtn.classList.toggle("active", studyMode === "quiz");
     modeMemoBtn.classList.toggle("active", studyMode === "memo");
   }
@@ -3195,13 +3195,53 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       `</article>`;
   }
 
+  /* —— 分批渲染（v1.13）：默认只渲染 30 题，按需加载下一批 —— */
+  const QB_BATCH = 30;
+  let renderLimit = QB_BATCH;
+  function ensureCard(qid) {
+    qid = Number(qid);
+    const id = "qb-card-" + qid;
+    const hit = document.getElementById(id);
+    if (hit) return hit;
+    const items = getFiltered();
+    const idx = items.findIndex(q => q.id === qid);
+    if (idx < 0) return null;
+    if (idx >= renderLimit) {
+      renderLimit = Math.ceil((idx + 1) / QB_BATCH) * QB_BATCH;
+      renderAll();
+    }
+    return document.getElementById(id);
+  }
+  window.__qbEnsureCard = ensureCard;
+  window.__qbGrow = function () {
+    const items = getFiltered();
+    if (renderLimit >= items.length) return false;
+    renderLimit += QB_BATCH;
+    renderAll();
+    return true;
+  };
+  window.__qbFilteredFirst = function (prefix) {
+    const items = getFiltered();
+    for (let i = 0; i < items.length; i++) {
+      const code = items[i].kp && items[i].kp.code ? String(items[i].kp.code) : "";
+      if (code.indexOf(prefix + ".") === 0) return items[i].id;
+    }
+    return null;
+  };
+  window.__QB_CODES = QB_DATA.map(q => ({ id: q.id, kp: q.kp && q.kp.code ? String(q.kp.code) : "" }))
+    .filter(x => x.kp);
+
   function renderList() {
     const items = getFiltered();
     if (!items.length) {
       listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
       return;
     }
-    listEl.innerHTML = items.map(renderCard).join("");
+    const shown = items.slice(0, renderLimit);
+    listEl.innerHTML = shown.map(renderCard).join("") +
+      (items.length > shown.length
+        ? `<div class="qb-more"><button type="button" class="qb-more-btn">加载更多（还剩 ${items.length - shown.length} 题）</button></div>`
+        : "");
 
     listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -3260,6 +3300,14 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       const qid = Number(btn.dataset.flag);
       if (state.flagged[qid]) delete state.flagged[qid]; else state.flagged[qid] = true;
       saveState(); renderAll();
+    }));
+    listEl.querySelectorAll(".qb-more-btn").forEach(btn => btn.addEventListener("click", () => {
+      const before = listEl.querySelectorAll(".qb-card").length;
+      renderLimit += QB_BATCH;
+      renderAll();
+      const after = listEl.querySelectorAll(".qb-card");
+      const el = after[Math.min(before, after.length - 1)];
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "auto" });
     }));
   }
 
@@ -3371,6 +3419,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     onlyRevised = false;
     onlyFlagged = false;
     renderAll();
+    if (window.__qbEnsureCard) window.__qbEnsureCard(qid);
     window.requestAnimationFrame(() => {
       const card = document.getElementById("qb-card-" + qid);
       if (!card) return;
@@ -3614,7 +3663,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
     if (!saved) return;
     if (ssGet(DISMISS_KEY) === saved) return;
     if (document.querySelector(".wf-resume")) return;
-    var card = document.getElementById("qb-card-" + saved);
+    var card = window.__qbEnsureCard ? window.__qbEnsureCard(saved) : document.getElementById("qb-card-" + saved);
     var wrap = document.createElement("div");
     wrap.className = "wf-resume";
     wrap.innerHTML = "上次停在 第 <b>" + saved + "</b> 题" +
@@ -3743,7 +3792,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
 <!-- UX1-START -->
 <script src="../assets/search-index.js" defer></script>
-<script src="../assets/site-search.js?v=1.12" defer></script>
+<script src="../assets/site-search.js?v=1.13" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
@@ -3896,6 +3945,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     function go(step) {
       var arr = cards();
       var i = currentIndex() + step;
+      if (i >= arr.length && window.__qbGrow && window.__qbGrow()) { setTimeout(function () { go(step); }, 60); return; }
       if (i < 0 || i >= arr.length) return;
       arr[i].scrollIntoView({ block: "start", behavior: "smooth" });
       setTimeout(sync, 320);
@@ -3942,7 +3992,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     function go() {
       var bankBtn = document.getElementById("qbTabBankBtn");
       if (!bankBtn) return;
-      var card = document.getElementById("qb-card-" + qid);
+      var card = window.__qbEnsureCard ? window.__qbEnsureCard(qid) : document.getElementById("qb-card-" + qid);
       if (!card || card.offsetParent === null) {
         if (!bankBtn.classList.contains("active")) bankBtn.click();
         if (++tries < 20) setTimeout(go, 80);
@@ -3966,5 +4016,87 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
+<!-- UX3-START -->
+<style>
+.qb-jump{display:none;gap:7px;overflow-x:auto;padding:2px 2px 9px;margin:0 0 2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.mode-qb .qb-jump{display:flex}
+.qb-jump::-webkit-scrollbar{display:none}
+.qb-jump-chip{flex:0 0 auto;border:1px solid #ddd3c6;background:#fbf9f4;color:#6c6a64;border-radius:999px;
+  padding:5px 11px;font-size:12.3px;line-height:1.45;cursor:pointer;white-space:nowrap;font-family:inherit;
+  transition:background .15s,border-color .15s,color .15s}
+.qb-jump-chip b{color:#141413;font-weight:600;margin-right:4px}
+.qb-jump-chip:hover{border-color:#cc785c;color:#a8532f}
+.qb-jump-chip.active{background:#cc785c;border-color:#cc785c;color:#fff}
+.qb-jump-chip.active b{color:#fff}
+.qb-more{display:flex;justify-content:center;padding:16px 0 26px}
+.qb-more-btn{border:1px dashed #cbb8a6;background:#fdf6ec;color:#a8532f;border-radius:999px;
+  padding:9px 22px;font-size:13px;cursor:pointer;font-family:inherit;line-height:1.5}
+.qb-more-btn:hover{background:#f7ece5}
+</style>
+<script data-wf-ux="kp-jump">
+(function () {
+  var codes = window.__QB_CODES || [];
+  var typeBar = document.getElementById("qbTypeBar");
+  if (!codes.length || !typeBar) return;
+  var holder = document.createElement("div");
+  holder.className = "qb-jump";
+  holder.id = "qbJumpBar";
+  holder.setAttribute("aria-label", "考点模块快跳");
+
+  var order = [], seen = {};
+  codes.forEach(function (x) {
+    var pre = x.kp.split(".").slice(0, 2).join(".");
+    if (!seen[pre]) { seen[pre] = 1; order.push(pre); }
+  });
+  order.sort(function (a, b) {
+    var A = a.split(".").map(Number), B = b.split(".").map(Number);
+    return (A[0] - B[0]) || (A[1] - B[1]);
+  });
+
+  var names = {};
+  function takeName(raw) {
+    var s = (raw || "").replace(/\s+/g, " ").trim();
+    var m = s.match(/^(\d+\.\d+)\s*(.*)$/);
+    if (!m) return;
+    var code2 = m[1];
+    var title = (m[2] || "").split(/考点/)[0].split(/[：:（(]/)[0].trim();
+    if (title.length > 14) title = title.split("、")[0].trim();
+    if (title.length > 14) title = title.slice(0, 14);
+    if (title) names[code2] = title;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabPanelNotes h3[id^="sec-"]'), function (h) { takeName(h.textContent); });
+
+  function jump(pre, chip) {
+    var qid = window.__qbFilteredFirst ? window.__qbFilteredFirst(pre) : null;
+    if (!qid) { flash(chip); return; }
+    var el = window.__qbEnsureCard ? window.__qbEnsureCard(qid) : document.getElementById("qb-card-" + qid);
+    if (!el) { flash(chip); return; }
+    Array.prototype.forEach.call(holder.children, function (c) { c.classList.remove("active"); });
+    chip.classList.add("active");
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("mm-flash");
+    void el.offsetWidth;
+    el.classList.add("mm-flash");
+  }
+  function flash(chip) {
+    chip.classList.add("active");
+    setTimeout(function () { chip.classList.remove("active"); }, 900);
+  }
+
+  order.forEach(function (pre) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "qb-jump-chip";
+    b.dataset.kp = pre;
+    b.innerHTML = "<b>" + pre + "</b>" + (names[pre] || "");
+    b.addEventListener("click", function () { jump(pre, b); });
+    holder.appendChild(b);
+  });
+
+  typeBar.parentNode.insertBefore(holder, typeBar);
+})();
+</script>
+<!-- UX3-END -->
 </body>
 </html>
