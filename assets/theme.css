@@ -59,6 +59,24 @@ body { font-family: var(--font-sans); }
   border-radius: 10px;
 }
 
+/* —— 章节页：右下角「刷题总览」胶囊与全站搜索放大镜上下叠放，互不遮挡 —— */
+@media (min-width: 561px) {
+  body.mode-qb .ss-fab {
+    bottom: 84px;
+  }
+}
+@media (max-width: 560px) {
+  body.mode-qb .ss-fab {
+    bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* 极窄屏（≤360）胶囊文案可能折行变高，再上抬一档，保证 8px 以上净距 */
+@media (max-width: 360px) {
+  body.mode-qb .ss-fab {
+    bottom: calc(94px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* —— 小字与格子（考点热力图） —— */
 .cell {
   min-height: 44px;
