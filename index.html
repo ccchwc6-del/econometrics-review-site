@@ -1265,6 +1265,7 @@ html.view-list .cf-sig-gallery { display: none; }
     <button type="button" class="nav-btn" id="navSearch">检索</button>
     <a class="nav-btn nav-link" id="navExam" href="./exam.html">模拟考</a>
     <a class="nav-btn nav-link" id="navMistakes" href="./mistakes.html">错题本</a>
+    <a class="nav-btn nav-link" id="navStats" href="./stats.html">学习看板</a>
   </nav>
 </header>
 
@@ -2344,7 +2345,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.0";
+    var SITE_VERSION = "1.1";
     var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
     var box = document.createElement("div");
     box.className = "ux-toast";
@@ -2544,10 +2545,34 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     if (window.MutationObserver) new MutationObserver(function () { if (on) sync(); }).observe(listEl, { childList: true });
   }
 
+  // 深链：章节页支持 ?q=<题号>（学习看板的「去刷」用），自动切到题库并定位该题
+  function mountDeepLink() {
+    if (location.pathname.indexOf("/chapters/") === -1) return;
+    var m = /[?&]q=(\d+)/.exec(location.search);
+    if (!m) return;
+    var qid = m[1], tries = 0;
+    function go() {
+      var bankBtn = document.getElementById("qbTabBankBtn");
+      if (!bankBtn) return;
+      var card = document.getElementById("qb-card-" + qid);
+      if (!card || card.offsetParent === null) {
+        if (!bankBtn.classList.contains("active")) bankBtn.click();
+        if (++tries < 20) setTimeout(go, 80);
+        return;
+      }
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("mm-flash");
+      void card.offsetWidth;
+      card.classList.add("mm-flash");
+    }
+    setTimeout(go, 150);
+  }
+
   function boot() {
     mountVersion();
     mountBackup();
     mountFocus();
+    mountDeepLink();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();

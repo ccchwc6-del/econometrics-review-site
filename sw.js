@@ -6,6 +6,7 @@ const PRECACHE_ASSETS = [
   "./index.html",
   "./mistakes.html",
   "./exam.html",
+  "./stats.html",
   "./chapters/ch01.html",
   "./chapters/ch02.html",
   "./chapters/ch03.html",
