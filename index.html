@@ -2290,6 +2290,8 @@ html.view-list .cf-sig-gallery { display: none; }
 </script>
 <!-- HAT-FIX-END -->
 <!-- UX1-START -->
+<script src="./assets/search-index.js" defer></script>
+<script src="./assets/site-search.js" defer></script>
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
@@ -2345,7 +2347,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.1";
+    var SITE_VERSION = "1.2";
     var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
     var box = document.createElement("div");
     box.className = "ux-toast";

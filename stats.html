@@ -187,13 +187,16 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
     try { var o = JSON.parse(ls("warmfolio_mistake_meta_v1") || "null"); if (o && o.items) return o.items; } catch (e) {}
     return {};
   }
+  var DAY_MS = 86400000;
+  function startOfToday() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function dueOf(m) { return m && m.due != null ? Number(m.due) : 0; }
   function pct(ok, done) { return done ? Math.round(ok / done * 100) : null; }
   function cls(p) { return p == null ? "" : p >= 80 ? "ok" : p >= 60 ? "mid" : "bad"; }
   function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
 
   function compute() {
     var perCh = {}, perType = {}, perKp = {}, allDone = 0, allOk = 0;
-    var mistakeKeys = [], activeMistakes = 0, flaggedCnt = 0;
+    var mistakeKeys = [], activeMistakes = 0, dueMistakes = 0, flaggedCnt = 0;
     var meta = readMeta();
     CHS.forEach(function (c) { perCh[c.ch] = { done: 0, ok: 0, bad: 0 }; });
     QS.forEach(function (q) {
@@ -214,13 +217,16 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
       if ((rec && rec.correct === false) || flagged) mistakeKeys.push(ch + ":" + id);
     });
     // 待复习错题：答错或标记，且未被「连对 2 次」移出
+    var dueEnd = startOfToday() + DAY_MS;
     mistakeKeys.forEach(function (k) {
       var m = meta[k];
-      if (!(m && m.mastered)) activeMistakes++;
+      if (m && m.mastered) return;
+      activeMistakes++;
+      if (dueOf(m) < dueEnd) dueMistakes++;
     });
     return {
       perCh: perCh, perType: perType, perKp: perKp,
-      done: allDone, ok: allOk, acc: pct(allOk, allDone), mistakes: activeMistakes, flagged: flaggedCnt
+      done: allDone, ok: allOk, acc: pct(allOk, allDone), mistakes: activeMistakes, due: dueMistakes, flagged: flaggedCnt
     };
   }
 
@@ -238,7 +244,9 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
       '" style="margin-top:8px"><i style="width:' + (d.acc == null ? 0 : d.acc) + '%"></i></div>' +
       '<div class="note">答对 ' + d.ok + ' 题</div></div>';
     html += '<div class="kpi"><div class="lab">待复习错题</div><div class="val">' + d.mistakes +
-      '<small>道</small></div><div class="note">标记收藏 ' + d.flagged + ' 道 · <a href="./mistakes.html">去错题本</a></div></div>';
+      '<small>道</small></div><div class="note">今日该复习 <b>' + d.due + '</b> 道 · ' +
+      (d.due ? '<a href="./mistakes.html?due=1">去复习</a>' : '<a href="./mistakes.html">去错题本</a>') +
+      ' · 收藏 ' + d.flagged + ' 道</div></div>';
     html += '<div class="kpi"><div class="lab">最近模拟考</div><div class="val">' +
       (last ? last.score + '<small>分</small>' : '—') + '</div><div class="note">' +
       (last ? esc(String(last.date || "")) + ' · ' + last.total + ' 题' : '还没做过限时卷') + '</div></div>';
@@ -340,6 +348,8 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
 })();
 </script>
 <!-- UX1-START -->
+<script src="./assets/search-index.js" defer></script>
+<script src="./assets/site-search.js" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;

@@ -1,6 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
 // econfolio-v8 · 2026-12-25 预缓存强制回源（cache:reload）；「有新版本」提示只在首页
-const CACHE_NAME = "econfolio-v8";
+const CACHE_NAME = "econfolio-v9";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -16,6 +16,8 @@ const PRECACHE_ASSETS = [
   "./chapters/ch07.html",
   "./chapters/ch08.html",
   "./assets/claude-note-theme.css",
+  "./assets/site-search.js",
+  "./assets/search-index.js",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

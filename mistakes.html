@@ -53,6 +53,12 @@ body { margin: 0; background: var(--canvas); color: var(--body); font-family: va
 .chip.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
 .chip.chip-rev.active { background: var(--success); border-color: var(--success); color: #fff; }
 .chip.chip-mastered.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.chip.chip-due { border-color: rgba(169,88,62,.42); color: var(--primary-active); background: var(--primary-tint); }
+.chip.chip-due.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+.due-pill { font-size: 11.5px; color: var(--primary-active); }
+.due-pill.later { color: var(--muted-soft); }
+.stat-box.due { cursor: pointer; }
+.stat-box.due:hover { border-color: var(--primary); }
 .search-input { flex: 1 1 220px; border: 1px solid var(--hairline); background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 13px; padding: 6px 11px; border-radius: 6px; }
 .m-card { border-bottom: 1px solid var(--hairline); padding: 20px 14px 22px 16px; margin: 0 -14px; border-left: 2px solid transparent; }
 .m-card.is-focused { border-left-color: var(--primary); background: rgba(204, 120, 92, 0.04); }
@@ -155,6 +161,7 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
   </section>
   <div class="stats-strip">
     <div class="stat-box accent"><div class="stat-label">待消灭错题</div><div class="stat-val" id="stActive">0</div></div>
+    <div class="stat-box due" id="stDueBox" title="点击进入今日复习"><div class="stat-label">今日待复习</div><div class="stat-val" id="stDue">0</div></div>
     <div class="stat-box ok"><div class="stat-label">已攻克移出</div><div class="stat-val" id="stMastered">0</div></div>
     <div class="stat-box"><div class="stat-label">累计记录错题</div><div class="stat-val" id="stTotal">0</div></div>
     <div class="stat-box"><div class="stat-label">已刷题进度</div><div class="stat-val" id="stDone">0 / 824</div></div>
@@ -165,6 +172,7 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
     <div class="ctrl-row">
       <div class="chip-group" id="typeFilterBar"></div>
       <div class="chip-group">
+        <button type="button" class="chip chip-due" id="btnOnlyDue">今日待复习 (0)</button>
         <button type="button" class="chip chip-rev" id="btnOnlyRev">仅看【修订】题</button>
         <button type="button" class="chip chip-mastered" id="btnShowMastered">显示已掌握</button>
       </div>
@@ -253,13 +261,15 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
       Array.from(ids).map(Number).sort((a,b) => a-b).forEach(qid => {
         const key = c.ch + ":" + qid, q = Q_MAP.get(key); if (!q) return;
         const m = meta.items[key] || { streak: 0, mastered: false };
-        list.push({ key, q, chMeta: c, isWrong: Boolean(s.answers[qid] && s.answers[qid].correct === false), isFlagged: Boolean(s.flagged[qid]), streak: Number(m.streak||0), mastered: Boolean(m.mastered) });
+        list.push({ key, q, chMeta: c, isWrong: Boolean(s.answers[qid] && s.answers[qid].correct === false), isFlagged: Boolean(s.flagged[qid]), streak: Number(m.streak||0), mastered: Boolean(m.mastered), due: dueOf(m), dueToday: isDueToday({ mastered: Boolean(m.mastered), due: dueOf(m) }) });
       });
     });
     return { list, done };
   }
   const urlCh = Number(new URLSearchParams(location.search).get("ch"));
   let filterCh = (urlCh >= 1 && urlCh <= CHAPTERS.length) ? urlCh : 0, filterType = "全部", onlyRev = false, showMastered = false, searchQ = "", focusedIdx = 0;
+  let onlyDue = new URLSearchParams(location.search).get("due") === "1";
+  let dueSession = [];   // 本轮复习队列（快照，按 due 排序一次）：答过的题本轮仍留在原位，避免卡片突然跳走
   let viewMode = "list", pvIdx = 0, pvGridOpen = false;
   const retryDraft = {}, retryRes = {}, ansOpen = {};
   function getJudgeLetter(q) {
@@ -273,19 +283,33 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
     if (q.type==="多选") return chosen.split("").sort().join("") === String(q.answer||"").replace(/[^A-K]/gi,"").toUpperCase().split("").sort().join("");
     return String(chosen||"").toUpperCase() === String(q.answer||"").trim().toUpperCase();
   }
+  const DAY_MS = 86400000;
+  const REVIEW_GAP_DAYS = 3;                       // 答对一次后隔几天复查
+  function startOfToday() { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function dueOf(m) { return m && m.due != null ? Number(m.due) : 0; }
+  function isDueToday(m) { return !m.mastered && dueOf(m) < startOfToday() + DAY_MS; }
+  function dueLabelOf(it) {
+    if (it.mastered) return "";
+    if (it.due < startOfToday() + DAY_MS) return "今天该复习";
+    const days = Math.ceil((it.due - startOfToday()) / DAY_MS);
+    return days + " 天后复查";
+  }
   function recordRetry(key, ok) {
     const meta = loadMeta(), prev = meta.items[key] || { streak: 0, mastered: false };
     const streak = ok ? Number(prev.streak||0) + 1 : 0;
-    const mastered = ok && streak >= 2 ? true : (ok ? Boolean(prev.mastered) : false);
-    if (ok && streak >= 2) showToast("连对 2 次，已移出待复习队列");
-    meta.items[key] = { streak, mastered, lastTs: Date.now(), lastOk: ok };
+    const mastered = ok && streak >= 2;
+    const due = mastered ? null : (ok ? startOfToday() + REVIEW_GAP_DAYS * DAY_MS : Date.now());
+    if (mastered) showToast("连对 2 次，已移出待复习队列");
+    else if (ok) showToast("答对了，" + REVIEW_GAP_DAYS + " 天后再复查一次");
+    else showToast("又错了，已回到今日待复习");
+    meta.items[key] = { streak, mastered, due, lastTs: Date.now(), lastOk: ok };
     saveMeta(meta);
   }
   function setMastered(key, val) {
     const meta = loadMeta();
-    meta.items[key] = { streak: val ? 2 : 0, mastered: val, lastTs: Date.now(), lastOk: val };
+    meta.items[key] = { streak: val ? 2 : 0, mastered: val, due: val ? null : Date.now(), lastTs: Date.now(), lastOk: val };
     saveMeta(meta);
-    showToast(val ? "已标为掌握" : "已放回错题本");
+    showToast(val ? "已标为掌握" : "已放回今日待复习");
   }
   function badgeHtml(it) {
     const x = it.q;
@@ -339,7 +363,7 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
       else c += " is-flag";
       return `<button type="button" class="${c}" data-pv="${i}" title="Ch.${n.chMeta.num} Q${n.q.id}">${n.chMeta.num}-${n.q.id}</button>`;
     }).join("") + `</div>` : "";
-    return `<article class="pv-card"><div class="pv-top"><div class="m-meta">${badgeHtml(it)}<a class="m-ch-link" href="${it.chMeta.href}">回原章 →</a></div><span class="pv-progress">第 ${pvIdx + 1} / ${items.length} 题 · 连对 ${Math.min(2, it.streak)} / 2</span></div>` +
+    return `<article class="pv-card"><div class="pv-top"><div class="m-meta">${badgeHtml(it)}<a class="m-ch-link" href="${it.chMeta.href}">回原章 →</a></div><span class="pv-progress">第 ${pvIdx + 1} / ${items.length} 题 · 连对 ${Math.min(2, it.streak)} / 2${dueLabelOf(it) ? ` · ${dueLabelOf(it)}` : ""}</span></div>` +
       `<div class="m-stem">${fmtText(x.stem)}</div>` + body +
       `<div class="pv-nav"><button type="button" class="btn-sub" data-pvnav="-1"${pvIdx === 0 ? " disabled" : ""}>← 上一题</button>` +
       `<button type="button" class="btn-quiet" data-pvgl="1">${pvGridOpen ? "收起总览" : "刷题总览"}（${items.length}）</button>` +
@@ -370,6 +394,15 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
     document.getElementById("stMastered").textContent = all.length - activeAll.length;
     document.getElementById("stTotal").textContent = all.length;
     document.getElementById("stDone").textContent = `${done} / ${TOTAL_Q}`;
+    const dueCount = activeAll.filter(x => x.dueToday).length;
+    if (!onlyDue) dueSession = [];
+    else if (!dueSession.length) dueSession = activeAll.filter(x => x.dueToday)
+      .sort((a, b) => (a.due || 0) - (b.due || 0) || a.q.ch - b.q.ch || a.q.id - b.q.id)
+      .map(x => x.key);
+    const sessionLeft = onlyDue ? activeAll.filter(x => dueSession.indexOf(x.key) >= 0).length : dueCount;
+    document.getElementById("stDue").textContent = dueCount;
+    document.getElementById("btnOnlyDue").innerHTML = `今日待复习 (${sessionLeft})`;
+    document.getElementById("btnOnlyDue").classList.toggle("active", onlyDue);
     const pool = showMastered ? all : activeAll;
     const chC = {}; CHAPTERS.forEach(c => chC[c.ch] = 0); pool.forEach(x => chC[x.q.ch]++);
     document.getElementById("chDist").innerHTML = CHAPTERS.map(c => `<span class="ch-dist-item${chC[c.ch]?" has-err":""}">Ch.${c.num}：${chC[c.ch]}</span>`).join("");
@@ -384,9 +417,12 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
     document.getElementById("btnViewPreview").classList.toggle("active", viewMode === "preview");
     document.getElementById("viewHint").textContent = viewMode === "preview" ? "一题一屏：← → 切题 · 空格看解析 · A–D 作答" : "列表：逐条展开答案，可同时对照多题";
     const q = searchQ.trim().toLowerCase();
-    const items = all.filter(it => (!showMastered && it.mastered ? false : true) && (filterCh===0 || it.q.ch===filterCh) && (filterType==="全部" || it.q.type===filterType) && (!onlyRev || it.q.is_revised) && (!q || (`Q${it.q.id} ${it.q.stem} ${Object.values(it.q.options||{}).join(" ")} ${it.q.analysis}`).toLowerCase().includes(q)));
+    const items = all.filter(it => (!showMastered && it.mastered ? false : true) && (!onlyDue || dueSession.indexOf(it.key) >= 0) && (filterCh===0 || it.q.ch===filterCh) && (filterType==="全部" || it.q.type===filterType) && (!onlyRev || it.q.is_revised) && (!q || (`Q${it.q.id} ${it.q.stem} ${Object.values(it.q.options||{}).join(" ")} ${it.q.analysis}`).toLowerCase().includes(q)));
+    if (onlyDue) items.sort((a, b) => dueSession.indexOf(a.key) - dueSession.indexOf(b.key));
     const listEl = document.getElementById("mistakeList");
-    if (!items.length) { listEl.innerHTML = `<div class="empty-state"><div>当前没有待复习错题，去章节刷一轮试试。</div><a href="./index.html">← 返回总目录</a></div>`; return; }
+    if (!items.length) { listEl.innerHTML = onlyDue
+      ? `<div class="empty-state"><div>今天的复习任务清空了，明天再来。</div><div style="margin-top:6px">再去刷几道新题，或关掉「今日待复习」看看全部错题。</div><a href="./index.html">← 返回总目录</a></div>`
+      : `<div class="empty-state"><div>当前没有待复习错题，去章节刷一轮试试。</div><a href="./index.html">← 返回总目录</a></div>`; return; }
     if (viewMode === "preview") { listEl.innerHTML = previewHtml(items); bindCards(listEl); return; }
     focusedIdx = Math.max(0, Math.min(items.length - 1, focusedIdx));
     listEl.innerHTML = items.map((it, idx) => {
@@ -412,11 +448,13 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
         body = `<div class="m-actions"><button type="button" class="btn-sub" data-ans="${it.key}">${open?"收起参考答案":"显示参考答案"}</button><button type="button" class="btn-sub${it.mastered?" active-ok":""}" data-ok="${it.key}">已掌握</button><button type="button" class="btn-sub${!it.mastered?" active-bad":""}" data-rest="${it.key}">未掌握</button></div>`;
       }
       const fbCls = "m-feedback" + (open?" show":"") + (res?(res.ok?" ok":" bad"):"");
-      return `<article class="m-card${idx===focusedIdx?" is-focused":""}${it.mastered?" is-mastered":""}" data-idx="${idx}"><div class="m-head"><div class="m-meta">${badges}<a class="m-ch-link" href="${it.chMeta.href}">回原章 →</a></div><span class="streak-pill">连对 <strong>${Math.min(2,it.streak)} / 2</strong></span></div><div class="m-stem">${fmtText(x.stem)}</div>${body}<div class="${fbCls}"><div><strong>参考答案：</strong>${fmtText(x.answer)}</div><div>${fmtText(x.analysis||"")}</div></div></article>`;
+      return `<article class="m-card${idx===focusedIdx?" is-focused":""}${it.mastered?" is-mastered":""}" data-idx="${idx}"><div class="m-head"><div class="m-meta">${badges}<a class="m-ch-link" href="${it.chMeta.href}">回原章 →</a></div><span class="streak-pill">连对 <strong>${Math.min(2,it.streak)} / 2</strong>${dueLabelOf(it) ? ` · <span class="due-pill${it.dueToday ? "" : " later"}">${dueLabelOf(it)}</span>` : ""}</span></div><div class="m-stem">${fmtText(x.stem)}</div>${body}<div class="${fbCls}"><div><strong>参考答案：</strong>${fmtText(x.answer)}</div><div>${fmtText(x.analysis||"")}</div></div></article>`;
     }).join("");
     bindCards(listEl);
   }
   document.getElementById("btnOnlyRev").addEventListener("click", () => { onlyRev = !onlyRev; focusedIdx = 0; pvIdx = 0; render(); });
+  document.getElementById("btnOnlyDue").addEventListener("click", () => { onlyDue = !onlyDue; focusedIdx = 0; pvIdx = 0; render(); });
+  document.getElementById("stDueBox").addEventListener("click", () => { onlyDue = true; filterType = "全部"; filterCh = 0; onlyRev = false; showMastered = false; focusedIdx = 0; pvIdx = 0; viewMode = "preview"; render(); });
   document.getElementById("btnViewList").addEventListener("click", () => { viewMode = "list"; render(); });
   document.getElementById("btnViewPreview").addEventListener("click", () => { viewMode = "preview"; render(); });
   document.getElementById("btnShowMastered").addEventListener("click", () => { showMastered = !showMastered; render(); });
@@ -554,6 +592,8 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
 </script>
 <!-- HAT-FIX-END -->
 <!-- UX1-START -->
+<script src="./assets/search-index.js" defer></script>
+<script src="./assets/site-search.js" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
