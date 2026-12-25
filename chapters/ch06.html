@@ -3509,6 +3509,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   var hasQB = !!document.getElementById("qbList");
   var KEY_FOCUS = "warmfolio_focus_v1";
   var KEY_BACKUP = "warmfolio_backup_ts";
+  var REVISIT_MS = 180000;   // 回到页面时检查新版本的最小间隔（3 分钟）
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
@@ -3533,13 +3534,16 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     function base() {
       return location.pathname.indexOf("/chapters/") !== -1 ? "../" : "./";
     }
-    function check() {
+    // allowPrompt=false：仅用于「刚加载页面」时探测——页面本身是缓存的旧 HTML 也先不打扰，
+    // 因为用户下次打开自然就是新版；只有「页面已经开着、期间线上发了新版」才值得提醒。
+    function check(allowPrompt) {
       if (!/^https?:$/.test(location.protocol)) return;
       fetch(base() + "version.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (!d || !d.v) return;
           if (d.v === SITE_VERSION) return;                      // 本地页面已是最新
+          if (!allowPrompt) return;                              // 刚打开就发现新旧混搭：静默，不弹
           if (localStorage.getItem(KEY_ACK) === d.v) return;     // 这个版本提示过一次，永久不再弹
           localStorage.setItem(KEY_ACK, d.v);
           msgEl.textContent = "站点有新版本";
@@ -3548,13 +3552,13 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
         })
         .catch(function () {});
     }
-    check();
+    check(false);
     var last = Date.now();
     document.addEventListener("visibilitychange", function () {
       if (document.visibilityState !== "visible") return;
-      if (Date.now() - last < 180000) return;   // 3 分钟内不重复查
+      if (Date.now() - last < REVISIT_MS) return;   // 节流
       last = Date.now();
-      check();
+      check(true);
     });
   }
 
