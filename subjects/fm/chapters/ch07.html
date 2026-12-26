@@ -1,0 +1,3710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>财务管理 · 第 7 章 利润分配</title>
+<style>
+/* ============================================================================
+ * Econ Folio — Warm Paper Editorial Theme
+ * Refined v3:
+ *   - Warm cream canvas (#faf9f5), 1px hairline (#e6dfd8),
+ *     single muted coral accent (#cc785c).
+ *   - Harmonious Windows/macOS sans display & body stack (weight 600 headings).
+ *   - Dual-width reading rhythm: 820px prose, 1020px wide tables/mindmap.
+ *   - Non-wrapping math fractions (.frac/.num/.den) & badges (.badge).
+ *   - Minimalist mask-recall mode & interactive slider sandbox styles.
+ * Zero external CDN dependencies — 100% offline friendly.
+ * ============================================================================ */
+
+:root {
+  --primary: #cc785c;
+  --primary-active: #a9583e;
+  --primary-disabled: #e6dfd8;
+  --primary-tint: rgba(204, 120, 92, 0.08);
+  --primary-tint-strong: rgba(204, 120, 92, 0.14);
+
+  --ink: #141413;
+  --body-strong: #252523;
+  --body: #3d3d3a;
+  --muted: #6c6a64;
+  --muted-soft: #8e8b82;
+
+  --hairline: #e6dfd8;
+  --hairline-soft: #ebe6df;
+
+  --canvas: #faf9f5;
+  --surface-soft: #f5f0e8;
+  --surface-card: #efe9de;
+  --surface-cream-strong: #e8e0d2;
+  --surface-dark: #181715;
+  --on-primary: #ffffff;
+  --on-dark: #faf9f5;
+
+  --accent-warn: #9b6b2f;
+  --accent-error: #9c4242;
+  --accent-success: #467353;
+
+  /* Harmonious offline sans typography on Windows & macOS */
+  --font-display: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-math: "Cambria Math", "Times New Roman", Georgia, "Microsoft YaHei", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-xl: 16px;
+  --r-pill: 9999px;
+
+  --reading-width: 820px;
+  --wide-width: 1020px;
+  --shadow-modal: 0 20px 56px rgba(20, 20, 19, 0.14);
+}
+
+/* Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-body);
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.85;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--surface-soft);
+  color: var(--body-strong);
+  padding: 1px 5px;
+  border-radius: var(--r-xs);
+  border: 1px solid var(--hairline-soft);
+}
+
+strong {
+  font-weight: 600;
+  color: var(--body-strong);
+}
+
+/* Minimal Sticky Top Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250, 249, 245, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--hairline);
+}
+.topbar-inner {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  overflow-x: auto;
+}
+.brand {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.brand span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.nav-links {
+  display: flex;
+  gap: 2px;
+  white-space: nowrap;
+}
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 9px;
+  border-radius: var(--r-sm);
+  transition: color 0.15s, background 0.15s;
+}
+.nav-links a:hover {
+  color: var(--ink);
+  background: var(--surface-soft);
+}
+
+/* Dual-Width Editorial Container */
+.container {
+  max-width: var(--wide-width);
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+/* Narrow 820px reading column for prose, hero, concepts, pitfalls, practice, footer */
+.hero,
+.section-card,
+footer {
+  max-width: var(--reading-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Wide 1020px containers exclusively for Mindmap & Formula Tables */
+.section-card.section-wide {
+  max-width: var(--wide-width);
+}
+
+/* Hero Masthead (minimalist, no pill clutter) */
+.hero {
+  background: transparent;
+  color: var(--ink);
+  padding: 8px 0 34px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--hairline);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.hero-meta {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary-active);
+  letter-spacing: 0.02em;
+  margin: 0 0 18px;
+}
+.hero p {
+  margin: 0;
+  font-size: 14.8px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.hero p strong { color: var(--body-strong); }
+
+/* Sections */
+.section-card {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 44px 0 8px;
+  margin-top: 38px;
+}
+#mindmap.section-card {
+  border-top: none;
+  padding-top: 30px;
+  margin-top: 0;
+}
+.section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.section-head-row h2 { margin-bottom: 0; }
+.section-card h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 0 0 22px;
+  padding: 0;
+  border: none;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--primary);
+  letter-spacing: 0.04em;
+}
+.section-card h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 30px 0 12px;
+  letter-spacing: -0.01em;
+}
+.section-card > p {
+  margin: 0 0 14px;
+  color: var(--body);
+}
+
+/* Badges — never wrap onto a second line */
+.badge {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: var(--r-xs);
+  vertical-align: middle;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline);
+  background: var(--surface-soft);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge-sup {
+  background: transparent;
+  color: var(--primary-active);
+  border-color: rgba(169, 88, 62, 0.35);
+}
+.badge-rev {
+  background: transparent;
+  color: var(--accent-success);
+  border-color: rgba(70, 115, 83, 0.35);
+}
+.badge-demo {
+  background: transparent;
+  color: var(--accent-error);
+  border-color: rgba(156, 66, 66, 0.35);
+}
+.badge-scene {
+  background: var(--surface-soft);
+  color: var(--body);
+  border-color: var(--hairline);
+}
+
+/* Restrained Callouts */
+.callout {
+  background: var(--surface-soft);
+  border: none;
+  border-left: 2px solid var(--hairline);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: 13px 18px;
+  margin: 18px 0;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.callout p { margin: 4px 0; }
+.callout ul { margin: 6px 0 2px 18px; padding: 0; }
+.callout li { margin: 4px 0; }
+.callout-title {
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+.callout-idea { border-left-color: var(--muted); }
+.callout-key  { border-left-color: var(--primary); }
+.callout-warn { border-left-color: var(--accent-warn); }
+
+/* Editorial Ledger Tables */
+.table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 26px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+  line-height: 1.65;
+  background: transparent;
+}
+th {
+  background: var(--surface-soft);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.03em;
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--hairline-soft);
+  vertical-align: middle;
+  color: var(--body);
+}
+tbody tr:last-child td { border-bottom: none; }
+.center { text-align: center; }
+.stars {
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+/* Formula Hint & Controls */
+.formula-hint {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+  border-left: 2px solid var(--primary);
+  padding: 10px 15px;
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 13.5px;
+  margin-bottom: 18px;
+}
+.formula-hint-tag {
+  font-weight: 600;
+  color: var(--primary-active);
+  white-space: nowrap;
+}
+.btn-mask {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 14px;
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.btn-mask:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.btn-mask.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+.mask-status {
+  display: none;
+  font-size: 12.5px;
+  color: var(--primary-active);
+  margin: -10px 0 14px;
+}
+#formulas.mask-on .mask-status { display: block; }
+
+/* Clickable Formula Rows */
+.formula-row {
+  cursor: pointer;
+  transition: background 0.14s, box-shadow 0.14s;
+}
+.formula-row:hover,
+.formula-row:focus-visible {
+  background: var(--primary-tint);
+  outline: none;
+  box-shadow: inset 2px 0 0 var(--primary);
+}
+.formula-row .col-name {
+  min-width: 175px;
+  white-space: nowrap;
+}
+.formula-row .fname {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+.click-pill {
+  display: block;
+  width: fit-content;
+  margin-top: 3px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  border-bottom: 1px solid transparent;
+  transition: color 0.14s, border-color 0.14s;
+}
+.formula-row:hover .click-pill,
+.formula-row:focus-visible .click-pill {
+  color: var(--primary-active);
+  border-bottom-color: var(--primary);
+}
+.col-formula {
+  min-width: 245px;
+  font-size: 14.8px;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.col-alt {
+  min-width: 235px;
+  font-size: 13.4px;
+  color: var(--muted);
+  line-height: 1.75;
+}
+.col-desc {
+  color: var(--muted);
+  font-size: 13.2px;
+  min-width: 220px;
+}
+
+/* Masked Formula Recall State */
+#formulas.mask-on .formula-row td.col-formula,
+#formulas.mask-on .formula-row td.col-alt {
+  position: relative;
+  cursor: help;
+}
+#formulas.mask-on .formula-row td.col-formula .m,
+#formulas.mask-on .formula-row td.col-alt .m {
+  filter: blur(7px);
+  opacity: 0.4;
+  user-select: none;
+  transition: filter 0.18s ease, opacity 0.18s ease;
+}
+#formulas.mask-on .formula-row td.revealed .m {
+  filter: none;
+  opacity: 1;
+  user-select: text;
+}
+#formulas.mask-on .formula-row td.col-formula:not(.revealed)::after,
+#formulas.mask-on .formula-row td.col-alt:not(.revealed)::after {
+  content: "点击揭晓";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  background: rgba(250, 249, 245, 0.88);
+  border: 1px solid var(--hairline);
+  padding: 1px 7px;
+  border-radius: var(--r-xs);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Pure HTML/CSS Math Typography — non-wrapping fractions! */
+.m {
+  font-family: var(--font-math);
+  font-size: 1.04em;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.m i { font-style: italic; }
+.m-block {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 14px 18px;
+  margin: 16px 0;
+  text-align: center;
+  overflow-x: auto;
+  font-family: var(--font-math);
+  font-size: 16px;
+  color: var(--ink);
+}
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.frac .num {
+  border-bottom: 1.2px solid currentColor;
+  padding: 0 6px 2px;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.frac .den {
+  padding: 2px 6px 0;
+  font-size: 0.9em;
+  white-space: nowrap;
+}
+.paren {
+  font-size: 1.45em;
+  vertical-align: middle;
+  font-weight: 300;
+  line-height: 1;
+}
+.sqrt {
+  display: inline-flex;
+  align-items: stretch;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sqrt-sym {
+  font-size: 1.5em;
+  line-height: 1;
+  margin-right: 1px;
+  transform: translateY(1px);
+}
+.radicand {
+  border-top: 1.2px solid currentColor;
+  padding: 2px 5px 0 3px;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.sum-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.sum-op {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  margin-right: 2px;
+}
+.sum-hi, .sum-lo { font-size: 0.65em; }
+.sum-sym { font-size: 1.35em; line-height: 0.95; }
+
+/* Lightweight Tree-List Mindmap (no pill tag wall) */
+.mindmap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 8px;
+}
+.mm-root {
+  grid-column: 1 / -1;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  color: var(--ink);
+  padding: 11px 18px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+  font-size: 15.5px;
+  letter-spacing: -0.01em;
+}
+.mm-branch {
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--hairline);
+  padding: 14px 0 0;
+}
+.mm-branch-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.mm-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.mm-group {
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 1px solid var(--hairline);
+}
+.mm-group:last-child { margin-bottom: 0; }
+.mm-gname {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--body-strong);
+  margin-bottom: 4px;
+}
+.mm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mm-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 13.2px;
+  line-height: 1.72;
+  color: var(--muted);
+}
+.mm-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+  opacity: 0.65;
+}
+
+/* Interactive Slider Sandbox */
+.sandbox {
+  margin-top: 28px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+.sandbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+.sandbox-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.sandbox-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.seg-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--canvas);
+  padding: 2px;
+}
+.seg-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.seg-btn.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.sandbox-controls {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+.ctrl-item label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13px;
+  color: var(--body);
+  margin-bottom: 8px;
+}
+.ctrl-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-item input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+.sandbox-results {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.res-box {
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 11px 12px;
+}
+.res-box.res-accent {
+  border-color: rgba(204, 120, 92, 0.45);
+}
+.res-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.res-num {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.res-note {
+  font-size: 11.2px;
+  color: var(--primary-active);
+  margin-top: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.sandbox-footnote {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--muted-soft);
+  line-height: 1.65;
+}
+
+/* Embedded Figures */
+figure {
+  margin: 26px 0;
+  padding: 14px;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  text-align: center;
+}
+figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--r-sm);
+  display: block;
+  margin: 0 auto;
+}
+figcaption {
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--muted-soft);
+}
+
+/* SVG Flowchart Container */
+.svg-wrap {
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-lg);
+  padding: 14px;
+}
+.svg-wrap svg {
+  width: 100%;
+  min-width: 720px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Practice Questions & Collapsible Answer Panels */
+.practice-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline-soft);
+}
+.btn-sm {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 5px 12px;
+  border-radius: var(--r-md);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.btn-sm:hover {
+  border-color: var(--primary);
+  color: var(--primary-active);
+  background: var(--primary-tint);
+}
+.q-card {
+  border: none;
+  border-bottom: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  padding: 20px 0 24px;
+  margin: 0;
+}
+.q-card:last-child { border-bottom: none; }
+.q-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 10px;
+  font-size: 14.5px;
+}
+.q-stem {
+  margin: 6px 0;
+  font-size: 14.8px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.q-opts {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 10px;
+}
+.q-meta {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--hairline);
+  padding: 4px 0 4px 12px;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+.q-meta div { margin: 2px 0; }
+
+details.ans-box {
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  background: var(--surface-soft);
+  overflow: hidden;
+}
+details.ans-box summary {
+  cursor: pointer;
+  padding: 9px 14px;
+  background: transparent;
+  color: var(--body-strong);
+  font-weight: 500;
+  font-size: 13.5px;
+  list-style: none;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.14s, color 0.14s;
+}
+details.ans-box summary:hover {
+  background: var(--surface-card);
+  color: var(--ink);
+}
+details.ans-box summary::-webkit-details-marker { display: none; }
+details.ans-box summary::after {
+  content: "展开";
+  font-size: 12px;
+  color: var(--primary-active);
+  font-weight: 500;
+}
+details.ans-box[open] summary::after { content: "收起"; }
+.ans-body {
+  padding: 14px 16px;
+  font-size: 14px;
+  line-height: 1.8;
+  border-top: 1px solid var(--hairline);
+  background: #ffffff;
+}
+.ans-body .m-block {
+  background: var(--canvas);
+  border-color: var(--hairline);
+}
+.ans-pill {
+  display: inline-block;
+  background: transparent;
+  color: var(--primary-active);
+  border: 1px solid rgba(169, 88, 62, 0.35);
+  font-weight: 600;
+  font-size: 13px;
+  padding: 2px 10px;
+  border-radius: var(--r-xs);
+  margin-bottom: 10px;
+}
+
+/* Minimal Paper Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-overlay.open {
+  display: flex;
+  animation: fadeIn 0.15s ease-out;
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-dialog {
+  background: var(--canvas);
+  width: 100%;
+  max-width: 650px;
+  max-height: 88vh;
+  overflow-y: auto;
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--hairline);
+  animation: popIn 0.16s ease-out;
+}
+@keyframes popIn {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+.modal-header {
+  position: sticky;
+  top: 0;
+  background: var(--canvas);
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 2;
+}
+.modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+.modal-close {
+  border: 1px solid var(--hairline);
+  background: transparent;
+  color: var(--muted);
+  width: 34px;
+  height: 34px;
+  border-radius: var(--r-pill);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.14s, border-color 0.14s, background 0.14s;
+}
+.modal-close:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--surface-soft);
+}
+.modal-body { padding: 22px 26px 24px; }
+.modal-formula {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 16px 18px;
+  text-align: center;
+  margin-bottom: 18px;
+  font-size: 17.5px;
+  overflow-x: auto;
+}
+.modal-q {
+  background: #ffffff;
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 15px 18px;
+  margin-bottom: 14px;
+  font-size: 15px;
+  line-height: 1.82;
+  color: var(--body-strong);
+}
+.modal-givens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.given-chip {
+  font-size: 12.5px;
+  padding: 3px 10px;
+  border-radius: var(--r-xs);
+  background: var(--surface-soft);
+  color: var(--body);
+  border: 1px solid var(--hairline);
+}
+.btn-toggle-sol {
+  width: 100%;
+  border: 1px solid var(--primary);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-toggle-sol:hover {
+  background: var(--primary-active);
+  border-color: var(--primary-active);
+}
+.modal-solution {
+  display: none;
+  margin-top: 16px;
+  border: 1px solid var(--hairline);
+  border-left: 3px solid var(--primary);
+  background: #ffffff;
+  border-radius: 0 var(--r-md) var(--r-md) 0;
+  padding: 16px 18px;
+}
+.modal-solution.show { display: block; }
+.step-item {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hairline-soft);
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--body);
+}
+.step-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.final-ans {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--r-sm);
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+.modal-tip {
+  margin-top: 12px;
+  padding: 9px 12px;
+  border-left: 2px solid var(--muted);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.modal-footer {
+  padding: 14px 26px 18px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.nav-fbtn {
+  border: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--body-strong);
+  padding: 6px 12px;
+  border-radius: var(--r-md);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.14s, color 0.14s;
+}
+.nav-fbtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary-active);
+}
+.nav-fbtn:disabled { opacity: 0.38; cursor: not-allowed; }
+.modal-hint-kbd { font-size: 12px; color: var(--muted-soft); }
+
+/* Editorial Footer */
+footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+
+/* Responsive */
+@media (max-width: 860px) {
+  .sandbox-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 720px) {
+  .container { padding: 32px 18px 64px; }
+  .topbar-inner { padding: 10px 16px; }
+  .hero h1 { font-size: 24px; }
+  .section-card { padding: 34px 0 4px; margin-top: 28px; }
+  .section-card h2 { font-size: 20px; }
+  .mindmap-grid { grid-template-columns: 1fr; }
+  .sandbox-controls { grid-template-columns: 1fr; gap: 14px; }
+  .modal-header { padding: 18px 18px 14px; }
+  .modal-body { padding: 18px; }
+  .modal-footer { padding: 12px 18px 16px; }
+}
+
+.sandbox-svg-wrap {
+  margin-top: 16px;
+  background: var(--canvas);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-md);
+  padding: 12px 14px 8px;
+}
+.sandbox-svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* wf-back-index */
+.topbar-inner { gap: 12px; }
+.topbar-inner .brand { margin-right: auto; flex-shrink: 0; white-space: nowrap; }
+.back-index-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  padding: 4px 12px 4px 0;
+  border-right: 1px solid var(--hairline);
+  transition: color 0.16s ease;
+}
+.back-index-link:hover { color: var(--primary); }
+.topbar .nav-links { gap: 1px; }
+.topbar .nav-links a { padding: 5px 6px; }
+@media (max-width: 720px) {
+  .topbar-inner { gap: 8px; padding: 10px 12px; }
+  .topbar-inner .brand { font-size: 12.5px; }
+  .back-index-link { font-size: 12px; padding: 3px 8px 3px 0; }
+}
+@media print {
+  .back-index-link { display: none !important; }
+}
+
+/* wf-sig-author */
+.cf-sig {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--muted-soft, #8e8b82);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+footer.cf-sig-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+footer.cf-sig-footer .cf-footer-copy { flex: 1 1 380px; min-width: 0; }
+.cf-sig-colophon { font-size: 13.5px; opacity: 0.85; margin-left: auto; line-height: 1.85; }
+@media print {
+  footer.cf-sig-footer { display: flex !important; justify-content: space-between; align-items: flex-end; gap: 20px; }
+  .cf-sig-colophon { display: inline !important; opacity: 1 !important; color: #666666 !important; }
+}
+
+/* wf-qb-ux */
+#qbList .qb-card {
+  padding-left: 14px;
+  padding-right: 12px;
+  margin-left: -14px;
+  margin-right: -12px;
+  border-left: 2px solid transparent;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#qbList .qb-card.wf-kbd-focus {
+  border-left-color: var(--primary, #cc785c);
+  background: rgba(204, 120, 92, 0.035);
+}
+.wf-kbd-hint {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--muted-soft, #8e8b82);
+  letter-spacing: 0.02em;
+}
+.wf-kbd-pop {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 95;
+  display: none;
+  width: min(300px, calc(100vw - 40px));
+  background: rgba(250, 249, 245, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 12px 32px rgba(20, 20, 19, 0.12);
+  font-size: 12.5px;
+  color: var(--body, #3d3d3a);
+}
+.wf-kbd-pop.open { display: block; }
+.wf-kbd-pop-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  color: var(--ink, #141413);
+  margin-bottom: 8px;
+}
+.wf-kbd-pop-close {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: none;
+  color: var(--muted, #6c6a64);
+  font-size: 11px;
+  border-radius: 4px;
+  padding: 1px 6px;
+  cursor: pointer;
+}
+.wf-kbd-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--hairline-soft, #ebe6df);
+}
+.wf-kbd-row:last-child { border-bottom: none; }
+.wf-kbd-pop kbd {
+  font-family: var(--font-mono, Consolas, monospace);
+  font-size: 11px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 3px;
+  padding: 0 5px;
+  color: var(--ink, #141413);
+}
+@media (max-width: 720px) {
+  .wf-kbd-hint, .wf-kbd-pop { display: none !important; }
+}
+@media print {
+  .wf-kbd-hint, .wf-kbd-pop { display: none !important; }
+  #qbList .qb-card.wf-kbd-focus { background: none !important; border-left-color: transparent !important; }
+}
+
+/* === QB-INJECT-STYLE-START === */
+/* Dual-Tab Switcher in Sticky Topbar */
+.qb-topbar-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-tab-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s;
+}
+.qb-tab-btn:hover { color: var(--ink, #141413); }
+.qb-tab-btn.active {
+  background: var(--canvas, #faf9f5);
+  color: var(--ink, #141413);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06);
+}
+.qb-tab-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  color: var(--primary-active, #a9583e);
+  margin-left: 3px;
+}
+body.mode-qb .topbar .nav-links { display: none; }
+body.mode-qb #tabPanelNotes { display: none; }
+#tabPanelQB { display: none; }
+body.mode-qb #tabPanelQB { display: block; }
+
+.qb-container {
+  max-width: var(--reading-width, 820px);
+  margin: 0 auto;
+  padding: 36px 24px 80px;
+}
+.qb-header {
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-header h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink, #141413);
+}
+.qb-subtitle { font-size: 13.5px; color: var(--muted, #6c6a64); }
+
+.qb-controls {
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+.qb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.qb-row + .qb-row {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.qb-chip {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-chip:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-chip.active { background: var(--ink, #141413); border-color: var(--ink, #141413); color: var(--canvas, #faf9f5); }
+.qb-chip.chip-accent.active { background: var(--primary, #cc785c); border-color: var(--primary, #cc785c); color: #ffffff; }
+.qb-chip.chip-rev.active { background: var(--accent-success, #467353); border-color: var(--accent-success, #467353); color: #ffffff; }
+.qb-mode-toggle {
+  display: inline-flex;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: var(--canvas, #faf9f5);
+  padding: 2px;
+  flex-shrink: 0;
+}
+.qb-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-mode-btn.active { background: var(--primary, #cc785c); color: #ffffff; }
+.qb-stats-line { font-size: 13px; color: var(--body, #3d3d3a); font-variant-numeric: tabular-nums; }
+.qb-stats-line strong { color: var(--ink, #141413); font-weight: 600; }
+.qb-reset-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.qb-reset-btn:hover { border-color: var(--accent-error, #9c4242); color: var(--accent-error, #9c4242); }
+
+.qb-card { border-bottom: 1px solid var(--hairline, #e6dfd8); padding: 22px 0 24px; }
+.qb-card:last-child { border-bottom: none; }
+.qb-card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.qb-card-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.qb-qid { font-family: var(--font-mono, monospace); font-size: 13px; font-weight: 600; color: var(--ink, #141413); }
+.qb-review-btn {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.qb-review-btn:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-review-btn.flagged {
+  background: rgba(204, 120, 92, 0.12);
+  border-color: var(--primary, #cc785c);
+  color: var(--primary-active, #a9583e);
+  font-weight: 600;
+}
+.qb-stem { font-size: 15px; line-height: 1.82; color: var(--body-strong, #252523); margin-bottom: 12px; }
+.qb-md-table { width: 100%; border-collapse: collapse; margin: 12px 0 14px; font-size: 13px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.qb-md-table th, .qb-md-table td { border: 1px solid var(--hairline, #e6dfd8); padding: 6px 9px; text-align: left; vertical-align: top; }
+.qb-md-table th { background: rgba(0, 0, 0, 0.025); font-weight: 600; color: var(--body-strong, #252523); }
+.qb-md-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, 0.012); }
+.qb-md-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.qb-kp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: -5px 0 12px; font-size: 12.5px; line-height: 1.55; color: var(--muted, #6c6a64); }
+.qb-kp-code { font-family: var(--font-mono, monospace); font-size: 11.5px; font-weight: 600; color: var(--primary-active, #a9583e); background: rgba(204, 120, 92, 0.10); border: 1px solid rgba(204, 120, 92, 0.22); border-radius: 999px; padding: 1px 8px; letter-spacing: 0; white-space: nowrap; }
+.qb-kp-title { color: var(--body, #3d3d3a); }
+.qb-card.mm-flash { animation: mmFlash 1.8s ease; border-radius: 8px; }
+
+.qb-options { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+.qb-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: #ffffff;
+  color: var(--body, #3d3d3a);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 14.2px;
+  line-height: 1.6;
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: border-color 0.12s, background 0.12s;
+}
+.qb-opt:hover:not(:disabled) { border-color: var(--primary, #cc785c); background: var(--primary-tint, rgba(204, 120, 92, 0.06)); }
+.qb-opt-key { font-family: var(--font-mono, monospace); font-size: 12.5px; font-weight: 600; color: var(--muted, #6c6a64); min-width: 18px; flex-shrink: 0; padding-top: 1px; }
+.qb-opt.selected { border-color: var(--primary, #cc785c); background: var(--primary-tint, rgba(204, 120, 92, 0.08)); color: var(--ink, #141413); }
+.qb-opt.selected .qb-opt-key { color: var(--primary-active, #a9583e); }
+.qb-opt.correct { border-color: #467353; background: #f2f7f3; color: #1f3d28; }
+.qb-opt.correct .qb-opt-key { color: #467353; }
+.qb-opt.wrong { border-color: #9c4242; background: #fbf3f3; color: #5e2222; }
+.qb-opt.wrong .qb-opt-key { color: #9c4242; }
+.qb-opt:disabled { cursor: default; }
+
+.qb-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 10px; }
+.qb-btn-primary {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-primary:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); }
+.qb-btn-sub {
+  border: 1px solid var(--hairline, #e6dfd8);
+  background: var(--canvas, #faf9f5);
+  color: var(--body-strong, #252523);
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.8px;
+  font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+.qb-btn-sub:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-btn-sub.active-ok { background: #f2f7f3; border-color: #467353; color: #2c5238; }
+.qb-btn-sub.active-bad { background: rgba(204, 120, 92, 0.12); border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+
+.qb-feedback {
+  display: none;
+  margin-top: 10px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-left: 3px solid var(--muted, #6c6a64);
+  background: var(--surface-soft, #f5f0e8);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 15px;
+  font-size: 13.8px;
+  line-height: 1.78;
+  color: var(--body, #3d3d3a);
+}
+.qb-feedback.show { display: block; }
+.qb-feedback.ok { border-left-color: #467353; }
+.qb-feedback.bad { border-left-color: #9c4242; }
+.qb-ans-line { font-weight: 600; color: var(--ink, #141413); margin-bottom: 5px; }
+.qb-verdict-ok { color: #467353; margin-right: 8px; }
+.qb-verdict-bad { color: #9c4242; margin-right: 8px; }
+.qb-empty {
+  text-align: center;
+  padding: 44px 16px;
+  color: var(--muted, #6c6a64);
+  font-size: 14px;
+  border: 1px dashed var(--hairline, #e6dfd8);
+  border-radius: 10px;
+  background: var(--surface-soft, #f5f0e8);
+}
+
+/* 刷题总览（答题卡） */
+body.qb-ov-open { overflow: hidden; }
+.qb-ov-btn {
+  border: 1px solid var(--primary, #cc785c);
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, border-color 0.14s;
+}
+.qb-ov-btn:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); }
+.qb-ov-btn:focus-visible { outline: 2px solid var(--primary, #cc785c); outline-offset: 2px; }
+.qb-ov-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px 9px 11px;
+  border: 1px solid var(--primary, #cc785c);
+  border-radius: 999px;
+  background: var(--primary, #cc785c);
+  color: #ffffff;
+  font-family: var(--font-body, "Microsoft YaHei", sans-serif);
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(204, 120, 92, 0.32), 0 2px 6px rgba(20, 20, 19, 0.12);
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+.qb-ov-fab:hover { background: var(--primary-active, #a9583e); border-color: var(--primary-active, #a9583e); transform: translateY(-2px); }
+.qb-ov-fab:focus-visible { outline: 2px solid var(--ink, #141413); outline-offset: 3px; }
+body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
+.qb-ov-fab-ico { width: 26px; height: 26px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; line-height: 1; flex-shrink: 0; }
+.qb-ov-fab-txt { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.3; }
+.qb-ov-fab-main { font-size: 13px; font-weight: 700; }
+.qb-ov-fab-sub { font-size: 10.5px; opacity: 0.9; font-variant-numeric: tabular-nums; }
+.qb-ov-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 20, 19, 0.42);
+  backdrop-filter: blur(3px);
+}
+.qb-ov-mask[hidden] { display: none; }
+.qb-ov-card {
+  width: min(760px, 100%);
+  max-height: min(84vh, 780px);
+  display: flex;
+  flex-direction: column;
+  background: var(--canvas, #faf9f5);
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(20, 20, 19, 0.28);
+  overflow: hidden;
+}
+.qb-ov-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 20px 12px;
+  border-bottom: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-ov-head h3 {
+  margin: 0;
+  font-family: var(--font-display, "Microsoft YaHei", sans-serif);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink, #141413);
+}
+.qb-ov-sub { margin-top: 3px; font-size: 12.5px; color: var(--muted, #6c6a64); }
+.qb-ov-close {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted, #6c6a64);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.qb-ov-close:hover { border-color: var(--primary, #cc785c); color: var(--primary-active, #a9583e); }
+.qb-ov-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 20px 10px;
+}
+.qb-ov-stat {
+  border: 1px solid var(--hairline, #e6dfd8);
+  border-radius: 9px;
+  background: var(--surface-soft, #f5f0e8);
+  padding: 8px 4px;
+  text-align: center;
+}
+.qb-ov-stat strong { display: block; font-size: 17px; line-height: 1.35; font-weight: 700; color: var(--ink, #141413); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qb-ov-stat span { display: block; font-size: 11.5px; color: var(--muted, #6c6a64); margin-top: 1px; }
+.qb-ov-stat.is-ok strong { color: #2f6b45; }
+.qb-ov-stat.is-bad strong { color: #9c4242; }
+.qb-ov-stat.is-todo strong { color: var(--muted, #6c6a64); }
+.qb-ov-bar {
+  display: flex;
+  height: 8px;
+  margin: 0 20px;
+  border-radius: 999px;
+  background: var(--surface-soft, #f5f0e8);
+  border: 1px solid var(--hairline, #e6dfd8);
+  overflow: hidden;
+}
+.qb-ov-bar i { display: block; height: 100%; transition: width 0.25s ease; }
+.qb-ov-bar .ok { background: #5b9b72; }
+.qb-ov-bar .bad { background: #c56a6a; }
+.qb-ov-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px 12px;
+  font-size: 12px;
+  color: var(--muted, #6c6a64);
+}
+.qb-ov-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.qb-ov-dot { width: 11px; height: 11px; border-radius: 3px; border: 1px solid transparent; display: inline-block; }
+.qb-ov-dot.ok { background: #e3f2e8; border-color: #467353; }
+.qb-ov-dot.bad { background: #fbe9e9; border-color: #9c4242; }
+.qb-ov-dot.todo { background: #f5f0e8; border-color: #d8cfc4; }
+.qb-ov-dot.flag { background: transparent; border: none; position: relative; }
+.qb-ov-dot.flag::after { content: ""; position: absolute; right: 0; top: 0; width: 7px; height: 7px; border-radius: 50%; background: var(--primary, #cc785c); }
+.qb-ov-dot.cur { background: transparent; border: 2px solid var(--ink, #141413); }
+.qb-ov-legend-tip { margin-left: auto; }
+.qb-ov-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 2px 20px 20px;
+  border-top: 1px solid var(--hairline, #e6dfd8);
+}
+.qb-ov-group { padding-top: 14px; }
+.qb-ov-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.qb-ov-group-title { font-size: 13.5px; font-weight: 700; color: var(--ink, #141413); }
+.qb-ov-group-meta { font-size: 12px; color: var(--muted, #6c6a64); font-variant-numeric: tabular-nums; }
+.qb-ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(48px, 1fr)); gap: 7px; padding-top: 8px; }
+.qb-ov-cell {
+  position: relative;
+  border: 1px solid #d8cfc4;
+  background: #f5f0e8;
+  color: var(--muted, #6c6a64);
+  border-radius: 7px;
+  font-family: var(--font-mono, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 6px 2px;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.12s, box-shadow 0.12s, border-color 0.12s;
+}
+.qb-ov-cell:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(20, 20, 19, 0.12); border-color: var(--primary, #cc785c); }
+.qb-ov-cell:focus-visible { outline: 2px solid var(--primary, #cc785c); outline-offset: 2px; }
+.qb-ov-cell.is-ok { background: #e3f2e8; border-color: #5b9b72; color: #1f4d30; }
+.qb-ov-cell.is-bad { background: #fbe9e9; border-color: #c56a6a; color: #6b2323; }
+.qb-ov-cell.is-current { z-index: 1; outline: 2px solid var(--ink, #141413); outline-offset: 1px; box-shadow: 0 0 0 5px rgba(204, 120, 92, 0.24); font-weight: 800; }
+.qb-ov-cell.is-current::before { content: "当前"; position: absolute; left: 50%; top: -9px; transform: translateX(-50%); background: var(--ink, #141413); color: var(--canvas, #faf9f5); font-family: var(--font-body, "Microsoft YaHei", sans-serif); font-size: 9px; font-weight: 600; line-height: 1.5; padding: 0 4px; border-radius: 4px; white-space: nowrap; pointer-events: none; }
+.qb-ov-cell.has-flag::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary, #cc785c);
+}
+.qb-ov-empty { padding: 26px 0 8px; text-align: center; font-size: 13px; color: var(--muted, #6c6a64); }
+.qb-card.qb-flash { animation: qbCardFlash 1.7s ease; border-radius: 8px; }
+@keyframes qbCardFlash { 0% { background: rgba(204, 120, 92, 0.20); } 100% { background: transparent; } }
+
+@media (max-width: 720px) {
+  .qb-container { padding: 24px 16px 64px; }
+  .qb-tab-btn { padding: 4px 8px; font-size: 12px; }
+  .qb-ov-mask { padding: 10px; align-items: flex-end; }
+  .qb-ov-card { max-height: 88vh; }
+  .qb-ov-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .qb-ov-grid { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  .qb-ov-fab { right: 12px; bottom: 14px; padding: 8px 13px 8px 9px; }
+}
+/* === QB-INJECT-STYLE-END === */
+</style>
+<meta name="author" content="我的学习站">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="manifest" href="../../../manifest.json">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../../../assets/theme.css?v=1.16">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back-index-link" data-wf-back="index" href="../index.html" title="返回总目录">← 目录</a>
+    <div class="brand">财务管理 · <span>第 7 章</span></div>
+    <!-- === QB-INJECT-TABS-START === -->
+    <div class="qb-topbar-tabs" role="tablist" aria-label="视图切换">
+      <button type="button" class="qb-tab-btn active" id="qbTabNotesBtn" role="tab" aria-selected="true">精讲笔记</button>
+      <button type="button" class="qb-tab-btn" id="qbTabBankBtn" role="tab" aria-selected="false">全量题库<span class="qb-tab-count">(71)</span></button>
+    </div>
+    <!-- === QB-INJECT-TABS-END === -->
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    <nav class="nav-links" aria-label="章节导航">
+      <a href="#mindmap">导图</a>
+      <a href="#concepts">核心概念</a>
+      <a href="#formulas">公式速查</a>
+      <a href="#practice">练习自测</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+/* Ch01 formula table: allow wrapping in narrow panes */
+#formulas .formula-row .col-name { min-width: 148px; white-space: normal; }
+#formulas .formula-row .col-formula { min-width: 0; white-space: normal; }
+#formulas .formula-row .col-alt { min-width: 0; }
+#formulas .formula-row .fname { white-space: normal; }
+</style>
+
+<style>
+.kp-refs { font-family: var(--font-mono); font-size: 11px; font-weight: 500; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--hairline); border-radius: 999px; padding: 1px 8px; margin-left: 6px; white-space: nowrap; vertical-align: middle; letter-spacing: 0; }
+/* Ch01 formula table: allow wrapping in narrow panes */
+#formulas .formula-row .col-name { min-width: 148px; white-space: normal; }
+#formulas .formula-row .col-formula { min-width: 0; white-space: normal; }
+#formulas .formula-row .col-alt { min-width: 0; }
+#formulas .formula-row .fname { white-space: normal; }
+
+/* CH01-MINDMAP-CSS-START */
+#mindmap { padding-bottom: 30px; }
+#mindmap .mm-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+#mindmap .mm-top h2 { margin-bottom: 4px; }
+#mindmap .mm-lead { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); max-width: 640px; }
+#mindmap .mm-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+#mindmap .mm-tool { border: 1px solid var(--hairline); background: var(--canvas); color: var(--muted); font-family: var(--font-body); font-size: 12.5px; line-height: 1.5; padding: 5px 11px; border-radius: 999px; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
+#mindmap .mm-tool:hover { border-color: var(--primary); color: var(--primary-active); }
+#mindmap .mm-tool.active { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+#mindmap .mm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 18px; }
+#mindmap .mm-pill { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--surface-soft); border: 1px solid var(--hairline); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+#mindmap .mm-pill strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+#mindmap .mm-pill-ok { color: var(--accent-success); border-color: rgba(70, 115, 83, .28); background: rgba(70, 115, 83, .08); font-weight: 600; }
+#mindmap .mm-tip { display: none; font-size: 12px; color: var(--primary-active); margin-left: auto; }
+#mindmap.mask-on .mm-tip { display: inline; }
+#mindmap .mm-root { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 2px 0 0; padding: 10px 16px; background: var(--ink); color: var(--canvas); border-radius: 12px; box-shadow: 0 8px 20px rgba(20, 20, 19, .12); max-width: 100%; }
+#mindmap .mm-root-tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: .14em; opacity: .68; }
+#mindmap .mm-root-title { font-size: 19px; font-weight: 700; letter-spacing: .04em; line-height: 1.3; }
+#mindmap .mm-root-sub { font-size: 12px; opacity: .72; line-height: 1.5; }
+#mindmap .mm-stem { width: 2px; height: 14px; background: var(--hairline); margin-left: 23px; }
+#mindmap .mm-branches { margin-left: 24px; padding-left: 22px; border-left: 2px solid var(--hairline); display: flex; flex-direction: column; gap: 12px; }
+#mindmap .mm-branch { position: relative; }
+#mindmap .mm-branch::before { content: ""; position: absolute; left: -22px; top: 23px; width: 22px; height: 2px; background: var(--hairline); }
+#mindmap .mm-branch-head { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--hairline); border-radius: 11px; background: linear-gradient(90deg, var(--surface-soft), var(--canvas) 78%); cursor: pointer; text-align: left; font-family: var(--font-body); transition: border-color .15s, box-shadow .15s; }
+#mindmap .mm-branch-head:hover { border-color: #d8c3b5; box-shadow: 0 4px 12px rgba(20, 20, 19, .05); }
+#mindmap .mm-bno { flex-shrink: 0; font-family: var(--font-mono); font-size: 12px; font-weight: 700; line-height: 1.55; color: #ffffff; background: var(--primary); border-radius: 7px; padding: 1px 7px; }
+#mindmap .mm-btxt { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+#mindmap .mm-btitle { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.45; }
+#mindmap .mm-bkey { font-size: 12px; color: var(--muted); line-height: 1.55; }
+#mindmap .mm-bmeta { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+#mindmap .mm-bcnt { font-size: 11.5px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.5; }
+#mindmap .mm-caret { font-size: 11px; color: var(--muted-soft); line-height: 1; transition: transform .18s; }
+#mindmap .mm-branch.collapsed .mm-caret { transform: rotate(-90deg); }
+#mindmap .mm-branch.collapsed .mm-leaves { display: none; }
+#mindmap .mm-leaves { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; margin: 9px 0 2px 12px; padding-left: 14px; border-left: 2px dotted #e2d8cb; }
+#mindmap .mm-item { background: var(--canvas); border: 1px solid var(--hairline); border-radius: 10px; transition: border-color .16s, box-shadow .16s; overflow: hidden; }
+#mindmap .mm-item:hover { border-color: #d8c3b5; }
+#mindmap .mm-item.open { grid-column: 1 / -1; border-color: #d8b6a5; box-shadow: 0 8px 20px rgba(20, 20, 19, .07); }
+#mindmap .mm-kp { display: flex; align-items: flex-start; gap: 8px; width: 100%; padding: 9px 11px; border: none; background: transparent; text-align: left; cursor: pointer; font-family: var(--font-body); }
+#mindmap .mm-kp:hover { background: var(--primary-tint); }
+#mindmap .mm-kp:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 10px; }
+#mindmap .mm-code { flex-shrink: 0; margin-top: 1px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; line-height: 1.65; color: var(--primary-active); background: var(--primary-tint-strong); border-radius: 5px; padding: 0 5px; }
+#mindmap .mm-kp-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#mindmap .mm-title { font-size: 13.5px; font-weight: 600; color: var(--ink); line-height: 1.5; transition: filter .18s, opacity .18s; }
+#mindmap .mm-mnem { font-size: 12px; color: var(--muted); line-height: 1.55; transition: filter .18s, opacity .18s; }
+#mindmap .mm-qcnt { flex-shrink: 0; margin-top: 1px; font-size: 11px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; line-height: 1.7; }
+#mindmap .mm-item.open .mm-qcnt { color: var(--primary-active); }
+#mindmap .mm-detail { display: none; padding: 0 11px 11px; }
+#mindmap .mm-item.open .mm-detail { display: block; }
+#mindmap .mm-detail ul { margin: 0 0 8px; padding: 10px 0 0 17px; border-top: 1px dashed var(--hairline); }
+#mindmap .mm-detail li { font-size: 13px; line-height: 1.78; color: var(--body); margin: 4px 0; }
+#mindmap .mm-detail li::marker { color: var(--primary); }
+#mindmap .mm-qids { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding-top: 8px; border-top: 1px dashed var(--hairline); }
+#mindmap .mm-qids-label { font-size: 11.5px; color: var(--muted); margin-right: 1px; }
+#mindmap .mm-q { font-family: var(--font-mono); font-size: 11.5px; line-height: 1.6; padding: 1px 7px; border: 1px solid var(--hairline); border-radius: 6px; background: var(--surface-soft); color: var(--body); cursor: pointer; transition: border-color .14s, color .14s, background .14s; }
+#mindmap .mm-q:hover { border-color: var(--primary); background: var(--primary-tint); color: var(--primary-active); }
+#mindmap .mm-ref { margin-left: auto; font-size: 12px; color: var(--primary-active); text-decoration: none; white-space: nowrap; }
+#mindmap .mm-ref:hover { text-decoration: underline; }
+#mindmap.mask-on .mm-title,
+#mindmap.mask-on .mm-mnem { filter: blur(5px); opacity: .5; }
+#mindmap.mask-on .mm-item.revealed .mm-title,
+#mindmap.mask-on .mm-item.revealed .mm-mnem { filter: none; opacity: 1; }
+#mindmap.mask-on .mm-item.open .mm-detail { display: none; }
+/* 要点强调：加粗关键词 / 荧光公式；整行公式单独成块 */
+#mindmap .mm-detail li strong { font-weight: 700; color: var(--ink); }
+#mindmap .mm-detail li mark.mm-f { background: linear-gradient(180deg, transparent 52%, rgba(246, 202, 96, .58) 52%); color: var(--ink); font-family: var(--font-mono); font-size: 12.5px; line-height: 1.5; padding: 0 2px; border-radius: 2px; }
+#mindmap .mm-detail li.mm-fb { list-style: none; margin-left: -17px; }
+#mindmap .mm-detail li.mm-fb mark.mm-f { display: block; text-align: center; padding: 8px 12px; margin: 3px 0; background: rgba(246, 202, 96, .22); border: 1px solid rgba(204, 120, 92, .22); border-radius: 8px; font-size: 13px; line-height: 1.7; }
+/* 公式速查表里的公式与导图统一样式 */
+.formula-row .m { font-family: var(--font-mono); font-size: 12.5px; }
+#formulas .formula-row .m { background: rgba(246, 202, 96, .16); padding: 1px 5px; border-radius: 4px; }
+@keyframes mmFlash { 0% { background: rgba(204, 120, 92, .18); } 100% { background: transparent; } }
+.qb-card.mm-flash { animation: mmFlash 1.8s ease; border-radius: 8px; }
+@media (max-width: 640px) {
+  #mindmap .mm-leaves { grid-template-columns: 1fr; margin-left: 8px; padding-left: 12px; }
+  #mindmap .mm-branches { margin-left: 10px; padding-left: 14px; }
+  #mindmap .mm-branch::before { left: -14px; width: 14px; }
+  #mindmap .mm-stem { margin-left: 9px; }
+  #mindmap .mm-tip { margin-left: 0; }
+}
+/* CH01-MINDMAP-CSS-END */
+</style>
+<div id="tabPanelNotes">
+<main class="container">
+  <section class="hero">
+    <h1>第 7 章 · 利润分配</h1>
+    <div class="hero-meta">Profit Distribution · 配套真实题库 71 题 · 单选 16 / 多选 16 / 判断 32 / 简答 7</div>
+    <p>本章 5 个模块、14 个考点、71 道题：导图里点题号可直接跳到题目，每道题的题干与解析都标着所属考点。切到「全量题库」可刷题，答案与解析全部来自原题库；进度按章保存在本机，不影响计量经济学站。</p>
+  </section>
+
+  <!-- CH07-MINDMAP-START -->
+<section id="mindmap" class="section-card section-wide">
+  <div class="mm-top">
+    <div>
+      <h2><span class="sec-num">00</span>章节鸟瞰 · 思维导图</h2>
+      <p class="mm-lead">一张图记全章：5 个模块 → 14 个考点。先背粗枝口诀，再点考点看要点；展开后点题号可直接跳到对应题目。编号与「核心概念」的考点编号一致。</p>
+    </div>
+    <div class="mm-tools" role="group" aria-label="导图显示控制">
+      <button type="button" class="mm-tool" id="mmExpandAll">全部展开</button>
+      <button type="button" class="mm-tool" id="mmCollapseAll">全部收起</button>
+      <button type="button" class="mm-tool" id="mmMaskToggle">遮盖自测</button>
+    </div>
+  </div>
+  <div class="mm-legend">
+    <span class="mm-pill"><strong>5</strong> 大模块</span>
+    <span class="mm-pill"><strong>14</strong> 个考点</span>
+    <span class="mm-pill"><strong>71</strong> 题全覆盖</span>
+    <span class="mm-pill mm-pill-ok">缺口 1</span>
+    <span class="mm-tip">遮盖已开：先回忆口诀，单击考点揭晓；退出后可看要点。</span>
+  </div>
+  <div class="mm-canvas">
+    <div class="mm-root">
+      <span class="mm-root-tag">CH.07</span>
+      <span class="mm-root-title">利润分配</span>
+      <span class="mm-root-sub">利润分配原则与程序 · 股利支付形式、程序与日期 · 股利政策 · 股利理论</span>
+    </div>
+    <div class="mm-stem" aria-hidden="true"></div>
+    <div class="mm-branches">
+      <section class="mm-branch" data-branch="7.1">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">7.1</span>
+          <span class="mm-btxt"><span class="mm-btitle">利润分配原则与程序</span><span class="mm-bkey">基本原则 · 分配程序 · 公积金与未分配利润</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">3 考点 · 14 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="7.1.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.1.1</span>
+              <span class="mm-kp-body"><span class="mm-title">基本原则</span><span class="mm-mnem">利润分配应遵循依法分配、资本保全、统筹兼顾、积累与消费并重、投资与…</span></span>
+              <span class="mm-qcnt">0 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  利润分配应遵循依法分配、资本保全、统筹兼顾、积累与消费并重、投资与收益对等、公开公平公正等原则。</li><li>  利润分配不能侵蚀资本，不能在企业亏损时分配利润（依法弥补亏损和提取公积金后仍有可分配利润的除外）。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">提纲未标题目，按笔记掌握</span><a class="mm-ref" href="#sec-71">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.1.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.1.2</span>
+              <span class="mm-kp-body"><span class="mm-title">分配程序</span><span class="mm-mnem">企业当年税后利润按下列顺序分配：弥补以前年度亏损；提取法定公积金；…</span></span>
+              <span class="mm-qcnt">11 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  企业当年税后利润按下列顺序分配：弥补以前年度亏损；提取法定公积金；提取任意公积金；向投资者分配利润。</li><li><strong>易错：</strong>法定公积金按税后利润的10%提取，累计额达到注册资本的50%以上时可不再提取；法定公积金转增资本后，留存的法定公积金不得少于转增前注册资本的25%。 税前利润弥补亏损最长不超过5…</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="6">Q6</button><button type="button" class="mm-q" data-qid="8">Q8</button><button type="button" class="mm-q" data-qid="10">Q10</button><button type="button" class="mm-q" data-qid="11">Q11</button><button type="button" class="mm-q" data-qid="14">Q14</button><button type="button" class="mm-q" data-qid="17">Q17</button><button type="button" class="mm-q" data-qid="33">Q33</button><button type="button" class="mm-q" data-qid="41">Q41</button><button type="button" class="mm-q" data-qid="51">Q51</button><button type="button" class="mm-q" data-qid="60">Q60</button><button type="button" class="mm-q" data-qid="67">Q67</button><a class="mm-ref" href="#sec-71">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.1.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.1.3</span>
+              <span class="mm-kp-body"><span class="mm-title">公积金与未分配利润</span><span class="mm-mnem">盈余公积包括法定盈余公积和任意盈余公积，可用于弥补亏损、转增资本、…</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  盈余公积包括法定盈余公积和任意盈余公积，可用于弥补亏损、转增资本、扩大生产经营；未分配利润是企业留待以后年度分配的利润。</li><li>  资本公积可转增资本，但不能直接用于弥补亏损或分配现金股利；盈余公积转增资本后留存比例不得低于转增前注册资本的25%。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="12">Q12</button><button type="button" class="mm-q" data-qid="24">Q24</button><button type="button" class="mm-q" data-qid="44">Q44</button><a class="mm-ref" href="#sec-71">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="7.2">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">7.2</span>
+          <span class="mm-btxt"><span class="mm-btitle">股利支付形式、程序与日期</span><span class="mm-bkey">股利支付形式 · 股票股利与资本公积转增 · 股利支付程序与日期</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">3 考点 · 13 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="7.2.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.2.1</span>
+              <span class="mm-kp-body"><span class="mm-title">股利支付形式</span><span class="mm-mnem">包括现金股利、股票股利、财产股利、负债股利。</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  包括现金股利、股票股利、财产股利、负债股利。</li><li><strong>易错：</strong>现金股利会减少企业现金和留存收益，影响资产总额和所有者权益；股票股利不改变所有者权益总额，只改变所有者权益内部结构，会增加股本、减少未分配利润；财产股利以现金以外的资产支付；负债…</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="29">Q29</button><button type="button" class="mm-q" data-qid="42">Q42</button><button type="button" class="mm-q" data-qid="50">Q50</button><button type="button" class="mm-q" data-qid="53">Q53</button><a class="mm-ref" href="#sec-72">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.2.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.2.2</span>
+              <span class="mm-kp-body"><span class="mm-title">股票股利与资本公积转增</span><span class="mm-mnem">股票股利是按股东持股比例以股票形式支付股利，通常按面值或规定价格结…</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  股票股利是按股东持股比例以股票形式支付股利，通常按面值或规定价格结转；资本公积转增资本是将资本公积转为股本。</li><li><strong>易错：</strong>两者都不改变所有者权益总额，也不增加股东财富；股票股利会增加股本和股票数量，可能摊薄每股收益；资本公积转增不涉及利润分配，不属于股利支付。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="13">Q13</button><button type="button" class="mm-q" data-qid="31">Q31</button><button type="button" class="mm-q" data-qid="32">Q32</button><button type="button" class="mm-q" data-qid="70">Q70</button><a class="mm-ref" href="#sec-72">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.2.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.2.3</span>
+              <span class="mm-kp-body"><span class="mm-title">股利支付程序与日期</span><span class="mm-mnem">关键日期包括股利宣告日、股权登记日、除息日、股利支付日。</span></span>
+              <span class="mm-qcnt">5 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  关键日期包括股利宣告日、股权登记日、除息日、股利支付日。</li><li><strong>易错：</strong>股利宣告日董事会宣布分配方案；股权登记日登记在册的股东有权领取股利；除息日股票交易价格中不再包含本期股利；股利支付日实际支付股利。 股权登记日收盘时登记在册的股东可享有本期股利，…</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="1">Q1</button><button type="button" class="mm-q" data-qid="34">Q34</button><button type="button" class="mm-q" data-qid="39">Q39</button><button type="button" class="mm-q" data-qid="52">Q52</button><button type="button" class="mm-q" data-qid="64">Q64</button><a class="mm-ref" href="#sec-72">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="7.3">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">7.3</span>
+          <span class="mm-btxt"><span class="mm-btitle">股利政策</span><span class="mm-bkey">含义与内容 · 股利政策类型 · 影响股利政策的因素</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">3 考点 · 15 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="7.3.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.3.1</span>
+              <span class="mm-kp-body"><span class="mm-title">含义与内容</span><span class="mm-mnem">股利政策是企业就股利分配有关事项作出的决策，包括是否发放股利、发放…</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  股利政策是企业就股利分配有关事项作出的决策，包括是否发放股利、发放多少、以什么形式发放、何时发放等。</li><li>  股利政策的核心是确定股利支付率。</li><li>  股利政策会影响企业留存收益和外部筹资需求，但股利政策本身不等同于企业价值。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="27">Q27</button><button type="button" class="mm-q" data-qid="69">Q69</button><a class="mm-ref" href="#sec-73">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.3.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.3.2</span>
+              <span class="mm-kp-body"><span class="mm-title">股利政策类型</span><span class="mm-mnem">剩余股利政策：先满足投资项目所需权益资本，剩余利润再分配股利；固定…</span></span>
+              <span class="mm-qcnt">9 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  剩余股利政策：先满足投资项目所需权益资本，剩余利润再分配股利；固定或稳定增长股利政策：每年支付固定或稳定增长的股利；固定股利支付率政策：按固定比例支付股利；低正常股利加额外股利政策：平时支付较低正常股利，盈利较多时加发额外股利。</li><li><strong>易错：</strong>剩余股利政策优先满足投资资金需求，能降低资本成本，但股利不稳定；固定或稳定增长股利政策有利于稳定股价、增强投资者信心，但股利支付与企业盈利脱节；固定股利支付率使股利随盈利波动，不…</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="4">Q4</button><button type="button" class="mm-q" data-qid="15">Q15</button><button type="button" class="mm-q" data-qid="30">Q30</button><button type="button" class="mm-q" data-qid="40">Q40</button><button type="button" class="mm-q" data-qid="45">Q45</button><button type="button" class="mm-q" data-qid="54">Q54</button><button type="button" class="mm-q" data-qid="58">Q58</button><button type="button" class="mm-q" data-qid="59">Q59</button><button type="button" class="mm-q" data-qid="65">Q65</button><a class="mm-ref" href="#sec-73">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.3.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.3.3</span>
+              <span class="mm-kp-body"><span class="mm-title">影响股利政策的因素</span><span class="mm-mnem">法律因素包括资本保全、企业积累、净利润、超额累积利润等限制；公司因…</span></span>
+              <span class="mm-qcnt">4 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  法律因素包括资本保全、企业积累、净利润、超额累积利润等限制；公司因素包括盈余稳定性、资产流动性、筹资能力、投资机会、资本成本、偿债需要；股东因素包括稳定收入、避税、控制权稀释；其他因素包括契约限制、通货膨胀、行业惯例等。</li><li>  企业处于成长阶段、投资机会多时，倾向于少分配现金股利；企业现金流稳定、投资机会少时，可提高现金股利支付率。</li><li>  股利政策受法律、公司、股东和契约等多方面约束，不是单纯由净利润决定。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="22">Q22</button><button type="button" class="mm-q" data-qid="25">Q25</button><button type="button" class="mm-q" data-qid="28">Q28</button><button type="button" class="mm-q" data-qid="46">Q46</button><a class="mm-ref" href="#sec-73">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="7.4">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">7.4</span>
+          <span class="mm-btxt"><span class="mm-btitle">股利理论</span><span class="mm-bkey">股利无关理论 · 股利相关理论</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">2 考点 · 13 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="7.4.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.4.1</span>
+              <span class="mm-kp-body"><span class="mm-title">股利无关理论</span><span class="mm-mnem">在完美市场假设下，股利政策不影响企业价值，企业价值由投资决策和盈利…</span></span>
+              <span class="mm-qcnt">2 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  在完美市场假设下，股利政策不影响企业价值，企业价值由投资决策和盈利能力决定。</li><li>  股利无关理论假设不存在交易成本、税收、信息不对称，投资者理性，资本市场完善；现实中这些假设难以完全成立。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="23">Q23</button><button type="button" class="mm-q" data-qid="62">Q62</button><a class="mm-ref" href="#sec-74">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.4.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.4.2</span>
+              <span class="mm-kp-body"><span class="mm-title">股利相关理论</span><span class="mm-mnem">包括“在手之鸟”理论、税差理论、信号传递理论、代理理论、客户效应理…</span></span>
+              <span class="mm-qcnt">11 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  包括“在手之鸟”理论、税差理论、信号传递理论、代理理论、客户效应理论等。</li><li>  “在手之鸟”理论认为投资者偏好现在确定的股利，股利支付率越高公司价值越大；税差理论认为资本利得税率低于股利税率时，公司应少发股利；信号传递理论认为股利变动传递公司未来盈利信息；代理理论认为股利支付可减少管理层滥用自由现金流；客户效应理论认为不同投资者偏好不同股利政策。</li><li><strong>易错：</strong>“在手之鸟”理论受到批评，因为股东可以通过出售股票获得现金；税差理论需要比较股利税与资本利得税的差异；信号传递理论可解释股利增加通常股价上涨、股利削减通常股价下跌。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="2">Q2</button><button type="button" class="mm-q" data-qid="16">Q16</button><button type="button" class="mm-q" data-qid="20">Q20</button><button type="button" class="mm-q" data-qid="26">Q26</button><button type="button" class="mm-q" data-qid="37">Q37</button><button type="button" class="mm-q" data-qid="38">Q38</button><button type="button" class="mm-q" data-qid="43">Q43</button><button type="button" class="mm-q" data-qid="48">Q48</button><button type="button" class="mm-q" data-qid="49">Q49</button><button type="button" class="mm-q" data-qid="57">Q57</button><button type="button" class="mm-q" data-qid="61">Q61</button><a class="mm-ref" href="#sec-74">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="mm-branch" data-branch="7.5">
+        <button type="button" class="mm-branch-head" aria-expanded="true">
+          <span class="mm-bno">7.5</span>
+          <span class="mm-btxt"><span class="mm-btitle">股票分割、股票回购与库藏股</span><span class="mm-bkey">股票分割 · 股票回购 · 库藏股</span></span>
+          <span class="mm-bmeta"><span class="mm-bcnt">3 考点 · 16 题</span><span class="mm-caret" aria-hidden="true">▾</span></span>
+        </button>
+        <div class="mm-leaves">
+          <div class="mm-item" data-code="7.5.1">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.5.1</span>
+              <span class="mm-kp-body"><span class="mm-title">股票分割</span><span class="mm-mnem">股票分割是将一张较大面值的股票拆成若干张较小面值的股票。</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  股票分割是将一张较大面值的股票拆成若干张较小面值的股票。</li><li>  股票分割不改变所有者权益总额，不改变股东权益内部结构，但会增加股票数量、降低每股面值和每股收益。</li><li><strong>易错：</strong>股票分割与股票股利都会增加股数、降低每股市价，但股票股利通常按利润分配处理，股票分割一般不涉及账务结转；股票分割向市场传递公司发展前景良好、股价被高估的信号，可提高股票流动性。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="9">Q9</button><button type="button" class="mm-q" data-qid="21">Q21</button><button type="button" class="mm-q" data-qid="55">Q55</button><a class="mm-ref" href="#sec-75">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.5.2">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.5.2</span>
+              <span class="mm-kp-body"><span class="mm-title">股票回购</span><span class="mm-mnem">股票回购是公司出资购回本公司发行在外的股票。</span></span>
+              <span class="mm-qcnt">10 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  股票回购是公司出资购回本公司发行在外的股票。</li><li>  方式包括公开市场回购、要约回购、协议回购。</li><li>  动机包括提高每股收益、稳定股价、优化资本结构、防止敌意收购、满足员工持股计划或可转债转换需要、替代现金股利等。</li><li><strong>易错：</strong>股票回购会减少公司现金和发行在外股数，可能减少股本、提高资产负债率和每股收益，但不会增加公司注册资本；回购的股份可以注销，也可以作为库藏股持有。 股票回购与现金股利都会减少公司现…</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="3">Q3</button><button type="button" class="mm-q" data-qid="5">Q5</button><button type="button" class="mm-q" data-qid="18">Q18</button><button type="button" class="mm-q" data-qid="19">Q19</button><button type="button" class="mm-q" data-qid="36">Q36</button><button type="button" class="mm-q" data-qid="56">Q56</button><button type="button" class="mm-q" data-qid="63">Q63</button><button type="button" class="mm-q" data-qid="66">Q66</button><button type="button" class="mm-q" data-qid="68">Q68</button><button type="button" class="mm-q" data-qid="71">Q71</button><a class="mm-ref" href="#sec-75">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+          <div class="mm-item" data-code="7.5.3">
+            <button type="button" class="mm-kp" aria-expanded="false">
+              <span class="mm-code">7.5.3</span>
+              <span class="mm-kp-body"><span class="mm-title">库藏股</span><span class="mm-mnem">库藏股是公司已发行但由公司自己持有、尚未注销的股票。</span></span>
+              <span class="mm-qcnt">3 题</span>
+            </button>
+            <div class="mm-detail">
+              <ul><li>  库藏股是公司已发行但由公司自己持有、尚未注销的股票。</li><li>  库藏股不是公司资产，不参与股利分配，没有表决权，也不计入每股收益分母（用于计算基本每股收益时需扣除）。</li><li>  公司回购股份后若注销，则减少注册资本；若作为库藏股持有，则可在以后出售或用于员工激励。</li><li>  股票回购提高每股收益的前提是回购价格和公司盈利水平合适，不能简单认为回购必然提高每股收益。</li></ul>
+              <div class="mm-qids"><span class="mm-qids-label">对应题</span><button type="button" class="mm-q" data-qid="7">Q7</button><button type="button" class="mm-q" data-qid="35">Q35</button><button type="button" class="mm-q" data-qid="47">Q47</button><a class="mm-ref" href="#sec-75">看笔记详解 ↓</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+<!-- CH07-MINDMAP-END -->
+
+  <section id="concepts" class="section-card">
+    <h2><span class="sec-num">01</span>核心概念与对比</h2>
+    <div class="callout callout-idea">
+      <span class="callout-title">人话理解：</span>本章一句话：利润分配的核心：留存收益与现金股利怎么平衡。先补亏 → 提法定公积金（税后利润 10%，累计达注册资本 50% 可停）→ 提任意公积金 → 最后分红；公积金不能拿去分红。
+    </div>
+    <div class="callout callout-warn">
+      <span class="callout-title">常见误区：</span>（1）法定公积金按税后利润的10%提取，累计额达到注册资本的50%以上时可不再提取；法定公积金转增资本后，留存的法定公积金不得少于转增前注册资本的25%。 税前利润弥补亏损最长不超过5年，超过5年仍未弥补的亏损用税后利润弥补。 企业股东会或股东大会对利润分配方案作出决议后，董事会须在股东会召开后2个月内完成股利派发。 （2）现金股利会减少企业现金和留存收益，影响资产总额和所有者权益；股票股利不改变所有者权益总额，只改变所有者权益内部结构，会增加股本、减少未分配利润；财产股利以现金以外的资产支付；负债股利以应付票据或应付债券支付。 （3）两者都不改变所有者权益总额，也不增加股东财富；股票股利会增加股本和股票数量，可能摊薄每股收益；资本公积转增不涉及利润分配，不属于股利支付。 （4）股利宣告日董事会宣布分配方案；股权登记日登记在册的股东有权领取股利；除息日股票交易价格中不再包含本期股利；股利支付日实际支付股利。 股权登记日收盘时登…
+    </div>
+    <h3 id="sec-71">7.1 利润分配原则与程序<span class="kp-refs">考点 7.1.1、…、7.1.3</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点</th><th>要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>基本原则</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.1.1</span></td><td>利润分配应遵循依法分配、资本保全、统筹兼顾、积累与消费并重、投资与收益对等、公开公平公正等原则。；利润分配不能侵蚀资本，不能在企业亏损时分配利润（依法弥补亏损和提取公积金后仍有可分配利润的除外）。</td></tr>
+          <tr><td><strong>分配程序</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.1.2</span></td><td>企业当年税后利润按下列顺序分配：弥补以前年度亏损；提取法定公积金；提取任意公积金；向投资者分配利润。</td></tr>
+          <tr><td><strong>公积金与未分配利润</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.1.3</span></td><td>盈余公积包括法定盈余公积和任意盈余公积，可用于弥补亏损、转增资本、扩大生产经营；未分配利润是企业留待以后年度分配的利润。；资本公积可转增资本，但不能直接用于弥补亏损或分配现金股利；盈余公积转增资本后留存比例不得低于转增前注册资本的25%。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="sec-72">7.2 股利支付形式、程序与日期<span class="kp-refs">考点 7.2.1、…、7.2.3</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点</th><th>要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>股利支付形式</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.2.1</span></td><td>包括现金股利、股票股利、财产股利、负债股利。</td></tr>
+          <tr><td><strong>股票股利与资本公积转增</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.2.2</span></td><td>股票股利是按股东持股比例以股票形式支付股利，通常按面值或规定价格结转；资本公积转增资本是将资本公积转为股本。</td></tr>
+          <tr><td><strong>股利支付程序与日期</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.2.3</span></td><td>关键日期包括股利宣告日、股权登记日、除息日、股利支付日。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="sec-73">7.3 股利政策<span class="kp-refs">考点 7.3.1、…、7.3.3</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点</th><th>要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>含义与内容</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.3.1</span></td><td>股利政策是企业就股利分配有关事项作出的决策，包括是否发放股利、发放多少、以什么形式发放、何时发放等。；股利政策的核心是确定股利支付率。；股利政策会影响企业留存收益和外部筹资需求，但股利政策本身不等同于企业价值。</td></tr>
+          <tr><td><strong>股利政策类型</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.3.2</span></td><td>剩余股利政策：先满足投资项目所需权益资本，剩余利润再分配股利；固定或稳定增长股利政策：每年支付固定或稳定增长的股利；固定股利支付率政策：按…</td></tr>
+          <tr><td><strong>影响股利政策的因素</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.3.3</span></td><td>法律因素包括资本保全、企业积累、净利润、超额累积利润等限制；公司因素包括盈余稳定性、资产流动性、筹资能力、投资机会、资本成本、偿债需要；股…；企业处于成长阶段、投资机会多时，倾向于少分配现金股利；企业现金流稳定、投资机会少时，可提高现金股利支付率。；股利政策受法律、公司、股东和契约等多方面约束，不是单纯由净利润决定。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="sec-74">7.4 股利理论<span class="kp-refs">考点 7.4.1、…、7.4.2</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点</th><th>要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>股利无关理论</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.4.1</span></td><td>在完美市场假设下，股利政策不影响企业价值，企业价值由投资决策和盈利能力决定。；股利无关理论假设不存在交易成本、税收、信息不对称，投资者理性，资本市场完善；现实中这些假设难以完全成立。</td></tr>
+          <tr><td><strong>股利相关理论</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.4.2</span></td><td>包括“在手之鸟”理论、税差理论、信号传递理论、代理理论、客户效应理论等。；“在手之鸟”理论认为投资者偏好现在确定的股利，股利支付率越高公司价值越大；税差理论认为资本利得税率低于股利税率时，公司应少发股利；信号传递…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="sec-75">7.5 股票分割、股票回购与库藏股<span class="kp-refs">考点 7.5.1、…、7.5.3</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点</th><th>要点</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>股票分割</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.5.1</span></td><td>股票分割是将一张较大面值的股票拆成若干张较小面值的股票。；股票分割不改变所有者权益总额，不改变股东权益内部结构，但会增加股票数量、降低每股面值和每股收益。</td></tr>
+          <tr><td><strong>股票回购</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.5.2</span></td><td>股票回购是公司出资购回本公司发行在外的股票。；方式包括公开市场回购、要约回购、协议回购。；动机包括提高每股收益、稳定股价、优化资本结构、防止敌意收购、满足员工持股计划或可转债转换需要、替代现金股利等。</td></tr>
+          <tr><td><strong>库藏股</strong><br><span style="font-family:var(--font-mono);font-size:11px;color:var(--muted)">7.5.3</span></td><td>库藏股是公司已发行但由公司自己持有、尚未注销的股票。；库藏股不是公司资产，不参与股利分配，没有表决权，也不计入每股收益分母（用于计算基本每股收益时需扣除）。；公司回购股份后若注销，则减少注册资本；若作为库藏股持有，则可在以后出售或用于员工激励。</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout callout-key">
+      <span class="callout-title">选项级补充（选择题常直接考）：</span>
+      <ul style="margin:8px 0 2px 18px;padding:0"><li>利润分配顺序：弥补以前年度亏损（税前利润可连续5年弥补）→提取法定公积金（税后利润的10%，累计达到注册资本50%可不再提）→提取任意公积金（股东大会决定）→向投资者分配利润；有亏损先补亏再提公积金；本年可供投资者分配利润＝年初未分配利润＋本年净利润－法定公积金－任意公积金。</li><li>公积金：法定公积金按税后利润的10%提取，累计达到注册资本50%可停提；任意公积金由公司自行决定，不具法律强制性；公积金可用于弥补亏损、扩大生产经营、转增股本；不得用于集体福利、分配股利或转增资本公积；转增股本后留存的法定公积金不得低于转增前注册资本的25%。</li><li>股利支付程序：宣告日、股权登记日、除息日、支付日；股权登记日确定有权领取本次股利的股东；除息日之前买入才有权领取本次股利，除息日当天或之后买入无权领取；宣告日不是判断能否领取的截止日，宣告日后、除息日前买入仍可能领取。</li><li>股利形式：我国股份有限公司可采取现金股利、股票股利；财产股利、负债股利一般不是我国可选形式；股票股利不增加现金流出、不改变股东权益总额、增加股本、价格可能下降、不增加股东财富；股票股利与资本公积转增资本均增加股本、不改变资产总额和持股比例，但股票股利减少未分配利润，资本公积转增不减少未分配利润。</li><li>股票分割：降低每股价格、增加股数、降低每股面值、不改变股东权益各项目金额、不增加股东财富；主要动机是降低股价、传递未来业绩增长信号、为发行新股筹资做准备；股票分割不同于股票股利。</li><li>股利政策类型：剩余股利政策（投资优先，先满足正NPV项目资金，再分配剩余，股利不稳定，第一步先确定最佳资本结构）；固定股利政策（稳定、信号好，但弹性差）；稳定增长股利政策（适用于成长或成熟公司）；固定股利支付率政策（股利与盈利密切相关但波动大）；低正常股利加额外股利政策（灵活、兼顾稳定）。</li><li>股利理论：MM股利无关理论（完美资本市场：无交易成本、破产成本、信息成本，信息对称，完全竞争，无不对称税负）认为股利不影响公司价值；一鸟在手理论认为投资者偏好现金股利，但批评认为它混淆了投资决策和股利政策对公司风险的影响；税收差别理论认为低股利可带来税收利益；信号传递理论认为股利包含未来前景信息；…</li><li>顾客效应：不同投资者边际税率不同，偏好不同股利政策，形成顾客效应；税收差异是重要原因；税收差别理论认为不对称税率会使股利政策影响公司价值和股价。</li><li>影响股利政策因素：法律因素包括资本保全、企业积累、净利润、偿债能力约束；还有债务契约因素、公司自身因素（现金流、投资机会、盈利稳定性、资本结构）、股东因素（税负、控制权、避税）、行业因素；筹资能力不是法律因素；现金流会影响股利分配。</li><li>股票回购：动机包括传递股价被低估信号、为股东避税、减少自由现金流量、预防或抵制敌意并购；不包括增加注册资本；方式有公开市场回购、要约回购、协议回购、转换回购，其中转换回购不需要大量现金；回购股份可注销或作为库藏股，但不能长期持有，可用于员工持股或股权激励、转换可转债、维护公司价值和股东权益；库藏股…</li><li>自由现金流：是超过所有净现值为正的项目所需资本的剩余现金；留在公司内部不一定创造价值，应通过现金股利或回购分配给股东；经理不能随意支配；大量自由现金流可能带来代理问题。</li><li>代理问题：股利政策涉及股东与经理、股东与债权人、控股股东与中小股东三类代理问题，不是经理与职工、经理与政府；代理理论主张适当提高现金股利，以降低经理滥用自由现金流、降低代理成本。</li></ul>
+    </div>
+  </section>
+
+  <section id="formulas" class="section-card section-wide">
+    <div class="section-head-row">
+      <h2><span class="sec-num">02</span>公式速查 · 关键等式</h2>
+      <button type="button" class="btn-mask" id="btnMaskToggle">遮盖速查自测</button>
+    </div>
+    <div class="formula-hint">
+      <span class="formula-hint-tag">交互提示</span>
+      <span>本章以概念辨析为主，等式很少；下表列出最容易混淆的几条口径，考选择题常直接对照。</span>
+    </div>
+    <div class="mask-status">已开启遮盖模式：单击模糊单元格揭晓核对。</div>
+    <h3 id="sec-f">6 条易错口径<span class="kp-refs">按考点编号对应导图</span></h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>考点 / 名称</th><th>易错口径</th></tr>
+        </thead>
+        <tbody>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">分配程序</span><br><span style="font-size:12px;color:var(--muted)">7.1.2</span></td>
+            <td class="col-formula"><span class="m">法定公积金按税后利润的10%提取，累计额达到注册资本的50%以上时可不再提取；法定公积金转增资本后，留存的法定公积金不得少于转增前注册资本的25%。 税前利润弥补亏损最长不超过5年，超过5年仍未弥补的亏损用税后利润弥补。 企业股东会或股东大会对利润分配方案作出决议后，董事会须在股东会召开后2个月内完成股利派发。</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">股利支付形式</span><br><span style="font-size:12px;color:var(--muted)">7.2.1</span></td>
+            <td class="col-formula"><span class="m">现金股利会减少企业现金和留存收益，影响资产总额和所有者权益；股票股利不改变所有者权益总额，只改变所有者权益内部结构，会增加股本、减少未分配利润；财产股利以现金以外的资产支付；负债股利以应付票据或应付债券支付。</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">股票股利与资本公积转增</span><br><span style="font-size:12px;color:var(--muted)">7.2.2</span></td>
+            <td class="col-formula"><span class="m">两者都不改变所有者权益总额，也不增加股东财富；股票股利会增加股本和股票数量，可能摊薄每股收益；资本公积转增不涉及利润分配，不属于股利支付。</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">股利支付程序与日期</span><br><span style="font-size:12px;color:var(--muted)">7.2.3</span></td>
+            <td class="col-formula"><span class="m">股利宣告日董事会宣布分配方案；股权登记日登记在册的股东有权领取股利；除息日股票交易价格中不再包含本期股利；股利支付日实际支付股利。 股权登记日收盘时登记在册的股东可享有本期股利，除息日及以后买入一般不享有本期股利。</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">股利政策类型</span><br><span style="font-size:12px;color:var(--muted)">7.3.2</span></td>
+            <td class="col-formula"><span class="m">剩余股利政策优先满足投资资金需求，能降低资本成本，但股利不稳定；固定或稳定增长股利政策有利于稳定股价、增强投资者信心，但股利支付与企业盈利脱节；固定股利支付率使股利随盈利波动，不利于股价稳定；低正常加额外股利兼顾稳定性和灵活性，适用盈利波动较大的企业。 公司为保持股利政策稳定，应在确定股利政策时考虑未来投资需求和筹资能力。</span></td>
+          </tr>
+          <tr class="formula-row" tabindex="0">
+            <td class="col-name"><span class="fname">股利相关理论</span><br><span style="font-size:12px;color:var(--muted)">7.4.2</span></td>
+            <td class="col-formula"><span class="m">“在手之鸟”理论受到批评，因为股东可以通过出售股票获得现金；税差理论需要比较股利税与资本利得税的差异；信号传递理论可解释股利增加通常股价上涨、股利削减通常股价下跌。</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="practice" class="section-card">
+    <h2><span class="sec-num">03</span>高频易错自测</h2>
+    <div class="q-card">
+      <div class="q-head"><span>易错 1</span><span class="badge badge-scene">单选 · Q5</span></div>
+      <p class="q-stem">公司进行股票回购的动机不包括( )。</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：B 增加公司注册资本</div>
+          <div>课程课件所列回购动机包括传递股价低估信号、为股东避税、减少自由现金流量、反敌意并购、优化资本回报（提高EPS）等；增加公司注册资本不属于回购动机，故选B。【修订】原B“提高每股收益”属于课件列明的回购动机，不能作为“不包括”项，已替换选项。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 2</span><span class="badge badge-scene">单选 · Q13</span></div>
+      <p class="q-stem">下列各项中，关于股票股利与资本公积转增资本的共同点，表述正确的是（ ）</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：A 两者都会使公司股本增加</div>
+          <div>股票股利和资本公积转增资本都会使股本增加；资本公积转增不减少未分配利润，两者都不改变资产和负债。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 3</span><span class="badge badge-scene">单选 · Q6</span></div>
+      <p class="q-stem">某公司年初未分配利润为200万元，本年实现净利润500万元，按10%提取法定公积金，按5%提取任意公积金，则本年可供投资者分配的利润为（ ）万元。</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：B 625</div>
+          <div>可供投资者分配利润=年初未分配利润200+净利润500−提取公积75=625万元。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 4</span><span class="badge badge-scene">单选 · Q4</span></div>
+      <p class="q-stem">下列股利政策中，属于一种投资优先的股利政策的是( )。</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：A 剩余股利政策</div>
+          <div>剩余股利政策是投资优先的股利政策：先满足投资所需权益资本，剩余部分才发放股利。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 5</span><span class="badge badge-scene">单选 · Q2</span></div>
+      <p class="q-stem">对“一鸟在手”理论提出批评的主要理由是( )。</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：A 该理论混淆了投资决策和股利政策对公司风险的不同…</div>
+          <div>“一鸟在手”理论混淆了投资决策和股利政策对公司风险的不同影响，是其主要缺陷。</div>
+        </div>
+      </details>
+    </div>
+    <div class="q-card">
+      <div class="q-head"><span>易错 6</span><span class="badge badge-scene">单选 · Q1</span></div>
+      <p class="q-stem">下列各项中，（ ）是确定投资者是否有权领取本次股利的日期。</p>
+      <details class="ans-box">
+        <summary>点击核对答案与解析</summary>
+        <div class="ans-body">
+          <div class="ans-pill">答案：B 股权登记日</div>
+          <div>股权登记日是确定股东是否有权领取本次股利的日期，登记日在册的股东可领取股利。</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <footer class="cf-sig-footer">口径说明：本页题库依据《财务管理第 7 章题库（修订版）》共 71 题（单选 16 / 多选 16 / 判断 32 / 简答 7），考点编号与《财务管理题库必考点知识提纲（第 1-7 章）》一致；答案与解析按原题库整理，未增删。进度只存在本机浏览器（wf_fm_* 键）。</footer>
+</main>
+</div><!-- END tabPanelNotes -->
+
+<!-- === QB-INJECT-PANEL-START === -->
+<section id="tabPanelQB" role="tabpanel" aria-label="全量题库">
+  <div class="qb-container">
+    <div class="qb-header">
+      <h2>第 7 章 · 全量题库（共 71 题）</h2>
+      <div class="qb-subtitle">离线刷题引擎 · 进度自动保存至本地浏览器（按章独立存储）</div>
+    </div>
+    <div class="qb-controls">
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbTypeBar"></div>
+        <div class="qb-mode-toggle" role="group" aria-label="做题模式">
+          <button type="button" class="qb-mode-btn active" id="qbModeQuizBtn">刷题模式</button>
+          <button type="button" class="qb-mode-btn" id="qbModeMemoBtn">背题模式</button>
+        </div>
+      </div>
+      <div class="qb-row">
+        <div class="qb-filter-group" id="qbSpecialBar"></div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="qb-stats-line" id="qbStatsLine">已做 <strong>0 / 115</strong></span>
+          <button type="button" class="qb-ov-btn" id="qbOverviewBtn" aria-haspopup="dialog" aria-expanded="false">刷题总览</button>
+          <button type="button" class="qb-reset-btn" id="qbResetBtn">重置本章进度</button>
+        </div>
+      </div>
+    </div>
+    <div id="qbList"></div>
+  </div>
+  <button type="button" class="qb-ov-fab" id="qbOverviewFab" aria-haspopup="dialog" aria-expanded="false" aria-label="打开刷题总览">
+    <span class="qb-ov-fab-ico" aria-hidden="true">▦</span>
+    <span class="qb-ov-fab-txt"><span class="qb-ov-fab-main">刷题总览</span><span class="qb-ov-fab-sub" id="qbOvFabSub">已做 0 / 71</span></span>
+  </button>
+  <div class="qb-ov-mask" id="qbOverviewMask" hidden>
+    <div class="qb-ov-card" role="dialog" aria-modal="true" aria-labelledby="qbOverviewTitle">
+      <div class="qb-ov-head">
+        <div>
+          <h3 id="qbOverviewTitle">第 7 章 · 刷题总览</h3>
+          <div class="qb-ov-sub" id="qbOverviewSub">共 115 题</div>
+        </div>
+        <button type="button" class="qb-ov-close" id="qbOverviewClose" aria-label="关闭刷题总览">×</button>
+      </div>
+      <div class="qb-ov-stats" id="qbOverviewStats"></div>
+      <div class="qb-ov-bar" aria-hidden="true"><i class="ok" id="qbOvBarOk"></i><i class="bad" id="qbOvBarBad"></i></div>
+      <div class="qb-ov-legend">
+        <span><i class="qb-ov-dot ok"></i>答对</span>
+        <span><i class="qb-ov-dot bad"></i>答错 / 待二刷</span>
+        <span><i class="qb-ov-dot todo"></i>未做</span>
+        <span><i class="qb-ov-dot flag"></i>已标记待二刷</span>
+        <span><i class="qb-ov-dot cur"></i>当前题目</span>
+        <span class="qb-ov-legend-tip">点题号跳到对应题目</span>
+      </div>
+      <div class="qb-ov-body" id="qbOverviewBody"></div>
+    </div>
+  </div>
+</section>
+<!-- === QB-INJECT-PANEL-END === -->
+
+<script>
+(function () {
+  const sec = document.getElementById("formulas");
+  const btn = document.getElementById("btnMaskToggle");
+  if (!btn || !sec) return;
+  btn.addEventListener("click", () => {
+    const on = sec.classList.toggle("mask-on");
+    btn.classList.toggle("active", on);
+    btn.textContent = on ? "退出遮盖模式" : "遮盖速查自测";
+    if (!on) sec.querySelectorAll("td.revealed").forEach(td => td.classList.remove("revealed"));
+  });
+  sec.querySelectorAll(".formula-row").forEach(row => {
+    row.addEventListener("click", (e) => {
+      if (!sec.classList.contains("mask-on")) return;
+      const cell = e.target.closest("td.col-formula, td.col-alt");
+      if (cell) cell.classList.toggle("revealed");
+    });
+  });
+})();
+</script>
+
+<div class="wf-kbd-pop" id="wfKbdPop" data-wf-ux="kbd-help">
+  <div class="wf-kbd-pop-title"><span>题库快捷键</span><button type="button" class="wf-kbd-pop-close" id="wfKbdClose">ESC</button></div>
+  <div class="wf-kbd-row"><span>选择选项（判断 1/A=对，2/B=错）</span><span><kbd>A</kbd>–<kbd>D</kbd> / <kbd>1</kbd>–<kbd>4</kbd></span></div>
+  <div class="wf-kbd-row"><span>展开 / 收起当前题解析</span><span><kbd>Space</kbd></span></div>
+  <div class="wf-kbd-row"><span>提交多选 / 跳至下一题</span><span><kbd>Enter</kbd></span></div>
+  <div class="wf-kbd-row"><span>上一题 / 下一题</span><span><kbd>K</kbd>/<kbd>J</kbd> · <kbd>↑</kbd>/<kbd>↓</kbd></span></div>
+  <div class="wf-kbd-row"><span>开关此帮助</span><span><kbd>?</kbd></span></div>
+</div>
+<script data-wf-ux="kbd">
+(function () {
+  var listEl = document.getElementById("qbList");
+  var popEl = document.getElementById("wfKbdPop");
+  var closeBtn = document.getElementById("wfKbdClose");
+  if (!listEl) return;
+
+  var focusedId = null;
+
+  function getCards() { return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card")); }
+  function applyFocus(scroll) {
+    var cards = getCards();
+    if (!cards.length) return null;
+    var target = focusedId ? cards.find(function (c) { return c.id === focusedId; }) : null;
+    if (!target) { target = cards[0]; focusedId = target.id; }
+    cards.forEach(function (c) { c.classList.toggle("wf-kbd-focus", c === target); });
+    if (scroll) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    return target;
+  }
+  function stepFocus(delta) {
+    var cards = getCards();
+    if (!cards.length) return;
+    var idx = cards.findIndex(function (c) { return c.id === focusedId; });
+    idx = idx === -1 ? 0 : Math.max(0, Math.min(cards.length - 1, idx + delta));
+    focusedId = cards[idx].id;
+    applyFocus(true);
+  }
+
+  listEl.addEventListener("pointerdown", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (!card) return;
+    focusedId = card.id;
+    applyFocus(false);
+  });
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () {
+      if (document.body.classList.contains("mode-qb")) applyFocus(false);
+    }).observe(listEl, { childList: true });
+  }
+  if (closeBtn && popEl) closeBtn.addEventListener("click", function () { popEl.classList.remove("open"); });
+
+  window.addEventListener("keydown", function (e) {
+    if (!document.body.classList.contains("mode-qb")) return;
+    var act = document.activeElement;
+    var tag = act && act.tagName ? act.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (act && act.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape") { if (popEl && popEl.classList.contains("open")) { popEl.classList.remove("open"); e.preventDefault(); } return; }
+    if (e.key === "?") { if (popEl) { e.preventDefault(); popEl.classList.toggle("open"); } return; }
+
+    var card = applyFocus(false);
+    if (!card) return;
+    var k = e.key.toLowerCase();
+    if (k === "j" || e.key === "ArrowDown") { e.preventDefault(); stepFocus(1); return; }
+    if (k === "k" || e.key === "ArrowUp") { e.preventDefault(); stepFocus(-1); return; }
+    if (e.key === " ") {
+      e.preventDefault();
+      var subj = card.querySelector("[data-toggle-subj]");
+      if (subj) subj.click();
+      else { var fb = card.querySelector(".qb-feedback"); if (fb) fb.classList.toggle("show"); }
+      return;
+    }
+    if (e.key === "Enter") {
+      e.preventDefault();
+      var mBtn = card.querySelector("[data-submit-multi]");
+      if (mBtn && card.querySelector(".qb-opt.selected")) mBtn.click();
+      else stepFocus(1);
+      return;
+    }
+    var numMap = { "1": "A", "2": "B", "3": "C", "4": "D" };
+    var letter = numMap[k] || (["a", "b", "c", "d"].indexOf(k) !== -1 ? k.toUpperCase() : null);
+    if (letter) {
+      var opts = Array.prototype.slice.call(card.querySelectorAll(".qb-opt:not(:disabled)"));
+      if (!opts.length) return;
+      var target = opts.length === 2
+        ? (letter === "A" ? opts.find(function (b) { return /对|正确/.test(b.textContent); }) || opts[0] : (letter === "B" ? opts.find(function (b) { return /错|错误/.test(b.textContent); }) || opts[1] : null))
+        : opts.find(function (b) { return b.dataset.opt === letter; }) || null;
+      if (target) { e.preventDefault(); target.click(); }
+    }
+  });
+})();
+</script>
+<script data-wf-pwa="sw">
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("../../../sw.js").catch(function () {}); });
+}
+</script>
+
+<!-- === QB-INJECT-SCRIPT-START === -->
+<script>
+(function () {
+  const QB_CHAPTER = 1;
+  const QB_STORAGE_KEY = "wf_fm_qb_ch7";
+  const QB_REV_TAGS = 0;
+  const QB_DATA = [{"id":1,"type":"单选","stem":"下列各项中，（ ）是确定投资者是否有权领取本次股利的日期。","options":{"A":"宣告日","B":"股权登记日","C":"除息日","D":"股利发放日"},"answer":"B","analysis":"股权登记日是确定股东是否有权领取本次股利的日期，登记日在册的股东可领取股利。","is_revised":false,"kp":{"code":"7.2.3","title":"股利支付程序与日期"},"ch":7},{"id":2,"type":"单选","stem":"对“一鸟在手”理论提出批评的主要理由是( )。","options":{"A":"该理论混淆了投资决策和股利政策对公司风险的不同影响","B":"投资者偏好现金股利不符合实际情况","C":"税收差异不会对股利分配产生影响","D":"投资者实际上更喜欢资本利得收益"},"answer":"A","analysis":"“一鸟在手”理论混淆了投资决策和股利政策对公司风险的不同影响，是其主要缺陷。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":3,"type":"单选","stem":"下列股票回购方式中，不需要支付大量现金的是( )。","options":{"A":"公开市场回购","B":"要约回购","C":"协议回购","D":"转换回购"},"answer":"D","analysis":"转换回购是用债券或优先股换取股东手中的普通股，不需要支付大量现金。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":4,"type":"单选","stem":"下列股利政策中，属于一种投资优先的股利政策的是( )。","options":{"A":"剩余股利政策","B":"固定股利政策","C":"固定股利支付率政策","D":"低正常股利加额外股利政策"},"answer":"A","analysis":"剩余股利政策是投资优先的股利政策：先满足投资所需权益资本，剩余部分才发放股利。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":5,"type":"单选","stem":"公司进行股票回购的动机不包括( )。","options":{"A":"为股东避税","B":"增加公司注册资本","C":"传递股价被低估的信号","D":"减少公司自由现金流量"},"answer":"B","analysis":"课程课件所列回购动机包括传递股价低估信号、为股东避税、减少自由现金流量、反敌意并购、优化资本回报（提高EPS）等；增加公司注册资本不属于回购动机，故选B。【修订】原B“提高每股收益”属于课件列明的回购动机，不能作为“不包括”项，已替换选项。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":6,"type":"单选","stem":"某公司年初未分配利润为200万元，本年实现净利润500万元，按10%提取法定公积金，按5%提取任意公积金，则本年可供投资者分配的利润为（ ）万元。","options":{"A":"500","B":"625","C":"700","D":"425"},"answer":"B","analysis":"可供投资者分配利润=年初未分配利润200+净利润500−提取公积75=625万元。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":7,"type":"单选","stem":"下列关于库藏股的论述中，正确的是( )。","options":{"A":"我国上市公司回购股票不可以作为库藏股","B":"库藏股不能用于实施股权激励计划","C":"公司可以长期持有库藏股","D":"库藏股不能享有与正常的普通股相同的权利"},"answer":"D","analysis":"库藏股不享有普通股的表决权、股利分配权等相同权利。","is_revised":false,"kp":{"code":"7.5.3","title":"库藏股"},"ch":7},{"id":8,"type":"单选","stem":"公司发生年度亏损，用下一年度税前利润不足弥补时，可以在( )年内延续弥补。","options":{"A":"2","B":"3","C":"5","D":"10"},"answer":"C","analysis":"按税法规定，企业年度亏损可在以后连续5年内用税前利润弥补。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":9,"type":"单选","stem":"下列关于股票分割的论述中，正确的是( )。","options":{"A":"股票分割可以增加股东财富","B":"股票分割不会使股票价格下降","C":"股票分割可使股票股数增加，但股票面值不变","D":"股票分割不会影响资产负债表中股东权益各项金额的变化"},"answer":"D","analysis":"股票分割使股数增加、每股面值下降，股东权益总额及各项金额均不变。","is_revised":false,"kp":{"code":"7.5.1","title":"股票分割"},"ch":7},{"id":10,"type":"单选","stem":"某公司年初未分配利润为-80万元，本年实现净利润300万元。公司按规定先弥补以前年度亏损，再按10%提取法定公积金，则本年提取的法定公积金为（ ）万元。","options":{"A":"30","B":"22","C":"20","D":"8"},"answer":"B","analysis":"先弥补亏损80万元，剩余220万元按10%提取法定公积金=22万元。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":11,"type":"单选","stem":"法定公积金累计达到公司注册资本的( )时，可以不再提取。","options":{"A":"10%","B":"25%","C":"30%","D":"50%"},"answer":"D","analysis":"法定公积金累计额达到注册资本50%时，可以不再提取。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":12,"type":"单选","stem":"公司提取的公积金不能用于( )。","options":{"A":"弥补亏损","B":"扩大生产经营","C":"增加注册资本","D":"集体福利支出"},"answer":"D","analysis":"公积金可用于弥补亏损、扩大生产经营、转增股本，不能用于集体福利支出。","is_revised":false,"kp":{"code":"7.1.3","title":"公积金与未分配利润"},"ch":7},{"id":13,"type":"单选","stem":"下列各项中，关于股票股利与资本公积转增资本的共同点，表述正确的是（ ）","options":{"A":"两者都会使公司股本增加","B":"两者都会使公司资产增加","C":"两者都会使股东持股比例上升","D":"两者都会使公司负债减少"},"answer":"A","analysis":"股票股利和资本公积转增资本都会使股本增加；资本公积转增不减少未分配利润，两者都不改变资产和负债。","is_revised":false,"kp":{"code":"7.2.2","title":"股票股利与资本公积转增"},"ch":7},{"id":14,"type":"单选","stem":"企业的法定公积金应当从( )中提取。","options":{"A":"利润总额","B":"税后利润","C":"营业利润","D":"营业收入"},"answer":"B","analysis":"法定公积金从税后利润中提取。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":15,"type":"单选","stem":"下列股利政策中，能够使股利支付水平与公司盈利状况密切相关的是( )。","options":{"A":"固定股利政策","B":"剩余股利政策","C":"固定股利支付率政策","D":"稳定增长股利政策"},"answer":"C","analysis":"固定股利支付率政策下股利=净利润×固定比率，与盈利状况密切相关。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":16,"type":"单选","stem":"股利政策产生顾客效应的重要原因是( )。","options":{"A":"投资者的偏好不同","B":"投资者的风险承受力不同","C":"投资者的边际税率不同","D":"公司的风险水平不同"},"answer":"C","analysis":"投资者边际税率不同，对股利和资本利得的偏好不同，从而形成顾客效应。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":17,"type":"多选","stem":"关于法定公积金和任意公积金，下列说法正确的有（ ）。","options":{"A":"法定公积金按规定的比例提取","B":"任意公积金由公司自行决定是否提取及提取比例","C":"提取公积金会减少可供投资者分配的利润","D":"任意公积金的提取具有法律强制性"},"answer":"ABC","analysis":"法定公积金按规定比例提取，任意公积金由公司自行决定是否提取及比例，提取公积都会减少可供投资者分配利润；任意公积金无法定强制性，D错。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":18,"type":"多选","stem":"股票回购的方式主要有( )。","options":{"A":"公开市场回购","B":"要约回购","C":"协议回购","D":"强制回购","E":"转换回购"},"answer":"ABCE","analysis":"股票回购方式有公开市场回购、要约回购、协议回购和转换回购，没有“强制回购”。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":19,"type":"多选","stem":"公司进行股票回购的动机主要有( )。","options":{"A":"传递股价被低估的信号","B":"为股东避税","C":"减少公司自由现金流量","D":"预防或抵制敌意并购","E":"增加股东财富"},"answer":"ABCD","analysis":"回购动机：传递股价低估信号、为股东避税、减少自由现金流量、预防或抵制敌意并购；回购不会直接增加股东财富，E错。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":20,"type":"多选","stem":"在股份有限公司中，与股利政策有关的代理问题主要有( )。","options":{"A":"股东与经理之间的代理问题","B":"经理与职工之间的代理问题","C":"股东与债权人之间的代理问题","D":"经理与政府之间的代理问题","E":"控股股东与中小股东之间的代理问题"},"answer":"ACE","analysis":"与股利政策有关的代理问题：股东与经理、股东与债权人、控股股东与中小股东之间的代理问题。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":21,"type":"多选","stem":"公司进行股票分割的主要动机有( )。","options":{"A":"通过股票分割降低股票价格","B":"向投资者传递未来业绩增长的信号","C":"为以后发行新股筹资做准备","D":"增加股本总额","E":"为股东增加财富"},"answer":"ABC","analysis":"股票分割动机：降低股票价格、传递业绩增长信号、为发行新股做准备；股票分割不增加股本总额，也不直接增加股东财富。","is_revised":false,"kp":{"code":"7.5.1","title":"股票分割"},"ch":7},{"id":22,"type":"多选","stem":"影响股利政策的因素有( )。","options":{"A":"法律因素","B":"债务契约因素","C":"公司自身因素","D":"股东因素","E":"行业因素"},"answer":"ABCDE","analysis":"影响股利政策的因素包括法律因素、债务契约因素、公司自身因素、股东因素和行业等其他因素。","is_revised":false,"kp":{"code":"7.3.3","title":"影响股利政策的因素"},"ch":7},{"id":23,"type":"多选","stem":"MM理论认为完全资本市场须符合的条件包括( )。","options":{"A":"不存在交易成本和破产成本","B":"没有信息成本，且信息是对称的","C":"证券交易没有政府或其他限制","D":"市场是完全竞争的","E":"没有不对称税负"},"answer":"ABCDE","analysis":"MM完全资本市场假设：无交易成本和破产成本、信息对称无信息成本、无交易限制、完全竞争、无不对称税负等。","is_revised":false,"kp":{"code":"7.4.1","title":"股利无关理论"},"ch":7},{"id":24,"type":"多选","stem":"公司提取的公积金可以用于( )。","options":{"A":"弥补亏损","B":"扩大生产经营","C":"转增公司股本","D":"转增公司资本公积","E":"分配股利"},"answer":"ABC","analysis":"公积金可用于弥补亏损、扩大生产经营、转增股本；不能用于分配股利，也不是转增资本公积。","is_revised":false,"kp":{"code":"7.1.3","title":"公积金与未分配利润"},"ch":7},{"id":25,"type":"多选","stem":"下列关于自由现金流量的论述中，正确的有( )。","options":{"A":"自由现金流量是经理可以随意支配的现金","B":"自由现金流量是公司持有的超过投资所有净现值为正的项目所需资本的剩余现金","C":"自由现金流量留在公司内部不能为公司创造价值","D":"公司留有大量的自由现金流量有利于增加股东未来收益","E":"公司将自由现金流量以现金股利的形式分配给股东更符合股东的利益"},"answer":"BCE","analysis":"自由现金流量是超过所有净现值正项目所需资本的剩余现金，留在公司内部不能创造价值，以现金股利分配给股东更符合股东利益；经理不能随意支配，A错，D错。","is_revised":false,"kp":{"code":"7.3.3","title":"影响股利政策的因素"},"ch":7},{"id":26,"type":"多选","stem":"下列股利理论中，属于股利相关理论的有( )。","options":{"A":"MM股利理论","B":"“一鸟在手”理论","C":"税收差别理论","D":"信号传递理论","E":"代理理论"},"answer":"BCDE","analysis":"股利相关理论包括“一鸟在手”理论、税收差别理论、信号传递理论和代理理论；MM股利理论属于股利无关理论。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":27,"type":"多选","stem":"公司股利政策的内容主要包括( )。","options":{"A":"股利分配的形式","B":"股利支付率的确定","C":"每股股利额的确定","D":"股利分配的时间","E":"股利分配的对象"},"answer":"ABCD","analysis":"股利政策内容包括股利分配形式、股利支付率的确定、每股股利额的确定和股利分配时间。","is_revised":false,"kp":{"code":"7.3.1","title":"含义与内容"},"ch":7},{"id":28,"type":"多选","stem":"影响股利政策的法律因素主要有( )。","options":{"A":"企业积累的约束","B":"企业利润的约束","C":"资本保全的约束","D":"偿债能力的约束","E":"筹资能力的约束"},"answer":"ABCD","analysis":"影响股利政策的法律因素包括企业积累约束、企业利润约束、资本保全约束和偿债能力约束；筹资能力属于公司自身因素。","is_revised":false,"kp":{"code":"7.3.3","title":"影响股利政策的因素"},"ch":7},{"id":29,"type":"多选","stem":"我国股份有限公司可以采取的股利形式包括( )。","options":{"A":"现金股利","B":"股票股利","C":"财产股利","D":"负债股利","E":"资产股利"},"answer":"AB","analysis":"我国股份有限公司可采取的股利形式为现金股利和股票股利；财产股利、负债股利、资产股利一般不允许。","is_revised":false,"kp":{"code":"7.2.1","title":"股利支付形式"},"ch":7},{"id":30,"type":"多选","stem":"公司常用的股利政策类型包括( )。","options":{"A":"剩余股利政策","B":"固定股利政策","C":"稳定增长股利政策","D":"固定股利支付率政策","E":"低正常股利加额外股利政策"},"answer":"ABCDE","analysis":"常用股利政策：剩余股利政策、固定股利政策、稳定增长股利政策、固定股利支付率政策、低正常股利加额外股利政策。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":31,"type":"多选","stem":"股票股利与资本公积转增资本的相同点包括（ ）。","options":{"A":"均不改变股东持股比例","B":"均不改变公司资产总额","C":"均使股本增加","D":"均使未分配利润减少"},"answer":"ABC","analysis":"两者都不改变股东持股比例、不改变资产总额、使股本增加；资本公积转增不减少未分配利润，D错。","is_revised":false,"kp":{"code":"7.2.2","title":"股票股利与资本公积转增"},"ch":7},{"id":32,"type":"多选","stem":"下列关于股票股利说法中，正确的有( )。","options":{"A":"发放股票股利可以增加股东财富","B":"发放股票股利不会改变公司的股东权益总额","C":"发放股票股利会增加公司的股本总额","D":"发放股票股利不会增加公司的现金流出量","E":"发放股票股利后股票价格不会下降"},"answer":"BCD","analysis":"股票股利不改变股东权益总额、增加股本总额、不增加现金流出；不增加股东财富，也不会使股价不降，A、E错。","is_revised":false,"kp":{"code":"7.2.2","title":"股票股利与资本公积转增"},"ch":7},{"id":33,"type":"判断","stem":"公司的法定公积金是按利润总额的10%计提的。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"法定公积金应按税后利润（补亏后）的10%提取，不是按利润总额。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":34,"type":"判断","stem":"投资者只有在除息日之前购买股票，才能领取最近一次股利。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"股利宣告后，只有在股权登记日（除息日之前）登记在册的股东才有权领取股利。","is_revised":false,"kp":{"code":"7.2.3","title":"股利支付程序与日期"},"ch":7},{"id":35,"type":"判断","stem":"根据我国有关法规的规定，上市公司回购股票既可以注销，也可以作为库藏股由公司持有。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"我国上市公司回购的股份可以依法注销，也可以作为库藏股在规定期限内持有，用于员工持股、股权激励或转换可转债等；库藏股不参与利润分配和表决，但不等于一律不得持有。【修订】原答案“错”与课件“注销或库藏持有”的口径冲突，改为“对”。","is_revised":false,"kp":{"code":"7.5.3","title":"库藏股"},"ch":7},{"id":36,"type":"判断","stem":"公司进行股票回购可以预防或抵制敌意并购。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"回购股份可减少流通在外股份、提高收购成本，从而预防或抵制敌意并购。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":37,"type":"判断","stem":"根据信号理论，公司回购股票主要是传递股价被低估的信号。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"信号理论认为管理层回购股票是向市场传递股价被低估的信号。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":38,"type":"判断","stem":"税收差别理论认为，公司实行较低的股利支付率政策可以给股东带来税收利益，有利于增加股东财富。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"税收差别理论认为资本利得税率较低，低股利支付率可带来税收利益、增加股东财富。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":39,"type":"判断","stem":"股份有限公司的股利分配预案应提交股东大会表决。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"股利分配预案由董事会制定，须提交股东大会审议表决通过。","is_revised":false,"kp":{"code":"7.2.3","title":"股利支付程序与日期"},"ch":7},{"id":40,"type":"判断","stem":"固定股利政策可以向投资者传递公司经营状况稳定的信息。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"固定股利政策传递公司经营稳定、对未来收益有信心的信息。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":41,"type":"判断","stem":"公司用公积金转增股本后，所留存的法定公积金不能低于转增前公司注册资本的25%。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"公积金转增股本后，留存的法定公积金不得低于转增前注册资本的25%。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":42,"type":"判断","stem":"公司宣告发放现金股利时，应直接冲减股本。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"宣告发放现金股利应冲减未分配利润、确认应付股利，不是直接冲减股本。","is_revised":false,"kp":{"code":"7.2.1","title":"股利支付形式"},"ch":7},{"id":43,"type":"判断","stem":"信号传递理论认为，股利政策包含了公司经营状况和未来发展前景的信息。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"信号传递理论认为股利水平包含公司经营状况和未来发展前景的信息。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":44,"type":"判断","stem":"公积金可以用于弥补亏损、扩大生产经营或者转增股本。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"公积金可用于弥补亏损、扩大生产经营或转增股本。","is_revised":false,"kp":{"code":"7.1.3","title":"公积金与未分配利润"},"ch":7},{"id":45,"type":"判断","stem":"固定股利支付率政策可能会使各年股利波动较大。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"固定股利支付率下股利随净利润波动，各年股利额波动较大。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":46,"type":"判断","stem":"公司的现金流量会影响股利的分配。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"公司现金流量状况是确定股利政策时必须考虑的因素之一。","is_revised":false,"kp":{"code":"7.3.3","title":"影响股利政策的因素"},"ch":7},{"id":47,"type":"判断","stem":"股份有限公司依法回购的股份可以参与利润分配。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"公司回购并持有的股份不享有表决权，也不参与利润分配。","is_revised":false,"kp":{"code":"7.5.3","title":"库藏股"},"ch":7},{"id":48,"type":"判断","stem":"由于税收差异的存在，股利政策可以产生顾客效应。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"税收差异使不同投资者偏好不同股利政策，公司选择特定政策会吸引相应偏好的投资者，即顾客效应。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":49,"type":"判断","stem":"税收差别理论认为，由于不对称税率的存在，股利政策会影响公司价值和股票价格。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"税收差别理论认为不对称税率使股利政策影响公司价值和股价。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":50,"type":"判断","stem":"公司分派股票股利会增加现金流出量。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"股票股利只把未分配利润转作股本，不涉及现金流出。","is_revised":false,"kp":{"code":"7.2.1","title":"股利支付形式"},"ch":7},{"id":51,"type":"判断","stem":"公司发生年度亏损可以在5年内用税前利润弥补。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"亏损可在以后连续5年内用税前利润弥补。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":52,"type":"判断","stem":"投资者在除息日购入股票无权领取本次股利。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"除息日购入股票不再享有本次股利，股利归原股东。","is_revised":false,"kp":{"code":"7.2.3","title":"股利支付程序与日期"},"ch":7},{"id":53,"type":"判断","stem":"公司采用股票股利进行股利分配，会减少公司的股东权益。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"股票股利在股东权益内部结转，股东权益总额不变。","is_revised":false,"kp":{"code":"7.2.1","title":"股利支付形式"},"ch":7},{"id":54,"type":"判断","stem":"稳定增长股利政策适用于处于成长或成熟阶段的公司。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"稳定增长股利政策适用于经营稳定、处于成长或成熟阶段的公司。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":55,"type":"判断","stem":"股票分割可以增加股东财富。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"股票分割只增加股数、降低每股面值和股价，不增加股东财富。","is_revised":false,"kp":{"code":"7.5.1","title":"股票分割"},"ch":7},{"id":56,"type":"判断","stem":"公司用股票回购的方式来代替发放现金股利，可以为股东带来税收利益。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"股票回购带来资本利得，按资本利得税率纳税，通常低于股利所得税率，可带来税收利益。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":57,"type":"判断","stem":"“一鸟在手”理论认为，相对于资本利得，投资者更偏好现金股利。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"“一鸟在手”理论认为投资者厌恶风险，偏好确定的现金股利胜于不确定的资本利得。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":58,"type":"判断","stem":"采取剩余股利政策，首先要确定企业的最佳资本结构。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"剩余股利政策第一步就是确定最佳资本结构及投资所需权益资本。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":59,"type":"判断","stem":"采取剩余股利政策可以保证公司各年的股利水平比较均衡。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"剩余股利政策下股利随投资机会和盈利波动，各年股利不均衡。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":60,"type":"判断","stem":"公司提取任意公积金是法律强制规定的股利分配程序。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"任意公积金的提取由股东大会/公司自行决定，不具法律强制性。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":61,"type":"判断","stem":"代理理论主张低股利支付率政策，认为提高现金股利不利于降低代理成本。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"代理理论认为提高现金股利可减少经理滥用自由现金流、降低代理成本，主张较高股利支付率，题目说反了。","is_revised":false,"kp":{"code":"7.4.2","title":"股利相关理论"},"ch":7},{"id":62,"type":"判断","stem":"根据股利无关理论，公司未来是否分配股利和如何分配股利都不会影响公司目前的价值。（ ）","options":{"A":"对","B":"错"},"answer":"正确","analysis":"股利无关理论认为在完全资本市场下，股利政策不影响公司价值。","is_revised":false,"kp":{"code":"7.4.1","title":"股利无关理论"},"ch":7},{"id":63,"type":"判断","stem":"采用转换回购方式进行股票回购需要支付大量的现金。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"转换回购以债券等换取股票，不需支付大量现金；需要大量现金的是公开市场回购等。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":64,"type":"判断","stem":"投资者在宣告日以后购买股票就不会得到最近一次股利。（ ）","options":{"A":"对","B":"错"},"answer":"错误","analysis":"宣告日之后、除息日之前购买并登记在册的股东仍可领取本次股利，题目说法错误。","is_revised":false,"kp":{"code":"7.2.3","title":"股利支付程序与日期"},"ch":7},{"id":65,"type":"简答","stem":"简述固定股利支付率政策制定的程序。","options":{},"answer":"先确定股利支付率；预测公司未来盈利和投资需求；按固定支付率计算各年应付股利；结合现金流量和资金状况确定具体分配方案并提交股东大会审议。","analysis":"固定股利支付率政策即股利=净利润×固定比例，程序围绕“定比率—算股利—筹资金—审议”。","is_revised":false,"kp":{"code":"7.3.2","title":"股利政策类型"},"ch":7},{"id":66,"type":"简答","stem":"我国上市公司回购的股份可以用于什么用途？","options":{},"answer":"我国上市公司回购的股份可用于：减少注册资本（注销）；用于员工持股计划或股权激励；用于转换公司发行的可转换为股票的公司债券；为维护公司价值及股东权益所必需。","analysis":"对照现行《公司法》回购股份的四种用途作答。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":67,"type":"简答","stem":"简述公司利润分配的程序。","options":{},"answer":"公司利润分配程序：①弥补以前年度亏损；②提取法定公积金（税后利润的10%，累计达注册资本50%可不再提）；③提取任意公积金（由股东大会决定）；④向股东分配利润。","analysis":"顺序记“补亏→法定公积→任意公积→分配股利”。","is_revised":false,"kp":{"code":"7.1.2","title":"分配程序"},"ch":7},{"id":68,"type":"简答","stem":"股票回购的方式有哪些？","options":{},"answer":"股票回购方式：公开市场回购、要约回购、协议回购、转换回购。","analysis":"按回购价格形成方式和支付手段区分四种。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7},{"id":69,"type":"简答","stem":"什么是股利政策?股利政策主要包括哪些内容?","options":{},"answer":"股利政策是公司对股利分配有关事项所作的政策性安排，主要包括：股利分配形式、股利支付率的确定、每股股利额的确定、股利分配的时间等。","analysis":"股利政策核心回答“分多少、怎么分、何时分”。","is_revised":false,"kp":{"code":"7.3.1","title":"含义与内容"},"ch":7},{"id":70,"type":"简答","stem":"比较分析股票分割与股票股利。","options":{},"answer":"相同点：股票分割与股票股利都不改变股东权益总额和资产总额，不增加现金流出，不改变股东持股比例；都增加股份数量，并使每股收益和每股价格相应下降。不同点：股票分割降低每股面值，不改变股本、资本公积和留存收益等权益项目金额；股票股利不降低每股面值，按面值增加股本、减少未分配利润（留存收益），属于利润分配。股票分割通常只需董事会批准，股票股利需股东大会审议。【修订】原答案误把“股票股利与资本公积转增”当作比较对象，已重写为股票分割与股票股利的比较。","analysis":"按“会计影响、面值变化、是否属于利润分配、决策程序”四点比较。【修订】原解析未直接回应题干。","is_revised":false,"kp":{"code":"7.2.2","title":"股票股利与资本公积转增"},"ch":7},{"id":71,"type":"简答","stem":"公司进行股票回购有哪些主要动机?","options":{},"answer":"股票回购动机：向市场传递股价被低估的信号；为股东避税（资本利得税负较低）；减少公司自由现金流量、降低代理成本；预防或抵制敌意并购；用于股权激励或转换债券等。","analysis":"五条动机：信号、避税、自由现金流、反并购、股权激励。","is_revised":false,"kp":{"code":"7.5.2","title":"股票回购"},"ch":7}];
+
+  const TYPE_ORDER = ["单选", "多选", "判断", "简答", "计算"];
+  const tabNotesBtn = document.getElementById("qbTabNotesBtn");
+  const tabBankBtn = document.getElementById("qbTabBankBtn");
+  const typeBar = document.getElementById("qbTypeBar");
+  const specialBar = document.getElementById("qbSpecialBar");
+  const modeQuizBtn = document.getElementById("qbModeQuizBtn");
+  const modeMemoBtn = document.getElementById("qbModeMemoBtn");
+  const statsLine = document.getElementById("qbStatsLine");
+  const resetBtn = document.getElementById("qbResetBtn");
+  const listEl = document.getElementById("qbList");
+  const overviewBtn = document.getElementById("qbOverviewBtn");
+  const overviewFab = document.getElementById("qbOverviewFab");
+  const ovFabSub = document.getElementById("qbOvFabSub");
+  const overviewMask = document.getElementById("qbOverviewMask");
+  const overviewClose = document.getElementById("qbOverviewClose");
+  const overviewStats = document.getElementById("qbOverviewStats");
+  const overviewSub = document.getElementById("qbOverviewSub");
+  const overviewBody = document.getElementById("qbOverviewBody");
+  const ovBarOk = document.getElementById("qbOvBarOk");
+  const ovBarBad = document.getElementById("qbOvBarBad");
+  let overviewOpen = false;
+  let currentQid = null;
+  let overviewSource = "btn";
+
+  let state = { answers: {}, flagged: {} };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(QB_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          state.answers = parsed.answers && typeof parsed.answers === "object" ? parsed.answers : {};
+          state.flagged = parsed.flagged && typeof parsed.flagged === "object" ? parsed.flagged : {};
+        }
+      }
+    } catch (err) {}
+  }
+
+  function saveState() {
+    try { localStorage.setItem(QB_STORAGE_KEY, JSON.stringify(state)); } catch (err) {}
+  }
+
+  let filterType = "全部";
+  let onlyRevised = false;
+  let onlyFlagged = false;
+  let onlyTodo = false;
+  let studyMode = "quiz";
+  let answeredAtBoot = null;
+  const FILTER_KEY = "wf_fm_qbfilter_ch" + QB_CHAPTER;
+  function saveFilter() {
+    try {
+      localStorage.setItem(FILTER_KEY, JSON.stringify({
+        type: filterType, rev: onlyRevised, flag: onlyFlagged, todo: onlyTodo
+      }));
+    } catch (e) {}
+  }
+  function loadFilter() {
+    try {
+      const raw = localStorage.getItem(FILTER_KEY);
+      if (!raw) return;
+      const o = JSON.parse(raw);
+      if (!o) return;
+      if (typeof o.type === "string") filterType = o.type;
+      onlyRevised = Boolean(o.rev);
+      onlyFlagged = Boolean(o.flag);
+      onlyTodo = Boolean(o.todo);
+    } catch (e) {}
+  }
+  function isTodo(q) {
+    return !(answeredAtBoot && answeredAtBoot.has(String(q.id)));
+  }
+  const multiDraft = {};
+  const subjOpen = {};
+
+  function escHtml(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function fmtText(str) {
+    // 支持 markdown 表格：连续的 '| a | b |' 行渲染为 <table>，分隔行 '|---|---|
+    const raw = String(str == null ? "" : str);
+    const lines = raw.split(/\r?\n/);
+    let out = "", i = 0;
+    const isRow = (l) => /^\s*\|.*\|\s*$/.test(l);
+    // 注意：此处不能用 {2,} 之类的量词 —— 本模板是 f-string，花括号会被 Python 先解析掉
+    const isSep = (l) => /^\s*\|\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|\s*$/.test(l);
+    while (i < lines.length) {
+      if (isRow(lines[i]) && i + 1 < lines.length && isSep(lines[i + 1])) {
+        const parseRow = (l) => l.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
+        const head = parseRow(lines[i]);
+        const rows = [];
+        i += 2;
+        while (i < lines.length && isRow(lines[i]) && !isSep(lines[i])) {
+          rows.push(parseRow(lines[i]));
+          i++;
+        }
+        let t = '<div class="qb-md-table-wrap"><table class="qb-md-table"><thead><tr>';
+        head.forEach(h => t += "<th>" + escHtml(h) + "</th>");
+        t += "</tr></thead><tbody>";
+        rows.forEach(r => {
+          t += "<tr>";
+          for (let c = 0; c < head.length; c++) t += "<td>" + escHtml(r[c] == null ? "" : r[c]) + "</td>";
+          t += "</tr>";
+        });
+        t += "</tbody></table></div>";
+        out += t;
+        continue;
+      }
+      out += escHtml(lines[i]).replace(/\r?\n/g, "<br>");
+      i++;
+    }
+    return out;
+  }
+
+  function getJudgeLetter(q) {
+    const ans = String(q.answer || "").trim();
+    const entries = Object.entries(q.options || {});
+    if (entries.length === 2) {
+      for (const [k, v] of entries) {
+        if (ans === "正确" && (v.includes("对") || v.includes("正确"))) return k;
+        if (ans === "错误" && (v.includes("错") || v.includes("错误"))) return k;
+      }
+    }
+    if (ans === "正确") return "A";
+    if (ans === "错误") return "B";
+    return ans;
+  }
+
+  function judgeCorrect(q, chosen) {
+    if (q.type === "判断") return chosen === getJudgeLetter(q);
+    if (q.type === "多选") {
+      const norm = String(chosen || "").split("").sort().join("");
+      const exp = String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split("").sort().join("");
+      return norm === exp;
+    }
+    return String(chosen || "").toUpperCase() === String(q.answer || "").trim().toUpperCase();
+  }
+
+  function getFiltered() {
+    return QB_DATA.filter(q => {
+      if (filterType !== "全部" && q.type !== filterType) return false;
+      if (onlyRevised && !q.is_revised) return false;
+      if (onlyFlagged && !state.flagged[q.id]) return false;
+      if (onlyTodo && !isTodo(q)) return false;
+      return true;
+    });
+  }
+
+  function updateStats() {
+    const total = QB_DATA.length;
+    const ansKeys = Object.keys(state.answers);
+    let objDone = 0, objOk = 0, allOk = 0, allBad = 0;
+    ansKeys.forEach(k => {
+      const rec = state.answers[k];
+      if (rec && typeof rec.correct === "boolean") {
+        objDone++; if (rec.correct) { objOk++; allOk++; } else { allBad++; }
+      }
+    });
+    const acc = objDone > 0 ? Math.round((objOk / objDone) * 100) + "%" : "—";
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    statsLine.innerHTML = `已做 <strong>${ansKeys.length} / ${total}</strong> · 正确率 <strong>${acc}</strong> · 待二刷 <strong>${flagCnt}</strong>`;
+    if (ovFabSub) ovFabSub.textContent = `已做 ${ansKeys.length} / ${total}` + (objDone ? ` · 对${allOk} 错${allBad}` : "");
+  }
+
+  function renderFilters() {
+    const counts = {};
+    let revQCount = 0;
+    QB_DATA.forEach(q => {
+      counts[q.type] = (counts[q.type] || 0) + 1;
+      if (q.is_revised) revQCount++;
+    });
+    const flagCnt = Object.keys(state.flagged).filter(k => state.flagged[k]).length;
+    const todoCnt = QB_DATA.filter(q => isTodo(q)).length;
+
+    let typeHtml = `<button type="button" class="qb-chip${filterType === "全部" ? " active" : ""}" data-type="全部">全部 (${QB_DATA.length})</button>`;
+    TYPE_ORDER.forEach(t => {
+      const c = counts[t] || 0;
+      if (c > 0) typeHtml += `<button type="button" class="qb-chip${filterType === t ? " active" : ""}" data-type="${t}">${t} (${c})</button>`;
+    });
+    typeBar.innerHTML = typeHtml;
+
+    const revLabel = QB_REV_TAGS > revQCount
+      ? `仅看【修订】 (${revQCount} 题 / ${QB_REV_TAGS} 处)`
+      : `仅看【修订】 (${revQCount})`;
+
+    specialBar.innerHTML =
+      `<button type="button" class="qb-chip chip-rev${onlyRevised ? " active" : ""}" id="qbRevBtn">${revLabel}</button>` +
+      `<button type="button" class="qb-chip chip-accent${onlyFlagged ? " active" : ""}" id="qbFlagBtn">错题 · 待二刷 (${flagCnt})</button>` +
+      `<button type="button" class="qb-chip chip-todo${onlyTodo ? " active" : ""}" id="qbTodoBtn">只看未做 (${todoCnt})</button>`;
+
+    typeBar.querySelectorAll(".qb-chip").forEach(btn => btn.addEventListener("click", () => { filterType = btn.dataset.type; saveFilter(); renderLimit = QB_BATCH; renderAll(); }));
+    document.getElementById("qbRevBtn").addEventListener("click", () => { onlyRevised = !onlyRevised; saveFilter(); renderLimit = QB_BATCH; renderAll(); });
+    document.getElementById("qbFlagBtn").addEventListener("click", () => { onlyFlagged = !onlyFlagged; saveFilter(); renderLimit = QB_BATCH; renderAll(); });
+    document.getElementById("qbTodoBtn").addEventListener("click", () => { onlyTodo = !onlyTodo; saveFilter(); renderLimit = QB_BATCH; renderAll(); });
+    modeQuizBtn.classList.toggle("active", studyMode === "quiz");
+    modeMemoBtn.classList.toggle("active", studyMode === "memo");
+  }
+
+  function renderCard(q) {
+    const rec = state.answers[q.id];
+    const flagged = Boolean(state.flagged[q.id]);
+    const isMemo = studyMode === "memo";
+    const entries = Object.entries(q.options || {});
+    const isObjective = q.type === "单选" || q.type === "多选" || q.type === "判断";
+    const isGraded = Boolean(rec);
+    const showAns = isMemo || (isObjective ? isGraded : Boolean(subjOpen[q.id]));
+
+    let badges = `<span class="qb-qid">Q${q.id}</span><span class="badge badge-scene">${escHtml(q.type)}</span>`;
+    if (q.is_revised) badges += `<span class="badge badge-rev">【修订】</span>`;
+
+    let bodyHtml = "";
+    if (isObjective) {
+      const correctLetters = q.type === "判断"
+        ? new Set([getJudgeLetter(q)])
+        : new Set(String(q.answer || "").replace(/[^A-K]/gi, "").toUpperCase().split(""));
+      const draftSet = multiDraft[q.id] || new Set();
+      const chosenSet = isGraded ? new Set(String(rec.chosen || "").toUpperCase().split("")) : draftSet;
+
+      bodyHtml += `<div class="qb-options">`;
+      entries.forEach(([k, v]) => {
+        let cls = "qb-opt";
+        if (isMemo) { if (correctLetters.has(k)) cls += " correct"; }
+        else if (isGraded) {
+          if (correctLetters.has(k)) cls += " correct";
+          else if (chosenSet.has(k)) cls += " wrong";
+        } else if (q.type === "多选" && draftSet.has(k)) cls += " selected";
+        const dis = isMemo || isGraded ? " disabled" : "";
+        bodyHtml += `<button type="button" class="${cls}" data-qid="${q.id}" data-opt="${escHtml(k)}"${dis}>` +
+          `<span class="qb-opt-key">${escHtml(k)}.</span><span>${fmtText(v)}</span></button>`;
+      });
+      bodyHtml += `</div>`;
+
+      if (!isMemo && q.type === "多选" && !isGraded) {
+        bodyHtml += `<div class="qb-actions"><button type="button" class="qb-btn-primary" data-submit-multi="${q.id}">提交核对</button>` +
+          `<span style="font-size:12px;color:var(--muted,#6c6a64);">多选题需全选准确才算正确</span></div>`;
+      }
+      if (!isMemo && isGraded) {
+        bodyHtml += `<div class="qb-actions"><button type="button" class="qb-btn-sub" data-redo="${q.id}">重做本题</button></div>`;
+      }
+    } else {
+      const ratedOk = rec && rec.correct === true;
+      const ratedBad = rec && rec.correct === false;
+      bodyHtml += `<div class="qb-actions">`;
+      if (!isMemo) bodyHtml += `<button type="button" class="qb-btn-sub" data-toggle-subj="${q.id}">${subjOpen[q.id] ? "收起参考答案与解析" : "显示参考答案与解析"}</button>`;
+      bodyHtml +=
+        `<button type="button" class="qb-btn-sub${ratedOk ? " active-ok" : ""}" data-rate="${q.id}" data-val="ok">已掌握</button>` +
+        `<button type="button" class="qb-btn-sub${ratedBad ? " active-bad" : ""}" data-rate="${q.id}" data-val="bad">待二刷</button></div>`;
+    }
+
+    let fbCls = "qb-feedback" + (showAns ? " show" : "");
+    let verdict = "";
+    if (!isMemo && isObjective && isGraded) {
+      fbCls += rec.correct ? " ok" : " bad";
+      verdict = rec.correct
+        ? `<span class="qb-verdict-ok">回答正确</span>`
+        : `<span class="qb-verdict-bad">回答有误（你选：${escHtml(rec.chosen || "空")}）</span>`;
+    }
+    const ansLabel = q.type === "判断"
+      ? escHtml(q.answer)
+      : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
+
+    const kpLine = q.kp
+      ? `<div class="qb-kp"><span class="qb-kp-code">考点 ${escHtml(q.kp.code)}</span><span class="qb-kp-title">${escHtml(q.kp.title)}</span></div>`
+      : "";
+
+    return `<article class="qb-card" id="qb-card-${q.id}">` +
+      `<div class="qb-card-head"><div class="qb-card-meta">${badges}</div>` +
+      `<button type="button" class="qb-review-btn${flagged ? " flagged" : ""}" data-flag="${q.id}">${flagged ? "已标待二刷" : "标记待二刷"}</button></div>` +
+      `<div class="qb-stem">${fmtText(q.stem)}</div>` +
+      kpLine +
+      bodyHtml +
+      `<div class="${fbCls}"><div class="qb-ans-line">${verdict}参考答案：${ansLabel}</div><div>${fmtText(q.analysis || "暂无解析")}</div></div>` +
+      `</article>`;
+  }
+
+  /* —— 分批渲染（v1.13）：默认只渲染 30 题，按需加载下一批 —— */
+  const QB_BATCH = 30;
+  let renderLimit = QB_BATCH;
+  function ensureCard(qid) {
+    qid = Number(qid);
+    const id = "qb-card-" + qid;
+    const hit = document.getElementById(id);
+    if (hit) return hit;
+    const items = getFiltered();
+    const idx = items.findIndex(q => q.id === qid);
+    if (idx < 0) return null;
+    if (idx >= renderLimit) {
+      renderLimit = Math.ceil((idx + 1) / QB_BATCH) * QB_BATCH;
+      renderAll();
+    }
+    return document.getElementById(id);
+  }
+  window.__qbEnsureCard = ensureCard;
+  window.__qbGrow = function () {
+    const items = getFiltered();
+    if (renderLimit >= items.length) return false;
+    renderLimit += QB_BATCH;
+    renderAll();
+    return true;
+  };
+  window.__qbFilteredFirst = function (prefix) {
+    const items = getFiltered();
+    for (let i = 0; i < items.length; i++) {
+      const code = items[i].kp && items[i].kp.code ? String(items[i].kp.code) : "";
+      if (code.indexOf(prefix + ".") === 0) return items[i].id;
+    }
+    return null;
+  };
+  window.__QB_CODES = QB_DATA.map(q => ({ id: q.id, kp: q.kp && q.kp.code ? String(q.kp.code) : "" }))
+    .filter(x => x.kp);
+
+  function renderList() {
+    const items = getFiltered();
+    if (!items.length) {
+      listEl.innerHTML = `<div class="qb-empty">当前筛选条件下暂无题目。</div>`;
+      return;
+    }
+    const shown = items.slice(0, renderLimit);
+    listEl.innerHTML = shown.map(renderCard).join("") +
+      (items.length > shown.length
+        ? `<div class="qb-more"><button type="button" class="qb-more-btn">加载更多（还剩 ${items.length - shown.length} 题）</button></div>`
+        : "");
+
+    listEl.querySelectorAll(".qb-opt:not(:disabled)").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.qid);
+        const key = btn.dataset.opt;
+        const q = QB_DATA.find(x => x.id === qid);
+        if (!q) return;
+        if (q.type === "多选") {
+          if (!multiDraft[qid]) multiDraft[qid] = new Set();
+          if (multiDraft[qid].has(key)) multiDraft[qid].delete(key);
+          else multiDraft[qid].add(key);
+          btn.classList.toggle("selected");
+        } else {
+          const ok = judgeCorrect(q, key);
+          state.answers[qid] = { chosen: key, correct: ok };
+          if (!ok) state.flagged[qid] = true;
+          saveState();
+          renderAll();
+        }
+      });
+    });
+
+    listEl.querySelectorAll("[data-submit-multi]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const qid = Number(btn.dataset.submitMulti);
+        const q = QB_DATA.find(x => x.id === qid);
+        const set = multiDraft[qid];
+        if (!set || set.size === 0) { alert("请先至少勾选一个选项再提交核对。"); return; }
+        const chosen = Array.from(set).sort().join("");
+        const ok = judgeCorrect(q, chosen);
+        state.answers[qid] = { chosen, correct: ok };
+        if (!ok) state.flagged[qid] = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    listEl.querySelectorAll("[data-redo]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.redo);
+      delete state.answers[qid]; delete multiDraft[qid];
+      saveState(); renderAll();
+    }));
+    listEl.querySelectorAll("[data-toggle-subj]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.toggleSubj);
+      subjOpen[qid] = !subjOpen[qid];
+      renderAll();
+    }));
+    listEl.querySelectorAll("[data-rate]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.rate);
+      const ok = btn.dataset.val === "ok";
+      state.answers[qid] = { chosen: "self", correct: ok };
+      if (ok) delete state.flagged[qid]; else state.flagged[qid] = true;
+      saveState(); renderAll();
+    }));
+    listEl.querySelectorAll("[data-flag]").forEach(btn => btn.addEventListener("click", () => {
+      const qid = Number(btn.dataset.flag);
+      if (state.flagged[qid]) delete state.flagged[qid]; else state.flagged[qid] = true;
+      saveState(); renderAll();
+    }));
+    listEl.querySelectorAll(".qb-more-btn").forEach(btn => btn.addEventListener("click", () => {
+      const before = listEl.querySelectorAll(".qb-card").length;
+      renderLimit += QB_BATCH;
+      renderAll();
+      const after = listEl.querySelectorAll(".qb-card");
+      const el = after[Math.min(before, after.length - 1)];
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96, behavior: "auto" });
+      Array.prototype.forEach.call(after, (card, i) => {
+        if (i < before) return;
+        card.style.setProperty("--qi", i - before);
+        card.classList.add("qb-new");
+        setTimeout(() => card.classList.remove("qb-new"), 800);
+      });
+    }));
+  }
+
+  function detectCurrentQid() {
+    const cards = listEl.querySelectorAll(".qb-card");
+    if (!cards.length) return null;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+    const mid = vh * 0.5;
+    let best = null, bestDist = Infinity;
+    for (let i = 0; i < cards.length; i++) {
+      const r = cards[i].getBoundingClientRect();
+      if (r.top <= mid && r.bottom >= mid) return Number(cards[i].id.replace("qb-card-", ""));
+      const dist = Math.abs((r.top + r.bottom) / 2 - mid);
+      if (dist < bestDist) { bestDist = dist; best = cards[i]; }
+    }
+    return best ? Number(best.id.replace("qb-card-", "")) : null;
+  }
+
+  function buildOverview() {
+    const total = QB_DATA.length;
+    const groups = {};
+    let done = 0, ok = 0, bad = 0, todo = 0, flagCnt = 0;
+    if (currentQid == null) currentQid = detectCurrentQid();
+    TYPE_ORDER.forEach(t => { groups[t] = []; });
+    QB_DATA.forEach(q => {
+      const rec = state.answers[q.id];
+      const hasRec = Boolean(rec && typeof rec.correct === "boolean");
+      let stat = "todo";
+      if (hasRec) { stat = rec.correct ? "ok" : "bad"; done++; if (rec.correct) ok++; else bad++; }
+      else todo++;
+      const flagged = Boolean(state.flagged[q.id]);
+      if (flagged) flagCnt++;
+      const type = groups[q.type] ? q.type : "其他";
+      if (!groups[type]) groups[type] = [];
+      groups[type].push({ q, stat, flagged });
+    });
+    const acc = done > 0 ? Math.round((ok / done) * 100) + "%" : "—";
+    const curQ = currentQid != null ? QB_DATA.find(x => x.id === currentQid) : null;
+    overviewSub.textContent = (curQ ? `当前 Q${curQ.id}（已定位） · ` : "") + `共 ${total} 题 · 正确率 ${acc} · 点击任意题号可跳到对应题目`;
+    overviewStats.innerHTML =
+      `<div class="qb-ov-stat"><strong>${done} / ${total}</strong><span>已做</span></div>` +
+      `<div class="qb-ov-stat is-ok"><strong>${ok}</strong><span>答对</span></div>` +
+      `<div class="qb-ov-stat is-bad"><strong>${bad}</strong><span>答错</span></div>` +
+      `<div class="qb-ov-stat is-todo"><strong>${todo}</strong><span>未做</span></div>` +
+      `<div class="qb-ov-stat"><strong>${acc}</strong><span>正确率</span></div>` +
+      `<div class="qb-ov-stat"><strong>${flagCnt}</strong><span>待二刷</span></div>`;
+    ovBarOk.style.width = total ? (ok / total * 100) + "%" : "0%";
+    ovBarBad.style.width = total ? (bad / total * 100) + "%" : "0%";
+
+    const order = TYPE_ORDER.concat(Object.keys(groups).filter(t => TYPE_ORDER.indexOf(t) === -1));
+    let html = "";
+    order.forEach(t => {
+      const arr = groups[t] || [];
+      if (!arr.length) return;
+      let gOk = 0, gBad = 0, gTodo = 0;
+      const cells = arr.map(item => {
+        if (item.stat === "ok") gOk++; else if (item.stat === "bad") gBad++; else gTodo++;
+        const stateText = item.stat === "ok" ? "答对" : (item.stat === "bad" ? "答错" : "未做");
+        const isCur = currentQid != null && item.q.id === currentQid;
+        const tip = `Q${item.q.id} · ${item.q.type} · ${stateText}${item.flagged ? " · 已标记待二刷" : ""}${isCur ? " · 当前题目" : ""}`;
+        return `<button type="button" class="qb-ov-cell is-${item.stat}${item.flagged ? " has-flag" : ""}${isCur ? " is-current" : ""}" data-ov-qid="${item.q.id}" title="${escHtml(tip)}" aria-label="${escHtml(tip)}">Q${item.q.id}</button>`;
+      }).join("");
+      html += `<section class="qb-ov-group"><div class="qb-ov-group-head"><span class="qb-ov-group-title">${escHtml(t)}</span><span class="qb-ov-group-meta">${arr.length} 题 · 对 ${gOk} · 错 ${gBad} · 未做 ${gTodo}</span></div><div class="qb-ov-grid">${cells}</div></section>`;
+    });
+    overviewBody.innerHTML = html || `<div class="qb-ov-empty">本章暂无题目。</div>`;
+  }
+
+  function scrollOverviewToCurrent() {
+    const cur = overviewBody.querySelector(".qb-ov-cell.is-current");
+    if (!cur) { overviewBody.scrollTop = 0; return; }
+    const cellRect = cur.getBoundingClientRect();
+    const bodyRect = overviewBody.getBoundingClientRect();
+    const delta = (cellRect.top + cellRect.height / 2) - (bodyRect.top + bodyRect.height / 2);
+    overviewBody.scrollTop = Math.max(0, overviewBody.scrollTop + delta);
+  }
+
+  function openOverview(source) {
+    overviewSource = source === "fab" ? "fab" : "btn";
+    currentQid = detectCurrentQid();
+    buildOverview();
+    overviewOpen = true;
+    overviewMask.hidden = false;
+    if (overviewBtn) overviewBtn.setAttribute("aria-expanded", "true");
+    if (overviewFab) overviewFab.setAttribute("aria-expanded", "true");
+    document.body.classList.add("qb-ov-open");
+    scrollOverviewToCurrent();
+    window.requestAnimationFrame(scrollOverviewToCurrent);
+    overviewClose.focus({ preventScroll: true });
+  }
+
+  function closeOverview(restoreFocus) {
+    if (!overviewOpen) return;
+    overviewOpen = false;
+    overviewMask.hidden = true;
+    if (overviewBtn) overviewBtn.setAttribute("aria-expanded", "false");
+    if (overviewFab) overviewFab.setAttribute("aria-expanded", "false");
+    document.body.classList.remove("qb-ov-open");
+    if (restoreFocus) {
+      const target = overviewSource === "fab" ? overviewFab : overviewBtn;
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function jumpFromOverview(qid) {
+    const q = QB_DATA.find(x => x.id === qid);
+    if (!q) return;
+    closeOverview(false);
+    filterType = "全部";
+    onlyRevised = false;
+    onlyFlagged = false;
+    renderAll();
+    if (window.__qbEnsureCard) window.__qbEnsureCard(qid);
+    window.requestAnimationFrame(() => {
+      const card = document.getElementById("qb-card-" + qid);
+      if (!card) return;
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("qb-flash");
+      void card.offsetWidth;
+      card.classList.add("qb-flash");
+    });
+  }
+
+  function renderAll() {
+    updateStats();
+    renderFilters();
+    renderList();
+    if (overviewOpen) buildOverview();
+  }
+
+  if (overviewBtn) overviewBtn.addEventListener("click", () => openOverview("btn"));
+  if (overviewFab) overviewFab.addEventListener("click", () => openOverview("fab"));
+  if (overviewClose) overviewClose.addEventListener("click", () => closeOverview(true));
+  if (overviewMask) overviewMask.addEventListener("click", (e) => { if (e.target === overviewMask) closeOverview(true); });
+  if (overviewBody) overviewBody.addEventListener("click", (e) => {
+    const cell = e.target.closest ? e.target.closest(".qb-ov-cell") : null;
+    if (!cell) return;
+    jumpFromOverview(Number(cell.dataset.ovQid));
+  });
+  document.addEventListener("keydown", (e) => {
+    if (overviewOpen && (e.key === "Escape" || e.key === "Esc")) { e.preventDefault(); closeOverview(true); }
+  });
+
+  modeQuizBtn.addEventListener("click", () => { studyMode = "quiz"; renderAll(); });
+  modeMemoBtn.addEventListener("click", () => { studyMode = "memo"; renderAll(); });
+  resetBtn.addEventListener("click", () => {
+    if (confirm(`确定要清空第 ${QB_CHAPTER} 章的全部做题记录与待二刷标记吗？`)) {
+      state = { answers: {}, flagged: {} };
+      Object.keys(multiDraft).forEach(k => delete multiDraft[k]);
+      Object.keys(subjOpen).forEach(k => delete subjOpen[k]);
+      saveState(); renderAll();
+    }
+  });
+
+  function setActiveTab(tab) {
+    const isQB = tab === "qb";
+    document.body.classList.toggle("mode-qb", isQB);
+    tabNotesBtn.classList.toggle("active", !isQB);
+    tabBankBtn.classList.toggle("active", isQB);
+    tabNotesBtn.setAttribute("aria-selected", String(!isQB));
+    tabBankBtn.setAttribute("aria-selected", String(isQB));
+    window.scrollTo({ top: 0, behavior: "auto" });
+    if (isQB) renderAll();
+  }
+  tabNotesBtn.addEventListener("click", () => setActiveTab("notes"));
+  tabBankBtn.addEventListener("click", () => setActiveTab("qb"));
+
+  loadState(); loadFilter(); answeredAtBoot = new Set(Object.keys(state.answers)); updateStats(); renderFilters();
+})();
+</script>
+<!-- === QB-INJECT-SCRIPT-END === -->
+
+<!-- HAT-FIX-START -->
+<style>
+/* 组合符号可视替代：β̂ / σ̂² / R̄² / X̄ 等（不依赖字体是否含组合字形） */
+.mh { position: relative; display: inline-block; line-height: 1; white-space: nowrap; }
+.mh::after { position: absolute; left: 50%; pointer-events: none; background: currentColor; transform: translateX(-50%); }
+.mh.hat::after { content: ""; top: -0.18em; width: 0.46em; height: 0.26em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 6 L6 1 L11 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 7'%3E%3Cpath d='M1 6 L6 1 L11 6' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+.mh.bar::after { content: ""; top: -0.06em; width: 0.62em; height: 1.4px; }
+.mh.tilde::after { content: ""; top: -0.22em; width: 0.44em; height: 0.20em;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 5'%3E%3Cpath d='M1 3.4 C2.6 1 4.2 1 6 2.6 C7.8 4.2 9.4 4.2 11 1.8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 5'%3E%3Cpath d='M1 3.4 C2.6 1 4.2 1 6 2.6 C7.8 4.2 9.4 4.2 11 1.8' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+</style>
+<script>
+(function () {
+  var MAP = { "\u0302": "hat", "\u0303": "tilde", "\u0304": "bar" };
+  function fixText(node) {
+    var t = node.nodeValue;
+    if (!t || !/[\u0302\u0303\u0304]/.test(t)) return;
+    var frag = document.createDocumentFragment(), last = 0, changed = false;
+    var re = /([^\s\u0300-\u036f])([\u0302\u0303\u0304])/g, m;
+    while ((m = re.exec(t))) {
+      changed = true;
+      if (m.index > last) frag.appendChild(document.createTextNode(t.slice(last, m.index)));
+      var sp = document.createElement("span");
+      sp.className = "mh " + MAP[m[2]];
+      sp.textContent = m[1];
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (!changed) return;
+    if (last < t.length) frag.appendChild(document.createTextNode(t.slice(last)));
+    node.parentNode.replaceChild(frag, node);
+  }
+  function walk(root) {
+    if (!root) return;
+    if (root.nodeType === 3) { fixText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (root.classList && root.classList.contains("mh")) return;
+    var tag = root.tagName;
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") return;
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false), list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    for (var i = 0; i < list.length; i++) fixText(list[i]);
+  }
+  function boot() {
+    walk(document.body);
+    new MutationObserver(function (ms) {
+      for (var i = 0; i < ms.length; i++) {
+        var added = ms[i].addedNodes;
+        for (var j = 0; j < added.length; j++) walk(added[j]);
+      }
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- HAT-FIX-END -->
+
+<!-- UX2-START -->
+<style>
+.wf-resume{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;padding:9px 13px;
+  background:#fdf6ec;border:1px solid #eadfce;border-radius:8px;font-size:12.8px;color:#6c6a64;line-height:1.5}
+.wf-resume b{color:#141413;font-weight:600}
+.wf-resume .wf-resume-go{margin-left:auto;border:1px solid #cc785c;background:#cc785c;color:#fff;
+  border-radius:6px;padding:4px 12px;font-size:12.5px;cursor:pointer}
+.wf-resume .wf-resume-x{border:none;background:none;color:#9a968c;font-size:15px;line-height:1;cursor:pointer;padding:2px 4px}
+.wf-resume[hidden]{display:none}
+.wf-note-link{margin-left:auto;font-size:11.5px;color:#a8532f;text-decoration:none;white-space:nowrap;
+  border:1px solid #e2cfc2;border-radius:999px;padding:1px 9px;line-height:1.6}
+.wf-note-link:hover,.wf-note-link:active{background:#f7ece5}
+.wf-flash-h{background:#fff3c4 !important;transition:background .45s ease}
+.ux-flag{margin-left:2px}
+.wf-next{margin:26px 0 8px;padding:16px 14px;border:1px dashed #ddd3c6;border-radius:10px;
+  text-align:center;font-size:13px;color:#6c6a64;line-height:1.9}
+.wf-next-all{border-color:#9ec3a5;background:#f2f8f3}
+.wf-next-done b{color:#141413;font-weight:600}
+.wf-next-btn{display:inline-block;margin:0 6px;padding:5px 14px;border:1px solid #cc785c;background:#cc785c;
+  color:#fff;border-radius:999px;text-decoration:none;font-size:12.8px;white-space:nowrap}
+.wf-next-home{display:inline-block;margin-left:6px;color:#8e8b82;text-decoration:none;font-size:12px}
+</style>
+<script data-wf-ux="batch3">
+(function () {
+  var list = document.getElementById("qbList");
+  if (!list) return;
+  var m = location.pathname.match(/ch(\d{2}|app)\.html/);
+  var CH = m ? m[1] : "00";
+  var POS_KEY = "wf_fm_lastpos_ch" + CH;
+  var DISMISS_KEY = "wf_resume_hide_ch" + CH;
+  var notesBtn = document.getElementById("qbTabNotesBtn");
+
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function cards() { return Array.prototype.slice.call(list.querySelectorAll(".qb-card")); }
+
+  /* ---------- 看笔记：考点号 → 笔记小节 ---------- */
+  var SECTIONS = null;
+  function cmpCode(a, b) {
+    var x = a.split("."), y = b.split(".");
+    for (var i = 0; i < 3; i++) {
+      var d = (Number(x[i]) || 0) - (Number(y[i]) || 0);
+      if (d) return d;
+    }
+    return 0;
+  }
+  function sectionMap() {
+    if (SECTIONS) return SECTIONS;
+    SECTIONS = [];
+    var hs = document.querySelectorAll('#tabPanelNotes h3[id^="sec-"]');
+    Array.prototype.forEach.call(hs, function (h) {
+      var ref = h.querySelector(".kp-refs");
+      var txt = ref ? ref.textContent : h.textContent;
+      var codes = txt.match(/\d+\.\d+\.\d+/g) || [];
+      if (!codes.length) return;
+      SECTIONS.push({ id: h.id, from: codes[0], to: codes[codes.length - 1] });
+    });
+    return SECTIONS;
+  }
+  function secFor(code) {
+    var arr = sectionMap(), i;
+    for (i = 0; i < arr.length; i++) {
+      if (cmpCode(code, arr[i].from) >= 0 && cmpCode(code, arr[i].to) <= 0) return arr[i].id;
+    }
+    var pre = code.split(".").slice(0, 2).join(".") + ".";
+    for (i = 0; i < arr.length; i++) {
+      if (arr[i].from.indexOf(pre) === 0) return arr[i].id;
+    }
+    return null;
+  }
+  function gotoNotes(sid) {
+    if (notesBtn) notesBtn.click();
+    setTimeout(function () {
+      var el = document.getElementById(sid);
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.classList.add("wf-flash-h");
+      setTimeout(function () { el.classList.remove("wf-flash-h"); }, 1600);
+    }, 90);
+  }
+  function decorate() {
+    cards().forEach(function (c) {
+      if (c.querySelector(".wf-note-link")) return;
+      var kp = c.querySelector(".qb-kp");
+      var codeEl = c.querySelector(".qb-kp-code");
+      if (!kp || !codeEl) return;
+      var hit = (codeEl.textContent || "").match(/\d+\.\d+\.\d+/);
+      if (!hit) return;
+      var sid = secFor(hit[0]);
+      if (!sid) return;
+      var a = document.createElement("a");
+      a.className = "wf-note-link";
+      a.href = "#" + sid;
+      a.textContent = "看笔记";
+      a.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        gotoNotes(sid);
+      });
+      kp.appendChild(a);
+    });
+  }
+
+  /* ---------- 断点续做 ---------- */
+  function activeCard() {
+    var cs = cards();
+    if (!cs.length) return null;
+    var mid = window.innerHeight / 2, best = null, bestD = Infinity;
+    cs.forEach(function (c) {
+      var r = c.getBoundingClientRect();
+      var d = Math.abs(r.top + r.height / 2 - mid);
+      if (d < bestD) { bestD = d; best = c; }
+    });
+    return best;
+  }
+  function savePos(qid) {
+    if (!qid) return;
+    lsSet(POS_KEY, String(qid));
+    try { localStorage.setItem("wf_fm_resume_v1", JSON.stringify({ ch: CH, q: Number(qid), t: Date.now() })); } catch (e) {}
+  }
+  function buildResume() {
+    var saved = lsGet(POS_KEY);
+    if (!saved) return;
+    if (ssGet(DISMISS_KEY) === saved) return;
+    if (document.querySelector(".wf-resume")) return;
+    var card = window.__qbEnsureCard ? window.__qbEnsureCard(saved) : document.getElementById("qb-card-" + saved);
+    var wrap = document.createElement("div");
+    wrap.className = "wf-resume";
+    wrap.innerHTML = "上次停在 第 <b>" + saved + "</b> 题" +
+      '<button type="button" class="wf-resume-go">继续 →</button>' +
+      '<button type="button" class="wf-resume-x" aria-label="忽略">×</button>';
+    var anchor = document.getElementById("qbList");
+    if (!anchor || !anchor.parentNode) return;
+    anchor.parentNode.insertBefore(wrap, anchor);
+    wrap.querySelector(".wf-resume-go").addEventListener("click", function () {
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("wf-flash-h");
+        setTimeout(function () { card.classList.remove("wf-flash-h"); }, 1600);
+      } else {
+        location.href = location.pathname + "?q=" + encodeURIComponent(saved);
+      }
+    });
+    wrap.querySelector(".wf-resume-x").addEventListener("click", function () {
+      wrap.hidden = true;
+      ssSet(DISMISS_KEY, saved);
+    });
+  }
+
+  /* ---------- 给已有手机底栏（单题模式 ux-bar）补「标记」 ---------- */
+  function addFlagBtn() {
+    var bar = document.querySelector(".ux-bar");
+    if (!bar || bar.querySelector(".ux-flag")) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "ux-flag";
+    b.textContent = "标记";
+    b.addEventListener("click", function () {
+      var cur = activeCard();
+      if (!cur) return;
+      var flagBtn = cur.querySelector("[data-flag]");
+      if (flagBtn) {
+        flagBtn.click();
+        var id = cur.id.replace("qb-card-", "");
+        var flagged = flagBtn.classList.contains("flagged");
+        b.textContent = "标记";
+      }
+    });
+    var close = bar.querySelector(".ux-bar-close");
+    if (close) bar.insertBefore(b, close);
+    else bar.appendChild(b);
+  }
+
+  /* ---------- 跨章接续：列表末尾的「下一章」 ---------- */
+  var NEXT = {
+    "01": ["ch02.html", "第 2 章 · 货币时间价值"],
+    "02": ["ch03.html", "第 3 章 · 长期筹资方式"],
+    "03": ["ch04.html", "第 4 章 · 资本结构决策"],
+    "04": ["ch05.html", "第 5 章 · 投资决策"],
+    "05": ["ch06.html", "第 6 章 · 营运资本管理"],
+    "06": ["ch07.html", "第 7 章 · 利润分配"],
+    "07": ["index.html", "返回章节列表"]
+  };
+  function totalQuestions() {
+    var h = document.querySelector(".qb-header h2");
+    if (!h) return null;
+    var m = (h.textContent || "").match(/共\s*(\d+)\s*题/);
+    return m ? Number(m[1]) : null;
+  }
+  function doneCount() {
+    var k = "wf_fm_qb_ch" + (isNaN(Number(CH)) ? CH : Number(CH));
+    try {
+      var st = JSON.parse(localStorage.getItem(k) || "{}");
+      return st && st.answers ? Object.keys(st.answers).length : 0;
+    } catch (e) { return 0; }
+  }
+  function updateNext() {
+    var wrap = document.querySelector(".wf-next");
+    if (!wrap) return;
+    var total = totalQuestions(), done = doneCount();
+    var b = wrap.querySelector(".wf-next-done b");
+    if (b) b.textContent = done + (total ? " / " + total : "");
+    wrap.classList.toggle("wf-next-all", Boolean(total && done >= total));
+  }
+  function buildNext() {
+    if (document.querySelector(".wf-next")) return;
+    var anchor = document.getElementById("qbList");
+    if (!anchor || !anchor.parentNode) return;
+    var nxt = NEXT[CH];
+    var wrap = document.createElement("div");
+    wrap.className = "wf-next";
+    wrap.innerHTML = '<div class="wf-next-done">本章已做 <b>—</b></div>' +
+      (nxt
+        ? '<a class="wf-next-btn" href="' + nxt[0] + '">刷完接着做 ' + nxt[1] + ' ›</a>'
+        : '<a class="wf-next-btn" href="../index.html">八章全部结束，回目录 ›</a>') +
+      '<a class="wf-next-home" href="../index.html">目录</a>';
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+    updateNext();
+  }
+
+  list.addEventListener("pointerdown", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (card) savePos(card.id.replace("qb-card-", ""));
+  }, true);
+  list.addEventListener("click", function (e) {
+    var card = e.target.closest(".qb-card");
+    if (card) savePos(card.id.replace("qb-card-", ""));
+    setTimeout(updateNext, 80);
+  }, true);
+
+  if (typeof MutationObserver === "function") {
+    new MutationObserver(function () { decorate(); updateNext(); })
+      .observe(list, { childList: true });
+  }
+
+  function boot() { decorate(); buildResume(); buildNext(); updateNext(); }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(boot, 60); });
+  } else {
+    setTimeout(boot, 60);
+  }
+  setTimeout(function () { boot(); addFlagBtn(); }, 900);
+  var tries = 0;
+  var timer = setInterval(function () {
+    tries++;
+    addFlagBtn();
+    if (tries > 12) clearInterval(timer);
+  }, 500);
+})();
+</script>
+<!-- UX2-END -->
+
+<!-- UX1-START -->
+<script src="../assets/search-index.js" defer></script>
+<script src="../assets/site-search.js?v=1.16" defer></script>
+<style>
+/* ===== 3. 备份提醒 ===== */
+.ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
+  border: 1px solid rgba(169,88,62,.28); background: rgba(204,120,92,.08); color: #5c3a2c;
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.6; }
+.ux-tip b { color: #a9583e; }
+.ux-tip button { border: 1px solid rgba(169,88,62,.4); background: #fff; color: #a9583e;
+  border-radius: 6px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
+.ux-tip .ux-tip-x { margin-left: auto; border: none; background: transparent; color: #8a7b70;
+  min-width: 34px; min-height: 34px; font-size: 17px; line-height: 1; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* ===== 4. 单题模式（手机友好） ===== */
+body.ux-focus { padding-bottom: 84px; }
+body.ux-focus #qbList .qb-card { min-height: 46vh; scroll-margin-top: 92px; padding-top: 16px; }
+.ux-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100; display: none;
+  align-items: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(250,249,245,.96); border-top: 1px solid #e6dfd8;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+body.ux-focus.mode-qb .ux-bar { display: flex; }
+.ux-bar button { flex: 0 0 auto; border: 1px solid #dcd4c8; background: #fff; color: #141413;
+  border-radius: 8px; padding: 9px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.ux-bar button:disabled { opacity: .38; cursor: default; }
+.ux-bar .ux-count { flex: 1 1 auto; text-align: center; font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px; color: #6c6a64; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ux-bar .ux-ans { border-color: #cc785c; color: #a9583e; font-weight: 600; }
+.ux-toggle { border: 1px solid #dcd4c8; background: #fff; color: #6c6a64; border-radius: 6px;
+  padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
+.ux-toggle.on { background: #141413; border-color: #141413; color: #FAF9F5; }
+.ux-bar-close { border: none !important; background: transparent !important; color: #8a7b70 !important; padding: 6px !important; }
+</style>
+<script>
+(function () {
+  var hasQB = !!document.getElementById("qbList");
+  var KEY_FOCUS = "wf_fm_focus_v1";
+  var KEY_BACKUP = "wf_fm_backup_ts";
+  var REVISIT_MS = 180000;   // 回到页面时检查新版本的最小间隔（3 分钟）
+
+  /* ---------- 3. 备份提醒 ---------- */
+  function progressCount() {
+    var n = 0;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!/^wf_fm_qb_ch\d+$/.test(k)) continue;
+      try {
+        var o = JSON.parse(localStorage.getItem(k) || "{}");
+        n += Object.keys(o.answers || {}).length;
+      } catch (e) {}
+    }
+    return n;
+  }
+  function mountBackup() {
+    var exportBtn = null;
+    var btns = document.querySelectorAll("button, a");
+    for (var i = 0; i < btns.length; i++) {
+      if (/导出\s*\/?\s*导入/.test(btns[i].textContent)) { exportBtn = btns[i]; break; }
+    }
+    if (!exportBtn) return;
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("button, a") : null;
+      if (el && /导出/.test(el.textContent)) {
+        localStorage.setItem(KEY_BACKUP, String(Date.now()));
+        localStorage.removeItem("ux_tip_muted");   // 导出过就解除静默，下次超期再提醒
+      }
+    }, true);
+
+    var done = progressCount();
+    if (!done) return;
+    var ts = Number(localStorage.getItem(KEY_BACKUP) || 0);
+    var days = ts ? Math.floor((Date.now() - ts) / 86400000) : null;
+    if (ts && days < 7) return;
+    if (localStorage.getItem("ux_tip_muted") === "1") return;   // 用户点过「×」：一直静默，直到下次导出
+
+    var host = document.querySelector("main") || document.body;
+    var tip = document.createElement("div");
+    tip.className = "ux-tip";
+    tip.innerHTML = "<span>" + (days === null ? "还没有备份过刷题进度" : "已 " + days + " 天没有备份刷题进度") +
+      "（本机共 <b>" + done + "</b> 题记录，仅存在浏览器里）。建议导出一份 JSON 存到网盘或聊天记录。</span>" +
+      '<button type="button" class="ux-export">立即导出备份</button>' +
+      '<button type="button" class="ux-tip-x" aria-label="关闭">×</button>';
+    host.insertBefore(tip, host.firstChild);
+    var hdr = document.querySelector("header");
+    if (hdr && getComputedStyle(hdr).position === "fixed") {
+      tip.style.marginTop = (hdr.offsetHeight + 14) + "px";
+    }
+    tip.querySelector(".ux-export").addEventListener("click", function () {
+      localStorage.setItem(KEY_BACKUP, String(Date.now()));
+      localStorage.removeItem("ux_tip_muted");
+      exportBtn.click();
+      tip.remove();
+    });
+    tip.querySelector(".ux-tip-x").addEventListener("click", function (e) {
+      e.preventDefault();
+      localStorage.setItem("ux_tip_muted", "1");   // 一直静默，除非之后又导出过一次
+      tip.remove();
+    });
+  }
+
+  /* ---------- 4. 单题模式 ---------- */
+  function mountFocus() {
+    if (!hasQB) return;
+    var listEl = document.getElementById("qbList");
+    var saved = localStorage.getItem(KEY_FOCUS);
+    var isMobile = window.matchMedia("(max-width: 720px)").matches;
+    var on = saved === "1" ? true : (saved === "0" ? false : isMobile);
+
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "ux-toggle";
+    toggle.textContent = "单题模式";
+    var anchor = document.getElementById("qbOverviewBtn");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(toggle, anchor.nextSibling);
+
+    var bar = document.createElement("div");
+    bar.className = "ux-bar";
+    bar.innerHTML = '<button type="button" class="ux-prev">← 上一题</button>' +
+      '<span class="ux-count">—</span>' +
+      '<button type="button" class="ux-ans">看答案</button>' +
+      '<button type="button" class="ux-next">下一题 →</button>' +
+      '<button type="button" class="ux-bar-close" aria-label="退出单题模式">×</button>';
+    document.body.appendChild(bar);
+    var countEl = bar.querySelector(".ux-count");
+    var prevBtn = bar.querySelector(".ux-prev");
+    var nextBtn = bar.querySelector(".ux-next");
+    var ansBtn = bar.querySelector(".ux-ans");
+
+    function cards() { return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card")); }
+    function headOffset() {
+      var tab = document.querySelector(".qb-topbar-tabs");
+      var r = tab ? tab.getBoundingClientRect() : { bottom: 0 };
+      return Math.max(0, r.bottom + 6);
+    }
+    function currentIndex() {
+      var arr = cards(), best = 0, bestD = Infinity, off = headOffset();
+      for (var i = 0; i < arr.length; i++) {
+        var t = arr[i].getBoundingClientRect().top - off;
+        var d = t <= 4 ? Math.abs(t) : t * 1.6;
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      return best;
+    }
+    function sync() {
+      var arr = cards();
+      if (!arr.length) { countEl.textContent = "—"; prevBtn.disabled = nextBtn.disabled = true; return; }
+      var i = currentIndex();
+      countEl.textContent = "第 " + (i + 1) + " / " + arr.length + " 题";
+      prevBtn.disabled = i === 0;
+      nextBtn.disabled = i === arr.length - 1;
+    }
+    function go(step) {
+      var arr = cards();
+      var i = currentIndex() + step;
+      if (i >= arr.length && window.__qbGrow && window.__qbGrow()) { setTimeout(function () { go(step); }, 60); return; }
+      if (i < 0 || i >= arr.length) return;
+      arr[i].scrollIntoView({ block: "start", behavior: "smooth" });
+      setTimeout(sync, 320);
+    }
+    prevBtn.addEventListener("click", function () { go(-1); });
+    nextBtn.addEventListener("click", function () { go(1); });
+    ansBtn.addEventListener("click", function () {
+      var arr = cards(); if (!arr.length) return;
+      var card = arr[currentIndex()];
+      var subj = card.querySelector("[data-toggle-subj]");
+      if (subj) { subj.click(); return; }
+      var fb = card.querySelector(".qb-feedback");
+      if (!fb) return;
+      fb.classList.add("show");
+      fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    bar.querySelector(".ux-bar-close").addEventListener("click", function () { setOn(false, true); });
+
+    function setOn(v, persist) {
+      on = v;
+      if (persist) localStorage.setItem(KEY_FOCUS, v ? "1" : "0");
+      document.body.classList.toggle("ux-focus", v);
+      toggle.classList.toggle("on", v);
+      if (v) sync();
+    }
+    toggle.addEventListener("click", function () { setOn(!on, true); });
+    setOn(on, false);
+
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (!on || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; if (document.body.classList.contains("mode-qb")) sync(); });
+    }, { passive: true });
+    if (window.MutationObserver) new MutationObserver(function () { if (on) sync(); }).observe(listEl, { childList: true });
+  }
+
+  // 深链：章节页支持 ?q=<题号>（学习看板的「去刷」用），自动切到题库并定位该题
+  function mountDeepLink() {
+    if (location.pathname.indexOf("/chapters/") === -1) return;
+    var m = /[?&]q=(\d+)/.exec(location.search);
+    if (!m) return;
+    var qid = m[1], tries = 0;
+    function go() {
+      var bankBtn = document.getElementById("qbTabBankBtn");
+      if (!bankBtn) return;
+      var card = window.__qbEnsureCard ? window.__qbEnsureCard(qid) : document.getElementById("qb-card-" + qid);
+      if (!card || card.offsetParent === null) {
+        if (!bankBtn.classList.contains("active")) bankBtn.click();
+        if (++tries < 20) setTimeout(go, 80);
+        return;
+      }
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("mm-flash");
+      void card.offsetWidth;
+      card.classList.add("mm-flash");
+    }
+    setTimeout(go, 150);
+  }
+
+  function boot() {
+    mountBackup();
+    mountFocus();
+    mountDeepLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- UX1-END -->
+<!-- UX3-START -->
+<style>
+.qb-jump{display:none;gap:7px;overflow-x:auto;padding:2px 2px 9px;margin:0 0 2px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+body.mode-qb .qb-jump{display:flex}
+.qb-jump::-webkit-scrollbar{display:none}
+.qb-jump-chip{flex:0 0 auto;border:1px solid #ddd3c6;background:#fbf9f4;color:#6c6a64;border-radius:999px;
+  padding:5px 11px;font-size:12.3px;line-height:1.45;cursor:pointer;white-space:nowrap;font-family:inherit;
+  transition:background .15s,border-color .15s,color .15s}
+.qb-jump-chip b{color:#141413;font-weight:600;margin-right:4px}
+.qb-jump-chip:hover{border-color:#cc785c;color:#a8532f}
+.qb-jump-chip.active{background:#cc785c;border-color:#cc785c;color:#fff}
+.qb-jump-chip.active b{color:#fff}
+.qb-more{display:flex;justify-content:center;padding:16px 0 26px}
+.qb-more-btn{border:1px dashed #cbb8a6;background:#fdf6ec;color:#a8532f;border-radius:999px;
+  padding:9px 22px;font-size:13px;cursor:pointer;font-family:inherit;line-height:1.5}
+.qb-more-btn:hover{background:#f7ece5}
+</style>
+<script data-wf-ux="kp-jump">
+(function () {
+  var codes = window.__QB_CODES || [];
+  var typeBar = document.getElementById("qbTypeBar");
+  if (!codes.length || !typeBar) return;
+  var holder = document.createElement("div");
+  holder.className = "qb-jump";
+  holder.id = "qbJumpBar";
+  holder.setAttribute("aria-label", "考点模块快跳");
+
+  var order = [], seen = {};
+  codes.forEach(function (x) {
+    var pre = x.kp.split(".").slice(0, 2).join(".");
+    if (!seen[pre]) { seen[pre] = 1; order.push(pre); }
+  });
+  order.sort(function (a, b) {
+    var A = a.split(".").map(Number), B = b.split(".").map(Number);
+    return (A[0] - B[0]) || (A[1] - B[1]);
+  });
+
+  var names = {};
+  function takeName(raw) {
+    var s = (raw || "").replace(/\s+/g, " ").trim();
+    var m = s.match(/^(\d+\.\d+)\s*(.*)$/);
+    if (!m) return;
+    var code2 = m[1];
+    var title = (m[2] || "").split(/考点/)[0].split(/[：:（(]/)[0].trim();
+    if (title.length > 14) title = title.split("、")[0].trim();
+    if (title.length > 14) title = title.slice(0, 14);
+    if (title) names[code2] = title;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('#tabPanelNotes h3[id^="sec-"]'), function (h) { takeName(h.textContent); });
+
+  function jump(pre, chip) {
+    var qid = window.__qbFilteredFirst ? window.__qbFilteredFirst(pre) : null;
+    if (!qid) { flash(chip); return; }
+    var el = window.__qbEnsureCard ? window.__qbEnsureCard(qid) : document.getElementById("qb-card-" + qid);
+    if (!el) { flash(chip); return; }
+    Array.prototype.forEach.call(holder.children, function (c) { c.classList.remove("active"); });
+    chip.classList.add("active");
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("mm-flash");
+    void el.offsetWidth;
+    el.classList.add("mm-flash");
+  }
+  function flash(chip) {
+    chip.classList.add("active");
+    setTimeout(function () { chip.classList.remove("active"); }, 900);
+  }
+
+  order.forEach(function (pre) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "qb-jump-chip";
+    b.dataset.kp = pre;
+    b.innerHTML = "<b>" + pre + "</b>" + (names[pre] || "");
+    b.addEventListener("click", function () { jump(pre, b); });
+    holder.appendChild(b);
+  });
+
+  typeBar.parentNode.insertBefore(holder, typeBar);
+})();
+</script>
+<!-- UX3-END -->
+</body>
+</html>

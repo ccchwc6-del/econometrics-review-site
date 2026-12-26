@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="我的学习站">
+<meta name="theme-color" content="#F5F0E8">
+<link rel="manifest" href="../../manifest.json">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon-180.png">
+<title>财务管理 · 学习看板</title>
+<style>
+:root {
+  --canvas: #faf9f5; --surface: #ffffff; --surface-soft: #f5f0e8; --hairline: #e6dfd8; --hairline-soft: #efe9e2;
+  --ink: #141413; --body-strong: #252523; --body: #3d3d3a; --muted: #6c6a64; --muted-soft: #8e8b82;
+  --primary: #cc785c; --primary-active: #a9583e; --primary-tint: rgba(204,120,92,.08);
+  --success: #467353; --warn: #b08341; --error: #9c4242;
+  --font-sans: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, ui-monospace, monospace;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--canvas); color: var(--body); font-family: var(--font-sans); font-size: 15px; line-height: 1.65;
+  -webkit-font-smoothing: antialiased; }
+a { color: var(--primary-active); }
+code { font-family: var(--font-mono); font-size: .92em; background: var(--surface-soft);
+  border-radius: 4px; padding: 1px 5px; }
+
+/* header */
+.topbar { position: sticky; top: 0; z-index: 40; background: rgba(250,249,245,.94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--hairline); }
+.topbar-inner { max-width: 1040px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; gap: 14px; }
+.back { font-size: 13px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.back:hover { color: var(--primary-active); }
+.brand { font-family: var(--font-serif); font-size: 15px; color: var(--ink); }
+.brand span { color: var(--primary-active); }
+.acts { margin-left: auto; display: flex; gap: 8px; }
+.btn-quiet { border: 1px solid var(--hairline); background: var(--surface); color: var(--body);
+  border-radius: 8px; padding: 6px 12px; font-size: 12.5px; font-family: inherit; cursor: pointer; }
+.btn-quiet:hover { border-color: var(--primary); color: var(--primary-active); }
+
+.wrap { max-width: 1040px; margin: 0 auto; padding: 26px 20px 60px; }
+.hero h1 { font-family: var(--font-serif); font-size: 30px; margin: 0 0 4px; color: var(--ink); font-weight: 600; }
+.hero .en { font-family: var(--font-serif); font-style: italic; color: var(--muted-soft); font-size: 14px; }
+.hero .sub { margin: 10px 0 0; color: var(--muted); font-size: 13.5px; max-width: 78ch; }
+
+/* KPI */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 22px 0 6px; }
+.kpi { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 16px 18px; }
+.kpi.accent { background: var(--primary-tint); border-color: rgba(204,120,92,.3); }
+.kpi .lab { font-size: 12.5px; color: var(--muted); letter-spacing: .02em; }
+.kpi .val { font-family: var(--font-serif); font-size: 30px; line-height: 1.25; color: var(--ink); margin-top: 2px; }
+.kpi .val small { font-size: 14px; color: var(--muted); font-family: var(--font-sans); margin-left: 3px; }
+.kpi .note { font-size: 12px; color: var(--muted-soft); margin-top: 4px; }
+
+/* panels */
+.panel { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 20px 22px; margin-top: 18px; }
+.panel h2 { font-family: var(--font-serif); font-size: 19px; margin: 0 0 4px; color: var(--ink); font-weight: 600; }
+.panel .hint { margin: 0 0 14px; font-size: 12.5px; color: var(--muted); }
+
+/* rows */
+.row { display: grid; grid-template-columns: 132px 1fr 88px 62px 50px; gap: 12px; align-items: center;
+  padding: 9px 0; border-top: 1px solid var(--hairline-soft); font-size: 13.5px; }
+.row:first-child { border-top: none; }
+.row .name { color: var(--body-strong); }
+.row .name em { font-family: var(--font-mono); font-style: normal; font-size: 12px; color: var(--muted-soft); margin-right: 6px; }
+.row .go { text-align: right; }
+.row .go a { font-size: 12.5px; text-decoration: none; border: 1px solid var(--hairline); border-radius: 7px;
+  padding: 3px 9px; color: var(--primary-active); white-space: nowrap; }
+.row .go a:hover { background: var(--primary-tint); border-color: var(--primary); }
+.bar { position: relative; height: 8px; border-radius: 99px; background: var(--surface-soft); overflow: hidden; }
+.bar i { position: absolute; inset: 0 auto 0 0; display: block; background: var(--primary); border-radius: 99px; }
+.bar.ok i { background: var(--success); }
+.bar.mid i { background: var(--warn); }
+.bar.bad i { background: var(--error); }
+.pct { font-family: var(--font-mono); font-size: 12.5px; text-align: right; }
+.pct.ok { color: var(--success); } .pct.mid { color: var(--warn); } .pct.bad { color: var(--error); }
+.cnt { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.muted { color: var(--muted-soft); font-size: 12.5px; }
+
+/* weak points */
+.weak-row { display: grid; grid-template-columns: 1fr 108px 78px; gap: 12px; align-items: center;
+  padding: 10px 0; border-top: 1px solid var(--hairline-soft); }
+.weak-row:first-child { border-top: none; }
+.weak-title { font-size: 13.5px; color: var(--body-strong); }
+.weak-title em { font-family: var(--font-mono); font-style: normal; font-size: 12px; color: var(--primary-active); margin-right: 7px; }
+.weak-go { text-align: right; }
+.weak-go a { font-size: 12.5px; text-decoration: none; border: 1px solid rgba(204,120,92,.45);
+  background: var(--primary-tint); border-radius: 7px; padding: 4px 10px; color: var(--primary-active); white-space: nowrap; }
+.weak-go a:hover { border-color: var(--primary); }
+
+/* exam history */
+.exam-row { display: grid; grid-template-columns: 1fr 120px 66px 58px 58px; gap: 12px; align-items: center;
+  padding: 9px 0; border-top: 1px solid var(--hairline-soft); font-size: 13px; }
+.exam-row:first-child { border-top: none; }
+.exam-row .date { color: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+
+.empty { padding: 26px 4px; color: var(--muted); font-size: 13.5px; text-align: center; }
+.empty a { color: var(--primary-active); }
+
+footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top: 14px;
+  font-size: 12px; color: var(--muted-soft); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+
+@media (max-width: 760px) {
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .wrap { padding: 20px 14px 52px; }
+  .hero h1 { font-size: 25px; }
+  .panel { padding: 16px 14px; }
+  .row { grid-template-columns: 96px 1fr 76px; grid-template-areas: "name bar pct" "name cnt go"; row-gap: 6px; }
+  .row .name { grid-area: name; }
+  .row .barwrap { grid-area: bar; }
+  .row .cnt { grid-area: cnt; }
+  .row .pct { grid-area: pct; }
+  .row .go { grid-area: go; }
+  .weak-row { grid-template-columns: 1fr 84px; grid-template-areas: "title acc" "title go"; row-gap: 6px; }
+  .weak-row .weak-title { grid-area: title; }
+  .weak-row .acc { grid-area: acc; }
+  .weak-row .weak-go { grid-area: go; }
+  .exam-row { grid-template-columns: 1fr 74px 54px; grid-template-areas: "date bar score" ". total time"; }
+}
+</style>
+  <link rel="stylesheet" href="../../assets/theme.css?v=1.16">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="back" href="./index.html">← 目录</a>
+    <div class="brand">财务管理 · <span>学习看板</span></div>
+    <div class="acts"><button type="button" class="btn-quiet" id="btnRefresh">刷新数据</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>学习看板</h1>
+    <div class="en">Progress Dashboard</div>
+    <p class="sub">口径：各章题库作答记录（<code>wf_fm_qb_ch1–7</code>）+ 限时卷记录（<code>wf_fm_exam_history_v1</code>）。
+      正确率按<strong>最近一次作答</strong>统计；数据只存在这台设备的浏览器里，不上传。</p>
+    <p class="sub"><a href="./heatmap.html">看考点热力图 · 118 个考点逐格上色 ›</a></p>
+  </section>
+
+  <section class="kpis" id="kpis"></section>
+
+  <section class="panel">
+    <h2>分章进度</h2>
+    <p class="hint">进度条＝已做题占比；右侧数字为该章正确率。点「去刷」进入该章题库。</p>
+    <div id="chBox"></div>
+  </section>
+
+  <section class="panel">
+    <h2>题型表现</h2>
+    <p class="hint">单选 / 多选 / 判断 是客观题，正确率才代表真实水平；简答、计算多为自评。</p>
+    <div id="typeBox"></div>
+  </section>
+
+  <section class="panel">
+    <h2>薄弱考点 Top 10</h2>
+    <p class="hint">规则：做过 ≥2 题、正确率从低到高排；点「去刷」直接跳到该章对应题目。全站考点分布见 <a href="./heatmap.html">考点热力图</a>。</p>
+    <div id="weakBox"></div>
+  </section>
+
+  <section class="panel">
+    <h2>限时卷记录</h2>
+    <p class="hint">最近 20 次限时模拟卷的得分与用时。</p>
+    <div id="examBox"></div>
+  </section>
+
+  <footer class="cf">
+    <div>数据来源：<code>wf_fm_qb_chN</code> · <code>wf_fm_mistake_meta_v1</code> · <code>wf_fm_exam_history_v1</code></div>
+    <span data-wf-sig="author">— 我的学习站</span>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var META = {"chapters":[{"ch":1,"num":"01","title":"财务管理概论","total":85},{"ch":2,"num":"02","title":"货币时间价值","total":115},{"ch":3,"num":"03","title":"长期筹资方式","total":92},{"ch":4,"num":"04","title":"资本结构决策","total":87},{"ch":5,"num":"05","title":"投资决策","total":91},{"ch":6,"num":"06","title":"营运资本管理","total":139},{"ch":7,"num":"07","title":"利润分配","total":71}],"kps":{"1.3.4":{"ch":1,"title":"企业价值最大化"},"1.4.1":{"ch":1,"title":"企业组织形式"},"1.1.2":{"ch":1,"title":"财务活动"},"1.2.1":{"ch":1,"title":"七类财务关系"},"1.1.1":{"ch":1,"title":"基本概念"},"1.4.5":{"ch":1,"title":"利率构成"},"1.3.5":{"ch":1,"title":"利益冲突与协调"},"1.3.3":{"ch":1,"title":"股东财富最大化"},"1.4.2":{"ch":1,"title":"经济环境"},"1.3.2":{"ch":1,"title":"每股收益最大化"},"1.4.3":{"ch":1,"title":"法律环境"},"1.3.1":{"ch":1,"title":"利润最大化"},"1.4.4":{"ch":1,"title":"金融市场"},"1.1.3":{"ch":1,"title":"财务管理内容"},"2.2.2":{"ch":2,"title":"普通年金"},"2.2.3":{"ch":2,"title":"先付年金"},"2.4.2":{"ch":2,"title":"β系数"},"2.2.5":{"ch":2,"title":"永续年金"},"2.1.2":{"ch":2,"title":"现金流量时间线与单利复利"},"2.3.2":{"ch":2,"title":"单项资产风险衡量"},"2.3.3":{"ch":2,"title":"风险偏好与风险报酬"},"2.2.4":{"ch":2,"title":"递延年金"},"2.4.1":{"ch":2,"title":"组合报酬与风险"},"2.4.3":{"ch":2,"title":"资本资产定价模型"},"2.3.4":{"ch":2,"title":"系统风险与非系统风险"},"2.1.1":{"ch":2,"title":"含义与条件"},"2.2.1":{"ch":2,"title":"年金概念与种类"},"2.3.1":{"ch":2,"title":"风险与决策类型"},"2.5.2":{"ch":2,"title":"股票估值"},"2.4.4":{"ch":2,"title":"套利定价理论"},"2.5.1":{"ch":2,"title":"债券估值"},"3.5.3":{"ch":3,"title":"租赁分类"},"3.3.2":{"ch":3,"title":"股票分类"},"3.1.1":{"ch":3,"title":"动机、原则与原因"},"3.2.1":{"ch":3,"title":"含义与适用主体"},"3.3.4":{"ch":3,"title":"股票发行价格"},"3.3.3":{"ch":3,"title":"股票发行"},"3.1.3":{"ch":3,"title":"注册资本与资本金"},"3.4.3":{"ch":3,"title":"债券发行价格"},"3.4.2":{"ch":3,"title":"发行条件与程序"},"3.2.2":{"ch":3,"title":"出资形式与估价"},"3.5.2":{"ch":3,"title":"长期借款利率与偿还"},"3.5.1":{"ch":3,"title":"长期借款种类与条件"},"3.1.2":{"ch":3,"title":"筹资分类与渠道"},"3.3.1":{"ch":3,"title":"股票含义与特征"},"3.6.1":{"ch":3,"title":"优先股"},"3.3.5":{"ch":3,"title":"股票上市"},"3.4.1":{"ch":3,"title":"债券特征与分类"},"3.5.4":{"ch":3,"title":"融资租赁"},"3.4.4":{"ch":3,"title":"永续债券"},"3.6.3":{"ch":3,"title":"永续债与认股权证"},"3.6.2":{"ch":3,"title":"可转换债券"},"3.3.6":{"ch":3,"title":"普通股筹资优缺点"},"4.5.3":{"ch":4,"title":"公司价值比较法"},"4.1.1":{"ch":4,"title":"含义与层次"},"4.3.1":{"ch":4,"title":"经营杠杆"},"4.2.1":{"ch":4,"title":"含义与构成"},"4.2.3":{"ch":4,"title":"综合与边际资本成本"},"4.5.1":{"ch":4,"title":"资本成本比较法"},"4.2.4":{"ch":4,"title":"影响因素"},"4.2.2":{"ch":4,"title":"个别资本成本"},"4.4.2":{"ch":4,"title":"MM理论"},"4.5.2":{"ch":4,"title":"每股收益分析法"},"4.3.2":{"ch":4,"title":"财务杠杆"},"4.3.3":{"ch":4,"title":"总杠杆"},"4.1.2":{"ch":4,"title":"意义与价值基础"},"4.4.1":{"ch":4,"title":"早期理论"},"5.3.2":{"ch":5,"title":"固定资产更新决策"},"5.4.1":{"ch":5,"title":"风险调整折现率法"},"5.3.1":{"ch":5,"title":"独立方案与互斥方案"},"5.4.3":{"ch":5,"title":"概率分析、敏感性分析与决策树"},"5.1.3":{"ch":5,"title":"现金流量及其构成"},"5.1.1":{"ch":5,"title":"投资含义与分类"},"5.2.5":{"ch":5,"title":"内含报酬率"},"5.2.3":{"ch":5,"title":"净现值"},"5.2.1":{"ch":5,"title":"投资回收期"},"5.4.2":{"ch":5,"title":"肯定当量法"},"5.3.4":{"ch":5,"title":"设备购置与更新中的其他实务"},"5.1.2":{"ch":5,"title":"投资意义与原则"},"5.2.4":{"ch":5,"title":"现值指数"},"5.1.4":{"ch":5,"title":"增量现金流量原则"},"5.3.3":{"ch":5,"title":"投资期与建设期"},"6.3.3":{"ch":6,"title":"信用条件"},"6.5.3":{"ch":6,"title":"短期银行借款"},"6.3.4":{"ch":6,"title":"收账政策与日常管理"},"6.5.2":{"ch":6,"title":"商业信用"},"6.3.2":{"ch":6,"title":"信用政策"},"6.1.4":{"ch":6,"title":"短期资产持有政策"},"6.4.2":{"ch":6,"title":"经济订货批量"},"6.4.3":{"ch":6,"title":"再订货点与保险储备"},"6.3.1":{"ch":6,"title":"功能与成本"},"6.5.4":{"ch":6,"title":"短期融资券"},"6.2.3":{"ch":6,"title":"现金预算与日常控制"},"6.1.5":{"ch":6,"title":"短期筹资政策"},"6.5.5":{"ch":6,"title":"票据贴现与应收账款保理"},"6.1.1":{"ch":6,"title":"营运资本"},"6.4.1":{"ch":6,"title":"功能与成本"},"6.2.2":{"ch":6,"title":"最佳现金持有量模型"},"6.1.2":{"ch":6,"title":"管理原则"},"6.2.1":{"ch":6,"title":"持有动机与成本"},"6.5.1":{"ch":6,"title":"特点与来源"},"6.1.3":{"ch":6,"title":"现金周转期"},"7.2.3":{"ch":7,"title":"股利支付程序与日期"},"7.4.2":{"ch":7,"title":"股利相关理论"},"7.5.2":{"ch":7,"title":"股票回购"},"7.3.2":{"ch":7,"title":"股利政策类型"},"7.1.2":{"ch":7,"title":"分配程序"},"7.5.3":{"ch":7,"title":"库藏股"},"7.5.1":{"ch":7,"title":"股票分割"},"7.1.3":{"ch":7,"title":"公积金与未分配利润"},"7.2.2":{"ch":7,"title":"股票股利与资本公积转增"},"7.3.3":{"ch":7,"title":"影响股利政策的因素"},"7.4.1":{"ch":7,"title":"股利无关理论"},"7.3.1":{"ch":7,"title":"含义与内容"},"7.2.1":{"ch":7,"title":"股利支付形式"}},"qs":[[1,1,"单选","1.3.4"],[1,2,"单选","1.4.1"],[1,3,"单选","1.1.2"],[1,4,"单选","1.2.1"],[1,5,"单选","1.2.1"],[1,6,"单选","1.2.1"],[1,7,"单选","1.1.1"],[1,8,"单选","1.4.5"],[1,9,"单选","1.3.5"],[1,10,"单选","1.3.3"],[1,11,"单选","1.4.1"],[1,12,"单选","1.2.1"],[1,13,"单选","1.4.1"],[1,14,"单选","1.2.1"],[1,15,"单选","1.2.1"],[1,16,"单选","1.4.2"],[1,17,"单选","1.3.2"],[1,18,"单选","1.3.5"],[1,19,"单选","1.4.3"],[1,20,"单选","1.1.1"],[1,21,"单选","1.3.4"],[1,22,"单选","1.1.2"],[1,23,"单选","1.4.1"],[1,24,"单选","1.2.1"],[1,25,"单选","1.3.5"],[1,26,"单选","1.3.4"],[1,27,"单选","1.2.1"],[1,28,"单选","1.4.5"],[1,29,"单选","1.4.5"],[1,30,"多选","1.2.1"],[1,31,"多选","1.1.2"],[1,32,"多选","1.3.5"],[1,33,"多选","1.4.5"],[1,34,"多选","1.4.2"],[1,35,"多选","1.4.5"],[1,36,"多选","1.4.5"],[1,37,"多选","1.1.2"],[1,38,"多选","1.3.1"],[1,39,"多选","1.4.4"],[1,40,"多选","1.2.1"],[1,41,"多选","1.3.5"],[1,42,"多选","1.3.5"],[1,43,"多选","1.3.3"],[1,44,"多选","1.1.3"],[1,45,"多选","1.4.5"],[1,46,"多选","1.4.2"],[1,47,"多选","1.3.5"],[1,48,"多选","1.3.2"],[1,49,"多选","1.1.2"],[1,50,"多选","1.4.2"],[1,51,"多选","1.1.2"],[1,52,"多选","1.4.1"],[1,53,"判断","1.4.4"],[1,54,"判断","1.4.4"],[1,55,"判断","1.4.5"],[1,56,"判断","1.3.4"],[1,57,"判断","1.3.3"],[1,58,"判断","1.4.5"],[1,59,"判断","1.4.1"],[1,60,"判断","1.4.4"],[1,61,"判断","1.4.5"],[1,62,"判断","1.4.5"],[1,63,"判断","1.3.3"],[1,64,"判断","1.2.1"],[1,65,"判断","1.1.1"],[1,66,"判断","1.4.4"],[1,67,"判断","1.4.1"],[1,68,"判断","1.4.5"],[1,69,"判断","1.1.3"],[1,70,"判断","1.3.1"],[1,71,"判断","1.4.5"],[1,72,"判断","1.3.5"],[1,73,"判断","1.3.3"],[1,74,"判断","1.2.1"],[1,75,"判断","1.4.4"],[1,76,"判断","1.1.2"],[1,77,"判断","1.3.4"],[1,78,"判断","1.4.4"],[1,79,"判断","1.3.3"],[1,80,"简答","1.3.3"],[1,81,"简答","1.4.5"],[1,82,"简答","1.2.1"],[1,83,"简答","1.1.1"],[1,84,"简答","1.1.2"],[1,85,"简答","1.3.1"],[2,1,"单选","2.2.2"],[2,2,"单选","2.2.3"],[2,3,"单选","2.4.2"],[2,4,"单选","2.2.5"],[2,5,"单选","2.2.3"],[2,6,"单选","2.1.2"],[2,7,"单选","2.3.2"],[2,8,"单选","2.1.2"],[2,9,"单选","2.3.3"],[2,10,"单选","2.2.4"],[2,11,"单选","2.2.2"],[2,12,"单选","2.2.2"],[2,13,"单选","2.2.5"],[2,14,"单选","2.3.2"],[2,15,"单选","2.2.2"],[2,16,"单选","2.1.2"],[2,17,"单选","2.4.1"],[2,18,"单选","2.2.3"],[2,19,"单选","2.1.2"],[2,20,"单选","2.1.2"],[2,21,"单选","2.4.3"],[2,22,"单选","2.4.2"],[2,23,"单选","2.2.2"],[2,24,"单选","2.1.2"],[2,25,"单选","2.2.2"],[2,26,"单选","2.2.2"],[2,27,"单选","2.2.5"],[2,28,"单选","2.2.2"],[2,29,"单选","2.3.4"],[2,30,"单选","2.2.2"],[2,31,"单选","2.4.1"],[2,32,"单选","2.2.2"],[2,33,"单选","2.3.2"],[2,34,"单选","2.1.1"],[2,35,"单选","2.2.1"],[2,36,"单选","2.2.2"],[2,37,"单选","2.4.2"],[2,38,"单选","2.3.3"],[2,39,"单选","2.2.2"],[2,40,"单选","2.3.4"],[2,41,"多选","2.2.4"],[2,42,"多选","2.2.1"],[2,43,"多选","2.3.4"],[2,44,"多选","2.3.1"],[2,45,"多选","2.3.2"],[2,46,"多选","2.4.3"],[2,47,"多选","2.1.1"],[2,48,"多选","2.1.1"],[2,49,"多选","2.2.4"],[2,50,"多选","2.4.2"],[2,51,"多选","2.3.3"],[2,52,"多选","2.2.3"],[2,53,"多选","2.3.2"],[2,54,"多选","2.2.2"],[2,55,"多选","2.2.3"],[2,56,"多选","2.4.1"],[2,57,"多选","2.3.4"],[2,58,"多选","2.4.3"],[2,59,"多选","2.2.1"],[2,60,"多选","2.2.4"],[2,61,"多选","2.2.1"],[2,62,"多选","2.2.3"],[2,63,"多选","2.2.1"],[2,64,"判断","2.2.5"],[2,65,"判断","2.3.3"],[2,66,"判断","2.3.4"],[2,67,"判断","2.3.4"],[2,68,"判断","2.2.5"],[2,69,"判断","2.1.1"],[2,70,"判断","2.2.3"],[2,71,"判断","2.3.3"],[2,72,"判断","2.2.1"],[2,73,"判断","2.3.2"],[2,74,"判断","2.1.2"],[2,75,"判断","2.1.2"],[2,76,"判断","2.1.1"],[2,77,"判断","2.1.1"],[2,78,"判断","2.3.4"],[2,79,"判断","2.4.3"],[2,80,"判断","2.1.2"],[2,81,"判断","2.3.2"],[2,82,"判断","2.5.2"],[2,83,"判断","2.3.1"],[2,84,"判断","2.2.4"],[2,85,"判断","2.4.4"],[2,86,"判断","2.4.3"],[2,87,"判断","2.2.5"],[2,88,"判断","2.5.1"],[2,89,"判断","2.2.3"],[2,90,"判断","2.1.1"],[2,91,"判断","2.4.2"],[2,92,"判断","2.4.3"],[2,93,"判断","2.3.2"],[2,94,"判断","2.1.1"],[2,95,"判断","2.1.2"],[2,96,"判断","2.3.4"],[2,97,"判断","2.1.2"],[2,98,"判断","2.1.2"],[2,99,"判断","2.4.2"],[2,100,"判断","2.4.1"],[2,101,"判断","2.3.3"],[2,102,"判断","2.4.2"],[2,103,"判断","2.5.1"],[2,104,"判断","2.3.2"],[2,105,"判断","2.2.3"],[2,106,"判断","2.3.4"],[2,107,"简答","2.3.2"],[2,108,"简答","2.5.2"],[2,109,"简答","2.3.1"],[2,110,"简答","2.4.2"],[2,111,"简答","2.4.1"],[2,112,"简答","2.3.3"],[2,113,"简答","2.2.1"],[2,114,"简答","2.4.3"],[2,115,"简答","2.3.4"],[3,1,"单选","3.5.3"],[3,2,"单选","3.3.2"],[3,3,"单选","3.1.1"],[3,4,"单选","3.2.1"],[3,5,"单选","3.5.3"],[3,6,"单选","3.3.4"],[3,7,"单选","3.3.3"],[3,8,"单选","3.1.3"],[3,9,"单选","3.4.3"],[3,10,"单选","3.4.2"],[3,11,"单选","3.4.3"],[3,12,"单选","3.1.3"],[3,13,"单选","3.2.2"],[3,14,"单选","3.3.2"],[3,15,"单选","3.3.2"],[3,16,"单选","3.2.1"],[3,17,"单选","3.5.2"],[3,18,"单选","3.5.1"],[3,19,"单选","3.1.2"],[3,20,"单选","3.2.2"],[3,21,"单选","3.4.2"],[3,22,"单选","3.1.2"],[3,23,"单选","3.3.3"],[3,24,"多选","3.4.2"],[3,25,"多选","3.2.2"],[3,26,"多选","3.1.2"],[3,27,"多选","3.1.2"],[3,28,"多选","3.3.1"],[3,29,"多选","3.6.1"],[3,30,"多选","3.5.1"],[3,31,"多选","3.3.1"],[3,32,"多选","3.2.1"],[3,33,"多选","3.3.2"],[3,34,"多选","3.3.5"],[3,35,"多选","3.3.2"],[3,36,"多选","3.3.3"],[3,37,"多选","3.2.2"],[3,38,"多选","3.4.1"],[3,39,"多选","3.5.2"],[3,40,"多选","3.5.4"],[3,41,"多选","3.5.1"],[3,42,"多选","3.5.3"],[3,43,"多选","3.1.1"],[3,44,"多选","3.4.1"],[3,45,"多选","3.3.4"],[3,46,"判断","3.4.1"],[3,47,"判断","3.2.1"],[3,48,"判断","3.3.3"],[3,49,"判断","3.6.1"],[3,50,"判断","3.5.3"],[3,51,"判断","3.2.1"],[3,52,"判断","3.1.3"],[3,53,"判断","3.4.3"],[3,54,"判断","3.4.4"],[3,55,"判断","3.2.1"],[3,56,"判断","3.3.5"],[3,57,"判断","3.3.4"],[3,58,"判断","3.3.2"],[3,59,"判断","3.1.3"],[3,60,"判断","3.5.2"],[3,61,"判断","3.2.1"],[3,62,"判断","3.3.4"],[3,63,"判断","3.4.2"],[3,64,"判断","3.6.3"],[3,65,"判断","3.5.4"],[3,66,"判断","3.3.2"],[3,67,"判断","3.4.3"],[3,68,"判断","3.6.2"],[3,69,"判断","3.5.1"],[3,70,"判断","3.2.1"],[3,71,"判断","3.6.3"],[3,72,"判断","3.4.3"],[3,73,"判断","3.1.2"],[3,74,"判断","3.1.1"],[3,75,"判断","3.5.4"],[3,76,"判断","3.4.2"],[3,77,"判断","3.1.2"],[3,78,"判断","3.4.2"],[3,79,"判断","3.5.4"],[3,80,"判断","3.1.3"],[3,81,"判断","3.1.2"],[3,82,"简答","3.5.3"],[3,83,"简答","3.3.5"],[3,84,"简答","3.1.1"],[3,85,"简答","3.3.5"],[3,86,"简答","3.3.4"],[3,87,"简答","3.1.1"],[3,88,"简答","3.6.1"],[3,89,"简答","3.5.3"],[3,90,"简答","3.5.1"],[3,91,"简答","3.3.6"],[3,92,"简答","3.1.2"],[4,1,"单选","4.5.3"],[4,2,"单选","4.5.3"],[4,3,"单选","4.5.3"],[4,4,"单选","4.1.1"],[4,5,"单选","4.3.1"],[4,6,"单选","4.2.1"],[4,7,"单选","4.2.3"],[4,8,"单选","4.5.1"],[4,9,"单选","4.1.1"],[4,10,"单选","4.2.4"],[4,11,"单选","4.2.2"],[4,12,"单选","4.2.4"],[4,13,"单选","4.4.2"],[4,14,"单选","4.2.2"],[4,15,"单选","4.5.2"],[4,16,"单选","4.3.1"],[4,17,"单选","4.5.1"],[4,18,"单选","4.2.4"],[4,19,"单选","4.3.2"],[4,20,"单选","4.1.1"],[4,21,"单选","4.5.1"],[4,22,"单选","4.5.1"],[4,23,"单选","4.2.2"],[4,24,"单选","4.3.1"],[4,25,"单选","4.3.3"],[4,26,"单选","4.2.2"],[4,27,"单选","4.3.2"],[4,28,"单选","4.2.2"],[4,29,"单选","4.2.2"],[4,30,"单选","4.3.3"],[4,31,"单选","4.5.2"],[4,32,"单选","4.5.2"],[4,33,"单选","4.2.2"],[4,34,"单选","4.2.3"],[4,35,"单选","4.2.2"],[4,36,"单选","4.3.2"],[4,37,"单选","4.3.2"],[4,38,"单选","4.2.2"],[4,39,"单选","4.1.1"],[4,40,"单选","4.3.1"],[4,41,"单选","4.1.1"],[4,42,"多选","4.5.3"],[4,43,"多选","4.5.3"],[4,44,"多选","4.5.3"],[4,45,"多选","4.3.3"],[4,46,"多选","4.1.1"],[4,47,"多选","4.3.1"],[4,48,"多选","4.3.3"],[4,49,"多选","4.5.1"],[4,50,"多选","4.5.1"],[4,51,"多选","4.2.4"],[4,52,"多选","4.1.2"],[4,53,"单选","4.5.2"],[4,54,"多选","4.2.1"],[4,55,"多选","4.1.2"],[4,56,"多选","4.2.3"],[4,57,"多选","4.3.3"],[4,58,"多选","4.5.1"],[4,59,"多选","4.4.1"],[4,60,"多选","4.3.2"],[4,61,"多选","4.4.2"],[4,62,"多选","4.3.1"],[4,63,"多选","4.2.1"],[4,64,"判断","4.3.1"],[4,65,"判断","4.4.1"],[4,66,"判断","4.2.2"],[4,67,"判断","4.2.1"],[4,68,"判断","4.2.3"],[4,69,"判断","4.3.1"],[4,70,"判断","4.5.1"],[4,71,"判断","4.4.1"],[4,72,"判断","4.2.1"],[4,73,"判断","4.2.1"],[4,74,"判断","4.5.3"],[4,75,"判断","4.2.2"],[4,76,"判断","4.2.1"],[4,77,"判断","4.2.1"],[4,78,"判断","4.5.2"],[4,79,"判断","4.2.1"],[4,80,"简答","4.5.2"],[4,81,"简答","4.1.2"],[4,82,"简答","4.1.1"],[4,83,"简答","4.5.3"],[4,84,"简答","4.2.1"],[4,85,"简答","4.1.2"],[4,86,"简答","4.1.1"],[4,87,"简答","4.2.1"],[5,1,"单选","5.3.2"],[5,2,"单选","5.4.1"],[5,3,"单选","5.3.1"],[5,4,"单选","5.4.3"],[5,5,"单选","5.1.3"],[5,6,"单选","5.1.1"],[5,7,"单选","5.1.3"],[5,8,"单选","5.2.5"],[5,9,"单选","5.2.3"],[5,10,"单选","5.2.1"],[5,11,"单选","5.4.2"],[5,12,"单选","5.4.1"],[5,13,"单选","5.1.3"],[5,14,"单选","5.3.1"],[5,15,"单选","5.2.5"],[5,16,"单选","5.3.4"],[5,17,"单选","5.3.4"],[5,18,"单选","5.2.1"],[5,19,"单选","5.2.3"],[5,20,"单选","5.3.2"],[5,21,"单选","5.2.5"],[5,22,"单选","5.4.1"],[5,23,"单选","5.4.1"],[5,24,"单选","5.2.3"],[5,25,"单选","5.1.3"],[5,26,"单选","5.1.3"],[5,27,"单选","5.2.3"],[5,28,"单选","5.1.3"],[5,29,"单选","5.1.2"],[5,30,"单选","5.2.3"],[5,31,"多选","5.4.2"],[5,32,"多选","5.1.1"],[5,33,"多选","5.2.5"],[5,34,"多选","5.2.5"],[5,35,"多选","5.1.1"],[5,36,"多选","5.2.4"],[5,37,"多选","5.1.3"],[5,38,"多选","5.4.1"],[5,39,"多选","5.1.1"],[5,40,"多选","5.2.5"],[5,41,"多选","5.1.4"],[5,42,"多选","5.1.4"],[5,43,"多选","5.4.2"],[5,44,"多选","5.1.3"],[5,45,"多选","5.1.1"],[5,46,"多选","5.2.5"],[5,47,"多选","5.3.1"],[5,48,"多选","5.1.1"],[5,49,"多选","5.1.3"],[5,50,"多选","5.3.1"],[5,51,"多选","5.1.1"],[5,52,"多选","5.4.3"],[5,53,"多选","5.2.3"],[5,54,"多选","5.3.3"],[5,55,"判断","5.4.3"],[5,56,"判断","5.3.1"],[5,57,"判断","5.1.1"],[5,58,"判断","5.1.1"],[5,59,"判断","5.3.2"],[5,60,"判断","5.1.4"],[5,61,"判断","5.4.2"],[5,62,"判断","5.2.5"],[5,63,"判断","5.3.2"],[5,64,"判断","5.2.4"],[5,65,"判断","5.1.4"],[5,66,"判断","5.1.3"],[5,67,"判断","5.1.4"],[5,68,"判断","5.1.1"],[5,69,"判断","5.2.5"],[5,70,"判断","5.4.3"],[5,71,"判断","5.1.3"],[5,72,"判断","5.2.5"],[5,73,"判断","5.1.3"],[5,74,"判断","5.3.2"],[5,75,"判断","5.4.3"],[5,76,"判断","5.3.1"],[5,77,"判断","5.3.2"],[5,78,"简答","5.1.1"],[5,79,"简答","5.3.3"],[5,80,"简答","5.1.2"],[5,81,"简答","5.1.3"],[5,82,"简答","5.2.1"],[5,83,"简答","5.4.3"],[5,84,"简答","5.3.3"],[5,85,"简答","5.2.3"],[5,86,"简答","5.2.3"],[5,87,"简答","5.3.3"],[5,88,"简答","5.2.3"],[5,89,"简答","5.3.4"],[5,90,"简答","5.3.2"],[5,91,"简答","5.2.3"],[6,1,"单选","6.3.3"],[6,2,"单选","6.5.3"],[6,3,"单选","6.3.3"],[6,4,"单选","6.3.4"],[6,5,"单选","6.5.2"],[6,6,"单选","6.3.2"],[6,7,"单选","6.1.4"],[6,8,"单选","6.4.2"],[6,9,"单选","6.4.3"],[6,10,"单选","6.3.1"],[6,11,"单选","6.5.4"],[6,12,"单选","6.5.3"],[6,13,"单选","6.2.3"],[6,14,"单选","6.1.5"],[6,15,"单选","6.3.3"],[6,16,"单选","6.4.2"],[6,17,"单选","6.3.4"],[6,18,"单选","6.4.3"],[6,19,"单选","6.3.1"],[6,20,"单选","6.1.5"],[6,21,"单选","6.3.2"],[6,22,"单选","6.2.3"],[6,23,"单选","6.5.5"],[6,24,"单选","6.1.4"],[6,25,"单选","6.5.3"],[6,26,"单选","6.3.2"],[6,27,"单选","6.1.1"],[6,28,"单选","6.1.1"],[6,29,"单选","6.5.3"],[6,30,"单选","6.3.3"],[6,31,"单选","6.3.2"],[6,32,"单选","6.5.3"],[6,33,"单选","6.2.3"],[6,34,"单选","6.5.3"],[6,35,"单选","6.5.2"],[6,36,"单选","6.4.2"],[6,37,"单选","6.1.4"],[6,38,"单选","6.2.3"],[6,39,"多选","6.5.2"],[6,40,"多选","6.1.1"],[6,41,"多选","6.3.1"],[6,42,"多选","6.1.5"],[6,43,"多选","6.3.4"],[6,44,"多选","6.4.1"],[6,45,"多选","6.2.2"],[6,46,"多选","6.5.4"],[6,47,"多选","6.3.1"],[6,48,"多选","6.1.2"],[6,49,"多选","6.2.2"],[6,50,"多选","6.3.1"],[6,51,"多选","6.4.1"],[6,52,"多选","6.5.4"],[6,53,"多选","6.2.1"],[6,54,"多选","6.4.1"],[6,55,"多选","6.3.3"],[6,56,"多选","6.3.2"],[6,57,"多选","6.1.4"],[6,58,"多选","6.4.1"],[6,59,"多选","6.2.3"],[6,60,"多选","6.4.3"],[6,61,"多选","6.2.3"],[6,62,"多选","6.5.4"],[6,63,"多选","6.3.2"],[6,64,"多选","6.3.2"],[6,65,"多选","6.3.3"],[6,66,"多选","6.3.3"],[6,67,"多选","6.3.1"],[6,68,"多选","6.5.1"],[6,69,"多选","6.3.4"],[6,70,"多选","6.5.4"],[6,71,"多选","6.5.2"],[6,72,"多选","6.5.3"],[6,73,"多选","6.5.2"],[6,74,"多选","6.5.3"],[6,75,"多选","6.5.2"],[6,76,"多选","6.5.4"],[6,77,"多选","6.5.3"],[6,78,"多选","6.3.1"],[6,79,"多选","6.2.3"],[6,80,"多选","6.1.1"],[6,81,"多选","6.4.2"],[6,82,"判断","6.5.2"],[6,83,"判断","6.5.4"],[6,84,"判断","6.4.1"],[6,85,"判断","6.2.2"],[6,86,"判断","6.4.3"],[6,87,"判断","6.2.3"],[6,88,"判断","6.5.2"],[6,89,"判断","6.5.3"],[6,90,"判断","6.5.3"],[6,91,"判断","6.5.5"],[6,92,"判断","6.2.3"],[6,93,"判断","6.5.2"],[6,94,"判断","6.1.4"],[6,95,"判断","6.2.3"],[6,96,"判断","6.5.3"],[6,97,"判断","6.1.1"],[6,98,"判断","6.1.2"],[6,99,"判断","6.5.2"],[6,100,"判断","6.2.3"],[6,101,"判断","6.1.4"],[6,102,"判断","6.5.5"],[6,103,"判断","6.4.3"],[6,104,"判断","6.2.1"],[6,105,"判断","6.3.4"],[6,106,"判断","6.2.3"],[6,107,"判断","6.5.4"],[6,108,"判断","6.4.1"],[6,109,"判断","6.2.1"],[6,110,"判断","6.1.4"],[6,111,"判断","6.1.4"],[6,112,"判断","6.5.3"],[6,113,"判断","6.3.4"],[6,114,"判断","6.1.1"],[6,115,"判断","6.3.1"],[6,116,"判断","6.2.3"],[6,117,"判断","6.1.1"],[6,118,"判断","6.5.4"],[6,119,"判断","6.3.3"],[6,120,"判断","6.3.3"],[6,121,"判断","6.2.1"],[6,122,"判断","6.5.4"],[6,123,"判断","6.3.4"],[6,124,"判断","6.5.5"],[6,125,"判断","6.5.2"],[6,126,"判断","6.1.1"],[6,127,"判断","6.3.1"],[6,128,"判断","6.5.2"],[6,129,"判断","6.5.3"],[6,130,"判断","6.5.4"],[6,131,"判断","6.3.1"],[6,132,"简答","6.4.3"],[6,133,"简答","6.3.1"],[6,134,"简答","6.1.3"],[6,135,"简答","6.3.1"],[6,136,"简答","6.1.2"],[6,137,"简答","6.2.3"],[6,138,"简答","6.2.3"],[6,139,"简答","6.2.3"],[7,1,"单选","7.2.3"],[7,2,"单选","7.4.2"],[7,3,"单选","7.5.2"],[7,4,"单选","7.3.2"],[7,5,"单选","7.5.2"],[7,6,"单选","7.1.2"],[7,7,"单选","7.5.3"],[7,8,"单选","7.1.2"],[7,9,"单选","7.5.1"],[7,10,"单选","7.1.2"],[7,11,"单选","7.1.2"],[7,12,"单选","7.1.3"],[7,13,"单选","7.2.2"],[7,14,"单选","7.1.2"],[7,15,"单选","7.3.2"],[7,16,"单选","7.4.2"],[7,17,"多选","7.1.2"],[7,18,"多选","7.5.2"],[7,19,"多选","7.5.2"],[7,20,"多选","7.4.2"],[7,21,"多选","7.5.1"],[7,22,"多选","7.3.3"],[7,23,"多选","7.4.1"],[7,24,"多选","7.1.3"],[7,25,"多选","7.3.3"],[7,26,"多选","7.4.2"],[7,27,"多选","7.3.1"],[7,28,"多选","7.3.3"],[7,29,"多选","7.2.1"],[7,30,"多选","7.3.2"],[7,31,"多选","7.2.2"],[7,32,"多选","7.2.2"],[7,33,"判断","7.1.2"],[7,34,"判断","7.2.3"],[7,35,"判断","7.5.3"],[7,36,"判断","7.5.2"],[7,37,"判断","7.4.2"],[7,38,"判断","7.4.2"],[7,39,"判断","7.2.3"],[7,40,"判断","7.3.2"],[7,41,"判断","7.1.2"],[7,42,"判断","7.2.1"],[7,43,"判断","7.4.2"],[7,44,"判断","7.1.3"],[7,45,"判断","7.3.2"],[7,46,"判断","7.3.3"],[7,47,"判断","7.5.3"],[7,48,"判断","7.4.2"],[7,49,"判断","7.4.2"],[7,50,"判断","7.2.1"],[7,51,"判断","7.1.2"],[7,52,"判断","7.2.3"],[7,53,"判断","7.2.1"],[7,54,"判断","7.3.2"],[7,55,"判断","7.5.1"],[7,56,"判断","7.5.2"],[7,57,"判断","7.4.2"],[7,58,"判断","7.3.2"],[7,59,"判断","7.3.2"],[7,60,"判断","7.1.2"],[7,61,"判断","7.4.2"],[7,62,"判断","7.4.1"],[7,63,"判断","7.5.2"],[7,64,"判断","7.2.3"],[7,65,"简答","7.3.2"],[7,66,"简答","7.5.2"],[7,67,"简答","7.1.2"],[7,68,"简答","7.5.2"],[7,69,"简答","7.3.1"],[7,70,"简答","7.2.2"],[7,71,"简答","7.5.2"]]};
+  var CHS = META.chapters, KPS = META.kps, QS = META.qs;
+  var TOTAL = QS.length;
+
+  function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function readCh(ch) {
+    try {
+      var s = JSON.parse(ls("wf_fm_qb_ch" + ch) || "null");
+      if (s) return { answers: s.answers || {}, flagged: s.flagged || {} };
+    } catch (e) {}
+    return { answers: {}, flagged: {} };
+  }
+  function readMeta() {
+    try { var o = JSON.parse(ls("wf_fm_mistake_meta_v1") || "null"); if (o && o.items) return o.items; } catch (e) {}
+    return {};
+  }
+  var DAY_MS = 86400000;
+  function startOfToday() { var d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); }
+  function dueOf(m) { return m && m.due != null ? Number(m.due) : 0; }
+  function pct(ok, done) { return done ? Math.round(ok / done * 100) : null; }
+  function cls(p) { return p == null ? "" : p >= 80 ? "ok" : p >= 60 ? "mid" : "bad"; }
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function compute() {
+    var perCh = {}, perType = {}, perKp = {}, allDone = 0, allOk = 0;
+    var mistakeKeys = [], activeMistakes = 0, dueMistakes = 0, flaggedCnt = 0;
+    var meta = readMeta();
+    CHS.forEach(function (c) { perCh[c.ch] = { done: 0, ok: 0, bad: 0 }; });
+    QS.forEach(function (q) {
+      var ch = q[0], id = q[1], type = q[2] || "其他", kp = q[3] || "";
+      if (!perKp[kp]) perKp[kp] = { ch: ch, done: 0, ok: 0, wrong: [] };
+      if (!perType[type]) perType[type] = { done: 0, ok: 0 };
+      var st = perCh[ch]._st || (perCh[ch]._st = readCh(ch));
+      var rec = st.answers[id];
+      var flagged = !!st.flagged[id];
+      if (flagged) flaggedCnt++;
+      if (rec && typeof rec.correct === "boolean") {
+        perCh[ch].done++; allDone++;
+        perType[type].done++;
+        perKp[kp].done++;
+        if (rec.correct) { perCh[ch].ok++; allOk++; perType[type].ok++; perKp[kp].ok++; }
+        else { perCh[ch].bad++; perKp[kp].wrong.push(id); if (!perCh[ch].firstWrong) perCh[ch].firstWrong = id; }
+      }
+      if ((rec && rec.correct === false) || flagged) mistakeKeys.push(ch + ":" + id);
+    });
+    // 待复习错题：答错或标记，且未被「连对 2 次」移出
+    var dueEnd = startOfToday() + DAY_MS;
+    mistakeKeys.forEach(function (k) {
+      var m = meta[k];
+      if (m && m.mastered) return;
+      activeMistakes++;
+      if (dueOf(m) < dueEnd) dueMistakes++;
+    });
+    return {
+      perCh: perCh, perType: perType, perKp: perKp,
+      done: allDone, ok: allOk, acc: pct(allOk, allDone), mistakes: activeMistakes, due: dueMistakes, flagged: flaggedCnt
+    };
+  }
+
+  function renderKpis(d) {
+    var exam = [];
+    try { exam = JSON.parse(ls("wf_fm_exam_history_v1") || "[]") || []; } catch (e) { exam = []; }
+    var last = exam[0];
+    var prog = Math.round(d.done / TOTAL * 100);
+    var html = "";
+    html += '<div class="kpi accent"><div class="lab">总进度</div><div class="val">' + prog +
+      '<small>%</small></div><div class="bar ok" style="margin-top:8px"><i style="width:' + prog + '%"></i></div>' +
+      '<div class="note">已做 ' + d.done + ' / ' + TOTAL + ' 题</div></div>';
+    html += '<div class="kpi"><div class="lab">总正确率</div><div class="val">' +
+      (d.acc == null ? '—' : d.acc + '<small>%</small>') + '</div><div class="bar ' + cls(d.acc) +
+      '" style="margin-top:8px"><i style="width:' + (d.acc == null ? 0 : d.acc) + '%"></i></div>' +
+      '<div class="note">答对 ' + d.ok + ' 题</div></div>';
+    html += '<div class="kpi"><div class="lab">待复习错题</div><div class="val">' + d.mistakes +
+      '<small>道</small></div><div class="note">今日该复习 <b>' + d.due + '</b> 道 · ' +
+      (d.due ? '<a href="./mistakes.html?due=1">去复习</a>' : '<a href="./mistakes.html">去错题本</a>') +
+      ' · 收藏 ' + d.flagged + ' 道</div></div>';
+    html += '<div class="kpi"><div class="lab">最近限时卷</div><div class="val">' +
+      (last ? last.score + '<small>分</small>' : '—') + '</div><div class="note">' +
+      (last ? esc(String(last.date || "")) + ' · ' + last.total + ' 题' : '还没做过限时卷') + '</div></div>';
+    document.getElementById("kpis").innerHTML = html;
+  }
+
+  function renderCh(d) {
+    var html = "";
+    CHS.forEach(function (c) {
+      var s = d.perCh[c.ch], p = pct(s.ok, s.done), prog = Math.round(s.done / c.total * 100);
+      var href = "./chapters/ch0" + c.ch + ".html" + (s.firstWrong ? "?q=" + s.firstWrong : "");
+      html += '<div class="row"><div class="name"><em>' + c.num + '</em>' + esc(c.title) + '</div>' +
+        '<div class="barwrap"><div class="bar" title="已做 ' + s.done + ' / ' + c.total + '"><i style="width:' + prog + '%"></i></div></div>' +
+        '<div class="cnt">' + s.done + ' / ' + c.total + ' 题</div>' +
+        '<div class="pct ' + cls(p) + '">' + (p == null ? '—' : p + '%') + '</div>' +
+        '<div class="go"><a href="' + href + '">去刷</a></div></div>';
+    });
+    document.getElementById("chBox").innerHTML = html;
+  }
+
+  function renderType(d) {
+    var order = ["单选", "多选", "判断", "填空", "简答", "计算", "证明", "论述"];
+    var keys = Object.keys(d.perType).sort(function (a, b) {
+      var ia = order.indexOf(a), ib = order.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+    });
+    if (!keys.length) { document.getElementById("typeBox").innerHTML = '<div class="empty">还没有作答记录</div>'; return; }
+    var html = "";
+    keys.forEach(function (k) {
+      var s = d.perType[k], p = pct(s.ok, s.done);
+      html += '<div class="row"><div class="name">' + esc(k) + '</div>' +
+        '<div class="barwrap"><div class="bar ' + cls(p) + '"><i style="width:' + (p == null ? 0 : p) + '%"></i></div></div>' +
+        '<div class="cnt">' + s.done + ' 题</div>' +
+        '<div class="pct ' + cls(p) + '">' + (p == null ? '—' : p + '%') + '</div>' +
+        '<div class="go">' + (s.done ? '' : '<span class="muted">未做</span>') + '</div></div>';
+    });
+    document.getElementById("typeBox").innerHTML = html;
+  }
+
+  function renderWeak(d) {
+    var rows = [];
+    for (var code in d.perKp) {
+      var s = d.perKp[code];
+      if (!code || s.done < 2) continue;
+      rows.push({ code: code, title: (KPS[code] && KPS[code].title) || "", ch: s.ch, done: s.done, acc: Math.round(s.ok / s.done * 100) });
+    }
+    rows.sort(function (a, b) { return a.acc - b.acc || b.done - a.done; });
+    rows = rows.slice(0, 10);
+    if (!rows.length) {
+      document.getElementById("weakBox").innerHTML = '<div class="empty">做过 ≥2 题的考点还不多——先去各章题库刷几组，这里会自动排出你最该补的 10 个。</div>';
+      return;
+    }
+    var html = "";
+    rows.forEach(function (r) {
+      var st = d.perKp[r.code];
+      var qid = st.wrong.length ? st.wrong[0] : null;
+      var href = "./chapters/ch0" + r.ch + ".html" + (qid ? "?q=" + qid : "");
+      html += '<div class="weak-row"><div class="weak-title"><em>' + esc(r.code) + '</em>' + esc(r.title) + '</div>' +
+        '<div class="acc"><div class="bar ' + cls(r.acc) + '"><i style="width:' + r.acc + '%"></i></div>' +
+        '<div class="muted" style="margin-top:3px">' + r.done + ' 题 · 正确率 ' + r.acc + '%</div></div>' +
+        '<div class="weak-go"><a href="' + href + '" target="_self">去刷 →</a></div></div>';
+    });
+    document.getElementById("weakBox").innerHTML = html;
+  }
+
+  function renderExam() {
+    var hist = [];
+    try { hist = JSON.parse(ls("wf_fm_exam_history_v1") || "[]") || []; } catch (e) { hist = []; }
+    if (!hist.length) {
+      document.getElementById("examBox").innerHTML = '<div class="empty">还没有限时卷记录，<a href="./exam.html">去做一套限时卷</a>。</div>';
+      return;
+    }
+    var html = "";
+    hist.forEach(function (h) {
+      var s = Number(h.score) || 0;
+      html += '<div class="exam-row"><div class="date" style="grid-area:date">' + esc(String(h.date || "")) + '</div>' +
+        '<div class="bar ' + cls(s) + '" style="grid-area:bar"><i style="width:' + Math.max(0, Math.min(100, s)) + '%"></i></div>' +
+        '<div class="pct ' + cls(s) + '" style="grid-area:score">' + s + ' 分</div>' +
+        '<div class="cnt" style="grid-area:total">' + (h.total || '—') + ' 题</div>' +
+        '<div class="cnt" style="grid-area:time">' + fmtSec(h.elapsedSec) + '</div></div>';
+    });
+    document.getElementById("examBox").innerHTML = html;
+  }
+
+  function fmtSec(s) {
+    s = Number(s) || 0;
+    if (!s) return "—";
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" + r : r);
+  }
+
+  function renderAll() {
+    var d = compute();
+    renderKpis(d); renderCh(d); renderType(d); renderWeak(d); renderExam();
+  }
+  document.getElementById("btnRefresh").addEventListener("click", renderAll);
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") renderAll(); });
+  renderAll();
+})();
+</script>
+
+<!-- UX1-START -->
+<script src="./assets/search-index.js" defer></script>
+<script src="./assets/site-search.js?v=1.16" defer></script>
+<style>
+/* ===== 3. 备份提醒 ===== */
+.ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
+  border: 1px solid rgba(169,88,62,.28); background: rgba(204,120,92,.08); color: #5c3a2c;
+  border-radius: 8px; padding: 10px 14px; font-size: 13px; line-height: 1.6; }
+.ux-tip b { color: #a9583e; }
+.ux-tip button { border: 1px solid rgba(169,88,62,.4); background: #fff; color: #a9583e;
+  border-radius: 6px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
+.ux-tip .ux-tip-x { margin-left: auto; border: none; background: transparent; color: #8a7b70;
+  min-width: 34px; min-height: 34px; font-size: 17px; line-height: 1; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+
+/* ===== 4. 单题模式（手机友好） ===== */
+body.ux-focus { padding-bottom: 84px; }
+body.ux-focus #qbList .qb-card { min-height: 46vh; scroll-margin-top: 92px; padding-top: 16px; }
+.ux-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100; display: none;
+  align-items: center; gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(250,249,245,.96); border-top: 1px solid #e6dfd8;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+body.ux-focus.mode-qb .ux-bar { display: flex; }
+.ux-bar button { flex: 0 0 auto; border: 1px solid #dcd4c8; background: #fff; color: #141413;
+  border-radius: 8px; padding: 9px 12px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.ux-bar button:disabled { opacity: .38; cursor: default; }
+.ux-bar .ux-count { flex: 1 1 auto; text-align: center; font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 12.5px; color: #6c6a64; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ux-bar .ux-ans { border-color: #cc785c; color: #a9583e; font-weight: 600; }
+.ux-toggle { border: 1px solid #dcd4c8; background: #fff; color: #6c6a64; border-radius: 6px;
+  padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
+.ux-toggle.on { background: #141413; border-color: #141413; color: #FAF9F5; }
+.ux-bar-close { border: none !important; background: transparent !important; color: #8a7b70 !important; padding: 6px !important; }
+</style>
+<script>
+(function () {
+  var hasQB = !!document.getElementById("qbList");
+  var KEY_FOCUS = "wf_fm_focus_v1";
+  var KEY_BACKUP = "wf_fm_backup_ts";
+  var REVISIT_MS = 180000;   // 回到页面时检查新版本的最小间隔（3 分钟）
+
+  /* ---------- 3. 备份提醒 ---------- */
+  function progressCount() {
+    var n = 0;
+    for (var i = 0; i < localStorage.length; i++) {
+      var k = localStorage.key(i);
+      if (!/^wf_fm_qb_ch\d+$/.test(k)) continue;
+      try {
+        var o = JSON.parse(localStorage.getItem(k) || "{}");
+        n += Object.keys(o.answers || {}).length;
+      } catch (e) {}
+    }
+    return n;
+  }
+  function mountBackup() {
+    var exportBtn = null;
+    var btns = document.querySelectorAll("button, a");
+    for (var i = 0; i < btns.length; i++) {
+      if (/导出\s*\/?\s*导入/.test(btns[i].textContent)) { exportBtn = btns[i]; break; }
+    }
+    if (!exportBtn) return;
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.closest ? e.target.closest("button, a") : null;
+      if (el && /导出/.test(el.textContent)) {
+        localStorage.setItem(KEY_BACKUP, String(Date.now()));
+        localStorage.removeItem("ux_tip_muted");   // 导出过就解除静默，下次超期再提醒
+      }
+    }, true);
+
+    var done = progressCount();
+    if (!done) return;
+    var ts = Number(localStorage.getItem(KEY_BACKUP) || 0);
+    var days = ts ? Math.floor((Date.now() - ts) / 86400000) : null;
+    if (ts && days < 7) return;
+    if (localStorage.getItem("ux_tip_muted") === "1") return;   // 用户点过「×」：一直静默，直到下次导出
+
+    var host = document.querySelector("main") || document.body;
+    var tip = document.createElement("div");
+    tip.className = "ux-tip";
+    tip.innerHTML = "<span>" + (days === null ? "还没有备份过刷题进度" : "已 " + days + " 天没有备份刷题进度") +
+      "（本机共 <b>" + done + "</b> 题记录，仅存在浏览器里）。建议导出一份 JSON 存到网盘或聊天记录。</span>" +
+      '<button type="button" class="ux-export">立即导出备份</button>' +
+      '<button type="button" class="ux-tip-x" aria-label="关闭">×</button>';
+    host.insertBefore(tip, host.firstChild);
+    var hdr = document.querySelector("header");
+    if (hdr && getComputedStyle(hdr).position === "fixed") {
+      tip.style.marginTop = (hdr.offsetHeight + 14) + "px";
+    }
+    tip.querySelector(".ux-export").addEventListener("click", function () {
+      localStorage.setItem(KEY_BACKUP, String(Date.now()));
+      localStorage.removeItem("ux_tip_muted");
+      exportBtn.click();
+      tip.remove();
+    });
+    tip.querySelector(".ux-tip-x").addEventListener("click", function (e) {
+      e.preventDefault();
+      localStorage.setItem("ux_tip_muted", "1");   // 一直静默，除非之后又导出过一次
+      tip.remove();
+    });
+  }
+
+  /* ---------- 4. 单题模式 ---------- */
+  function mountFocus() {
+    if (!hasQB) return;
+    var listEl = document.getElementById("qbList");
+    var saved = localStorage.getItem(KEY_FOCUS);
+    var isMobile = window.matchMedia("(max-width: 720px)").matches;
+    var on = saved === "1" ? true : (saved === "0" ? false : isMobile);
+
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "ux-toggle";
+    toggle.textContent = "单题模式";
+    var anchor = document.getElementById("qbOverviewBtn");
+    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(toggle, anchor.nextSibling);
+
+    var bar = document.createElement("div");
+    bar.className = "ux-bar";
+    bar.innerHTML = '<button type="button" class="ux-prev">← 上一题</button>' +
+      '<span class="ux-count">—</span>' +
+      '<button type="button" class="ux-ans">看答案</button>' +
+      '<button type="button" class="ux-next">下一题 →</button>' +
+      '<button type="button" class="ux-bar-close" aria-label="退出单题模式">×</button>';
+    document.body.appendChild(bar);
+    var countEl = bar.querySelector(".ux-count");
+    var prevBtn = bar.querySelector(".ux-prev");
+    var nextBtn = bar.querySelector(".ux-next");
+    var ansBtn = bar.querySelector(".ux-ans");
+
+    function cards() { return Array.prototype.slice.call(listEl.querySelectorAll(".qb-card")); }
+    function headOffset() {
+      var tab = document.querySelector(".qb-topbar-tabs");
+      var r = tab ? tab.getBoundingClientRect() : { bottom: 0 };
+      return Math.max(0, r.bottom + 6);
+    }
+    function currentIndex() {
+      var arr = cards(), best = 0, bestD = Infinity, off = headOffset();
+      for (var i = 0; i < arr.length; i++) {
+        var t = arr[i].getBoundingClientRect().top - off;
+        var d = t <= 4 ? Math.abs(t) : t * 1.6;
+        if (d < bestD) { bestD = d; best = i; }
+      }
+      return best;
+    }
+    function sync() {
+      var arr = cards();
+      if (!arr.length) { countEl.textContent = "—"; prevBtn.disabled = nextBtn.disabled = true; return; }
+      var i = currentIndex();
+      countEl.textContent = "第 " + (i + 1) + " / " + arr.length + " 题";
+      prevBtn.disabled = i === 0;
+      nextBtn.disabled = i === arr.length - 1;
+    }
+    function go(step) {
+      var arr = cards();
+      var i = currentIndex() + step;
+      if (i < 0 || i >= arr.length) return;
+      arr[i].scrollIntoView({ block: "start", behavior: "smooth" });
+      setTimeout(sync, 320);
+    }
+    prevBtn.addEventListener("click", function () { go(-1); });
+    nextBtn.addEventListener("click", function () { go(1); });
+    ansBtn.addEventListener("click", function () {
+      var arr = cards(); if (!arr.length) return;
+      var card = arr[currentIndex()];
+      var subj = card.querySelector("[data-toggle-subj]");
+      if (subj) { subj.click(); return; }
+      var fb = card.querySelector(".qb-feedback");
+      if (!fb) return;
+      fb.classList.add("show");
+      fb.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
+    bar.querySelector(".ux-bar-close").addEventListener("click", function () { setOn(false, true); });
+
+    function setOn(v, persist) {
+      on = v;
+      if (persist) localStorage.setItem(KEY_FOCUS, v ? "1" : "0");
+      document.body.classList.toggle("ux-focus", v);
+      toggle.classList.toggle("on", v);
+      if (v) sync();
+    }
+    toggle.addEventListener("click", function () { setOn(!on, true); });
+    setOn(on, false);
+
+    var ticking = false;
+    window.addEventListener("scroll", function () {
+      if (!on || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; if (document.body.classList.contains("mode-qb")) sync(); });
+    }, { passive: true });
+    if (window.MutationObserver) new MutationObserver(function () { if (on) sync(); }).observe(listEl, { childList: true });
+  }
+
+  // 深链：章节页支持 ?q=<题号>（学习看板的「去刷」用），自动切到题库并定位该题
+  function mountDeepLink() {
+    if (location.pathname.indexOf("/chapters/") === -1) return;
+    var m = /[?&]q=(\d+)/.exec(location.search);
+    if (!m) return;
+    var qid = m[1], tries = 0;
+    function go() {
+      var bankBtn = document.getElementById("qbTabBankBtn");
+      if (!bankBtn) return;
+      var card = document.getElementById("qb-card-" + qid);
+      if (!card || card.offsetParent === null) {
+        if (!bankBtn.classList.contains("active")) bankBtn.click();
+        if (++tries < 20) setTimeout(go, 80);
+        return;
+      }
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("mm-flash");
+      void card.offsetWidth;
+      card.classList.add("mm-flash");
+    }
+    setTimeout(go, 150);
+  }
+
+  function boot() {
+    mountBackup();
+    mountFocus();
+    mountDeepLink();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<!-- UX1-END -->
+</body>
+</html>

@@ -1,6 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
-// econfolio-v10 · 2026-12-25 增加 review.html 与 assets/review-bank.js
-const CACHE_NAME = "econfolio-v19";
+// econfolio-v21 · 2026-12-26 财管子站灌入 680 题，预缓存换成本地真实资产
+const CACHE_NAME = "econfolio-v22";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -21,6 +21,23 @@ const PRECACHE_ASSETS = [
   "./chapters/ch07.html",
   "./chapters/ch08.html",
   "./subjects/fm/index.html",
+  "./subjects/fm/assets/review-bank.js",
+  "./subjects/fm/assets/kp-index.js",
+  "./subjects/fm/assets/search-index.js",
+  "./subjects/fm/assets/site-search.js",
+  "./subjects/fm/assets/favicon.svg",
+  "./subjects/fm/review.html",
+  "./subjects/fm/exam.html",
+  "./subjects/fm/mistakes.html",
+  "./subjects/fm/stats.html",
+  "./subjects/fm/heatmap.html",
+  "./subjects/fm/chapters/ch01.html",
+  "./subjects/fm/chapters/ch02.html",
+  "./subjects/fm/chapters/ch03.html",
+  "./subjects/fm/chapters/ch04.html",
+  "./subjects/fm/chapters/ch05.html",
+  "./subjects/fm/chapters/ch06.html",
+  "./subjects/fm/chapters/ch07.html",
   "./assets/claude-note-theme.css",
   "./assets/site-search.js",
   "./assets/search-index.js",
