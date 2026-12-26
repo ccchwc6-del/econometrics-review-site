@@ -1,6 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
 // econfolio-v21 · 2026-12-26 财管子站灌入 680 题，预缓存换成本地真实资产
-const CACHE_NAME = "econfolio-v22";
+const CACHE_NAME = "econfolio-v23";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
