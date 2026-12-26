@@ -137,3 +137,22 @@ body { font-family: var(--font-sans); }
 @media (prefers-reduced-motion: reduce) {
   .qb-feedback.show, .qb-card.qb-new { animation: none !important; }
 }
+
+/* ===== v1.15 科目切换器（计量经济学 / 财务管理） ===== */
+.subject-switch {
+  display: inline-flex; gap: 2px; padding: 2px; margin-left: auto;
+  border: 1px solid #e6dfd8; border-radius: 999px; background: #f5f1ea;
+}
+.subject-switch a {
+  display: inline-flex; align-items: center; min-height: 22px; padding: 0 10px;
+  border-radius: 999px; font-size: 11.5px; letter-spacing: .01em;
+  color: #6c6a64; text-decoration: none; white-space: nowrap;
+}
+.subject-switch a[aria-current="true"] { background: #cc785c; color: #fff; font-weight: 600; }
+.subject-switch a:not([aria-current="true"]):hover { color: #a9583e; }
+@media (max-width: 560px) {
+  .subject-switch { margin-left: 0; padding: 1px; }
+  .subject-switch a { min-height: 20px; padding: 0 9px; font-size: 11px; }
+  /* 切换器占位后给列表视图补 8px 呼吸位，避免首行贴住头部 */
+  #listView { padding-top: 112px; }
+}

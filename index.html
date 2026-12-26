@@ -1248,7 +1248,7 @@ html.view-list .cf-sig-gallery { display: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="./assets/theme.css?v=1.14">
+  <link rel="stylesheet" href="./assets/theme.css?v=1.15">
 <style id="wf-rb-style">
 .wf-rb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 13px;background:#fdf6ec;
   border:1px solid #eadfce;border-left:3px solid #cc785c;border-radius:8px;font-size:12.8px;color:#6c6a64;
@@ -1271,6 +1271,10 @@ html.view-list .cf-sig-gallery { display: none; }
   <div class="brand-row">
     <a class="wordmark" href="./index.html">计量经济学</a>
     <span class="brand-sub"><span class="serif-mix">Offline Study Station ·</span> 第 1–7 章已就绪 · 综合应用已就绪</span>
+    <div class="subject-switch" role="group" aria-label="科目切换">
+      <a href="./index.html" data-subject="econ" aria-current="true">计量经济学</a>
+      <a href="./subjects/fm/index.html" data-subject="fm">财务管理</a>
+    </div>
   </div>
   <nav class="nav-row" aria-label="主导航">
     <button type="button" class="nav-btn active" id="navGallery">画廊</button>
@@ -2285,7 +2289,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.14" defer></script>
+<script src="./assets/site-search.js?v=1.15" defer></script>
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
@@ -2341,7 +2345,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.14";
+    var SITE_VERSION = "1.15";
     var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
     var box = document.createElement("div");
     box.className = "ux-toast";
@@ -2572,6 +2576,16 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+})();
+</script>
+<script data-wf-ux="subject-switch">
+(function () {
+  try { localStorage.setItem("warmfolio_subject", "econ"); } catch (e) {}
+  Array.prototype.forEach.call(document.querySelectorAll(".subject-switch a"), function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("warmfolio_subject", a.dataset.subject); } catch (e) {}
+    });
+  });
 })();
 </script>
 <script data-wf-ux="resume-bar">

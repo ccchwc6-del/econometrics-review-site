@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>财务管理 · 刷题站</title>
+<meta name="theme-color" content="#F5F0E8">
+<link rel="stylesheet" href="../../assets/theme.css?v=1.15">
+<style>
+  :root {
+    --canvas: #faf9f5; --surface: #ffffff; --hairline: #e6dfd8;
+    --ink: #141413; --body: #3d3d3a; --muted: #6c6a64; --primary: #cc785c; --primary-active: #a9583e;
+    --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-serif: Georgia, "Iowan Old Style", "Times New Roman", "Songti SC", SimSun, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--canvas); color: var(--body);
+    font-family: var(--font-sans); font-size: 14px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 26px 20px 60px; }
+  header.top { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 14px;
+    padding: 0 0 18px; border-bottom: 1px solid var(--hairline); margin-bottom: 26px; }
+  .wordmark { font-family: var(--font-serif); font-size: 15px; letter-spacing: .3em;
+    color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .top-sub { font-size: 12px; color: var(--muted); }
+  .subject-switch { display: inline-flex; gap: 2px; padding: 2px; margin-left: auto;
+    border: 1px solid var(--hairline); border-radius: 999px; background: #f5f1ea; }
+  .subject-switch a { display: inline-flex; align-items: center; min-height: 24px; padding: 0 11px;
+    border-radius: 999px; font-size: 12px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+  .subject-switch a[aria-current="true"] { background: var(--primary); color: #fff; font-weight: 600; }
+  .subject-switch a:not([aria-current="true"]):hover { color: var(--primary-active); }
+  h1 { font-family: var(--font-serif); font-size: 26px; font-weight: 500; letter-spacing: .02em;
+    color: var(--ink); margin: 0 0 6px; }
+  .lead { margin: 0 0 22px; font-size: 13px; color: var(--muted); }
+  .ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+  .ch-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px;
+    padding: 18px 16px 14px; position: relative; }
+  .ch-num { font-family: var(--font-serif); font-size: 22px; color: var(--primary); line-height: 1; }
+  .ch-title { font-size: 15.5px; font-weight: 600; color: var(--ink); margin: 8px 0 4px; }
+  .ch-desc { margin: 0 0 14px; font-size: 12.4px; color: var(--muted); line-height: 1.6; }
+  .ch-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-top: 1px dashed #eae3da; padding-top: 10px; }
+  .ch-badge { font-size: 11.5px; color: #a8532f; background: rgba(204,120,92,.10);
+    border: 1px solid rgba(204,120,92,.22); border-radius: 999px; padding: 1px 9px; }
+  .ch-total { font-size: 11.5px; color: #99948a; }
+  .note { margin-top: 26px; padding: 14px 16px; border: 1px dashed var(--hairline); border-radius: 10px;
+    background: #fdf6ec; font-size: 12.4px; color: #6f6c64; line-height: 1.75; }
+  .note b { color: var(--ink); font-weight: 600; }
+  @media (max-width: 560px) {
+    .wrap { padding: 18px 16px 48px; }
+    h1 { font-size: 22px; }
+    .top-sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wordmark" href="./index.html">财务管理</a>
+    <span class="top-sub">复习站 · P0 骨架</span>
+    <div class="subject-switch" role="group" aria-label="科目切换">
+      <a href="../../index.html" data-subject="econ">计量经济学</a>
+      <a href="./index.html" data-subject="fm" aria-current="true">财务管理</a>
+    </div>
+  </header>
+
+  <h1>第 1–7 章 · 刷题站</h1>
+  <p class="lead">章节结构已就位；题库导入后，这里会接上和计量经济学站一致的功能：分批刷题、考点快跳、断点续做、错题本、今日复习卷与学习看板。</p>
+
+  <div class="ch-grid">
+    <article class="ch-card">
+      <div class="ch-num">01</div>
+      <h2 class="ch-title">财务管理概论</h2>
+      <p class="ch-desc">总论 · 财务目标 · 环境与代理问题</p>
+      <div class="ch-foot"><span class="ch-badge">待导入</span><span class="ch-total">题量 —</span></div>
+    </article>
+    <article class="ch-card">
+      <div class="ch-num">02</div>
+      <h2 class="ch-title">货币时间价值</h2>
+      <p class="ch-desc">现值终值 · 年金 · 计息与折现</p>
+      <div class="ch-foot"><span class="ch-badge">交互版笔记已就绪</span><span class="ch-total">题量 —</span></div>
+    </article>
+    <article class="ch-card">
+      <div class="ch-num">03</div>
+      <h2 class="ch-title">长期筹资方式</h2>
+      <p class="ch-desc">股票 · 债券 · 租赁 · 成本比较</p>
+      <div class="ch-foot"><span class="ch-badge">待导入</span><span class="ch-total">题量 —</span></div>
+    </article>
+    <article class="ch-card">
+      <div class="ch-num">04</div>
+      <h2 class="ch-title">资本结构决策</h2>
+      <p class="ch-desc">杠杆 · WACC · MM 理论</p>
+      <div class="ch-foot"><span class="ch-badge">待导入</span><span class="ch-total">题量 —</span></div>
+    </article>
+    <article class="ch-card">
+      <div class="ch-num">05</div>
+      <h2 class="ch-title">投资决策</h2>
+      <p class="ch-desc">现金流量 · NPV/IRR · 风险调整</p>
+      <div class="ch-foot"><span class="ch-badge">待导入</span><span class="ch-total">题量 —</span></div>
+    </article>
+    <article class="ch-card">
+      <div class="ch-num">06</div>
+      <h2 class="ch-title">营运资本管理</h2>
+      <p class="ch-desc">现金 · 应收 · 存货 · 短期筹资</p>
+      <div class="ch-foot"><span class="ch-badge">待导入</span><span class="ch-total">题量 —</span></div>
+    </article>
+    <article class="ch-card">
+      <div class="ch-num">07</div>
+      <h2 class="ch-title">利润分配</h2>
+      <p class="ch-desc">股利政策 · 留存收益 · 股票回购</p>
+      <div class="ch-foot"><span class="ch-badge">待导入</span><span class="ch-total">题量 —</span></div>
+    </article>
+  </div>
+
+  <div class="note">
+    <b>P0 状态</b>：本页是空壳，仅用于科目切换与章节结构确认。P1 会把你发来的 7 份 docx 题库（含第 1–7 章修订版与勘误清单）解析成结构化数据后灌入，功能对齐计量经济学站。<br>
+    题库文件位置：<code>桌面 / 财务管理课件 / 题库</code>；课程笔记：<code>桌面 / 财务管理课件 / 课件</code>。
+  </div>
+</div>
+<script>
+  // 记住最近访问的科目，首页切换器据此高亮；跨科不做数据迁移
+  try { localStorage.setItem("warmfolio_subject", "fm"); } catch (e) {}
+  document.querySelectorAll(".subject-switch a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      try { localStorage.setItem("warmfolio_subject", a.dataset.subject); } catch (e) {}
+    });
+  });
+</script>
+</body>
+</html>
