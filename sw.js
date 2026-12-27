@@ -1,6 +1,6 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
 // econfolio-v21 · 2026-12-26 财管子站灌入 680 题，预缓存换成本地真实资产
-const CACHE_NAME = "econfolio-v23";
+const CACHE_NAME = "econfolio-v24";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -11,7 +11,9 @@ const PRECACHE_ASSETS = [
   "./assets/review-bank.js",
   "./heatmap.html",
   "./assets/kp-index.js",
-  "./assets/theme.css",
+  "./assets/kp-card.js?v=1.18",
+  "./assets/kp-notes.js?v=1.18",
+  "./assets/theme.css?v=1.18",
   "./chapters/ch01.html",
   "./chapters/ch02.html",
   "./chapters/ch03.html",
@@ -23,9 +25,12 @@ const PRECACHE_ASSETS = [
   "./subjects/fm/index.html",
   "./subjects/fm/assets/review-bank.js",
   "./subjects/fm/assets/kp-index.js",
+  "./subjects/fm/assets/kp-card.js?v=1.18",
+  "./subjects/fm/assets/kp-notes.js?v=1.18",
   "./subjects/fm/assets/search-index.js",
   "./subjects/fm/assets/site-search.js",
   "./subjects/fm/assets/favicon.svg",
+  "./subjects/fm/assets/theme.css?v=1.18",
   "./subjects/fm/review.html",
   "./subjects/fm/exam.html",
   "./subjects/fm/mistakes.html",

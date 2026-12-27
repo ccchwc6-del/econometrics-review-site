@@ -1761,7 +1761,7 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="../assets/theme.css?v=1.17">
+  <link rel="stylesheet" href="../assets/theme.css?v=1.18">
 </head>
 <body>
 <header class="topbar">
@@ -3474,7 +3474,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       : (q.type === "多选" ? escHtml(q.answer.split("").join("、")) : fmtText(q.answer));
 
     const kpLine = q.kp
-      ? `<div class="qb-kp"><span class="qb-kp-code">考点 ${escHtml(q.kp.code)}</span><span class="qb-kp-title">${escHtml(q.kp.title)}</span></div>`
+      ? `<div class="qb-kp" data-kp="${escHtml(q.kp.code)}"><span class="qb-kp-code">考点 ${escHtml(q.kp.code)}</span><span class="qb-kp-title">${escHtml(q.kp.title)}</span></div>`
       : "";
 
     return `<article class="qb-card" id="qb-card-${q.id}">` +
@@ -4090,7 +4090,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
 <!-- UX1-START -->
 <script src="../assets/search-index.js" defer></script>
-<script src="../assets/site-search.js?v=1.17" defer></script>
+<script src="../assets/site-search.js?v=1.18" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
@@ -4396,5 +4396,6 @@ body.mode-qb .qb-jump{display:flex}
 })();
 </script>
 <!-- UX3-END -->
+<script src="../assets/kp-card.js?v=1.18" defer></script>
 </body>
 </html>

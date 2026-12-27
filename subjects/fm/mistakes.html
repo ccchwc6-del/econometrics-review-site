@@ -145,7 +145,7 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
   .cf-sig { opacity: 1 !important; color: #666 !important; }
 }
 </style>
-  <link rel="stylesheet" href="../../assets/theme.css?v=1.17">
+  <link rel="stylesheet" href="../../assets/theme.css?v=1.18">
 </head>
 <body>
 <header class="topbar">
@@ -370,7 +370,7 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
       return `<button type="button" class="${c}" data-pv="${i}" title="Ch.${n.chMeta.num} Q${n.q.id}">${n.chMeta.num}-${n.q.id}</button>`;
     }).join("") + `</div>` : "";
     return `<article class="pv-card"><div class="pv-top"><div class="m-meta">${badgeHtml(it)}<a class="m-ch-link" href="${it.chMeta.href}">回原章 →</a></div><span class="pv-progress">第 ${pvIdx + 1} / ${items.length} 题 · 连对 ${Math.min(2, it.streak)} / 2${dueLabelOf(it) ? ` · ${dueLabelOf(it)}` : ""}</span></div>` +
-      `<div class="m-stem">${fmtText(x.stem)}</div>` + body +
+      `<div class="m-stem">${fmtText(x.stem)}</div>${kpBadge(x.kp)}` + body +
       `<div class="pv-nav"><button type="button" class="btn-sub" data-pvnav="-1"${pvIdx === 0 ? " disabled" : ""}>← 上一题</button>` +
       `<button type="button" class="btn-quiet" data-pvgl="1">${pvGridOpen ? "收起总览" : "刷题总览"}（${items.length}）</button>` +
       `<button type="button" class="btn-primary" data-pvnav="1"${pvIdx === items.length - 1 ? " disabled" : ""}>下一题 →</button></div>` + grid + `</article>`;
@@ -454,7 +454,7 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
         body = `<div class="m-actions"><button type="button" class="btn-sub" data-ans="${it.key}">${open?"收起参考答案":"显示参考答案"}</button><button type="button" class="btn-sub${it.mastered?" active-ok":""}" data-ok="${it.key}">已掌握</button><button type="button" class="btn-sub${!it.mastered?" active-bad":""}" data-rest="${it.key}">未掌握</button></div>`;
       }
       const fbCls = "m-feedback" + (open?" show":"") + (res?(res.ok?" ok":" bad"):"");
-      return `<article class="m-card${idx===focusedIdx?" is-focused":""}${it.mastered?" is-mastered":""}" data-idx="${idx}"><div class="m-head"><div class="m-meta">${badges}<a class="m-ch-link" href="${it.chMeta.href}">回原章 →</a></div><span class="streak-pill">连对 <strong>${Math.min(2,it.streak)} / 2</strong>${dueLabelOf(it) ? ` · <span class="due-pill${it.dueToday ? "" : " later"}">${dueLabelOf(it)}</span>` : ""}</span></div><div class="m-stem">${fmtText(x.stem)}</div>${body}<div class="${fbCls}"><div><strong>参考答案：</strong>${fmtText(x.answer)}</div><div>${fmtText(x.analysis||"")}</div></div></article>`;
+      return `<article class="m-card${idx===focusedIdx?" is-focused":""}${it.mastered?" is-mastered":""}" data-idx="${idx}"><div class="m-head"><div class="m-meta">${badges}<a class="m-ch-link" href="${it.chMeta.href}">回原章 →</a></div><span class="streak-pill">连对 <strong>${Math.min(2,it.streak)} / 2</strong>${dueLabelOf(it) ? ` · <span class="due-pill${it.dueToday ? "" : " later"}">${dueLabelOf(it)}</span>` : ""}</span></div><div class="m-stem">${fmtText(x.stem)}</div>${kpBadge(x.kp)}${body}<div class="${fbCls}"><div><strong>参考答案：</strong>${fmtText(x.answer)}</div><div>${fmtText(x.analysis||"")}</div></div></article>`;
     }).join("");
     bindCards(listEl);
   }
@@ -600,7 +600,7 @@ footer.cf-sig-footer { margin-top: 44px; padding-top: 20px; border-top: 1px soli
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.17" defer></script>
+<script src="./assets/site-search.js?v=1.18" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
@@ -823,5 +823,17 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
+<script>
+/* 考点徽章：交给 kp-card.js 增强成可展开的速览卡 */
+function kpBadge(kp) {
+  if (!kp) return "";
+  var code = typeof kp === "string" ? kp : (kp.code || "");
+  if (!code) return "";
+  var title = typeof kp === "string" ? "" : (kp.title || "");
+  return '<div class="qb-kp" data-kp="' + code + '"><span class="qb-kp-code">考点 ' + code +
+    '</span><span class="qb-kp-title">' + title + "</span></div>";
+}
+</script>
+<script src="assets/kp-card.js?v=1.18" defer></script>
 </body>
 </html>

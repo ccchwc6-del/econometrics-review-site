@@ -72,7 +72,7 @@ h2{font-size:18px; margin:0 0 6px; color:var(--ink)}
 .wrong-item b{color:var(--ink)}
 .empty{color:var(--muted); font-size:13.5px}
 </style>
-  <link rel="stylesheet" href="./assets/theme.css?v=1.17">
+  <link rel="stylesheet" href="./assets/theme.css?v=1.18">
 </head>
 <body>
 <header>
@@ -105,6 +105,7 @@ h2{font-size:18px; margin:0 0 6px; color:var(--ink)}
     <div class="progress"><i id="bar"></i></div>
     <div class="meta" id="qmeta"></div>
     <div class="stem" id="stem"></div>
+    <div class="kp-slot" id="kpSlot"></div>
     <div id="opts"></div>
     <div class="fb" id="fb" hidden></div>
     <button class="btn" id="btnNext" hidden>下一题</button>
@@ -126,6 +127,17 @@ h2{font-size:18px; margin:0 0 6px; color:var(--ink)}
 </main>
 
 <script src="./assets/review-bank.js"></script>
+<script>
+/* 考点徽章：交给 kp-card.js 增强成可展开的速览卡 */
+function kpBadge(kp) {
+  if (!kp) return "";
+  var code = typeof kp === "string" ? kp : (kp.code || "");
+  if (!code) return "";
+  var title = typeof kp === "string" ? "" : (kp.title || "");
+  return '<div class="qb-kp" data-kp="' + code + '"><span class="qb-kp-code">考点 ' + code +
+    '</span><span class="qb-kp-title">' + title + "</span></div>";
+}
+</script>
 <script>
 (function () {
   var DAY = 86400000, GAP_DAYS = 3, TOTAL = 20;
@@ -300,8 +312,10 @@ h2{font-size:18px; margin:0 0 6px; color:var(--ink)}
     m.innerHTML = '<span class="tag">第 ' + (S.idx + 1) + " / " + S.plan.length + " 题</span>" +
       '<span class="tag">第 ' + q.ch + " 章 · Q" + q.id + "</span>" +
       '<span class="tag">' + q.type + "</span>" +
-      (q.kp ? '<span class="tag">考点 ' + q.kp + "</span>" : "");
+      "";
     document.getElementById("stem").textContent = q.stem;
+    var kpSlot = document.getElementById("kpSlot");
+    if (kpSlot) kpSlot.innerHTML = (window.kpBadge && q.kp) ? window.kpBadge(q.kp) : "";
     var opts = document.getElementById("opts");
     opts.innerHTML = "";
     var keys = Object.keys(q.options || {});
@@ -452,5 +466,6 @@ h2{font-size:18px; margin:0 0 6px; color:var(--ink)}
   }
 })();
 </script>
+<script src="assets/kp-card.js?v=1.18" defer></script>
 </body>
 </html>

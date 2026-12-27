@@ -205,7 +205,7 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
   .cf-sig { opacity: 1 !important; color: #666 !important; }
 }
 </style>
-  <link rel="stylesheet" href="./assets/theme.css?v=1.17">
+  <link rel="stylesheet" href="./assets/theme.css?v=1.18">
 </head>
 <body>
 <header class="topbar">
@@ -504,7 +504,7 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
       const sel = new Set(Array.isArray(ans)?ans:(ans?[ans]:[]));
       body = `<div class="opt-list">` + Object.entries(it.options||{}).map(([k,v]) => `<button type="button" class="opt-btn${sel.has(k)?" selected":""}" data-o="${k}"><strong>${k}.</strong><span>${esc(v)}</span></button>`).join("") + `</div>`;
     } else body = `<textarea class="draft-area" id="exS" placeholder="记录解题要点…">${esc(ans&&ans.draft||"")}</textarea>`;
-    document.getElementById("qCard").innerHTML = `<div style="font-size:12px;color:var(--muted);">第 ${sess.cur+1} / ${sess.items.length} 题 · Ch.0${it.ch} · ${esc(it.kind==="var"?"变式":it.type)}</div><div class="q-stem">${esc(it.stem)}</div>${body}`;
+    document.getElementById("qCard").innerHTML = `<div style="font-size:12px;color:var(--muted);">第 ${sess.cur+1} / ${sess.items.length} 题 · Ch.0${it.ch} · ${esc(it.kind==="var"?"变式":it.type)}</div><div class="q-stem">${esc(it.stem)}</div>${kpBadge(it.kp)}${body}`;
     document.querySelectorAll("#qCard .opt-btn").forEach(b => b.addEventListener("click", () => {
       if (it.type==="多选") { const s = new Set(Array.isArray(sess.answers[sess.cur])?sess.answers[sess.cur]:[]); s.has(b.dataset.o)?s.delete(b.dataset.o):s.add(b.dataset.o); sess.answers[sess.cur]=Array.from(s).sort(); }
       else sess.answers[sess.cur] = b.dataset.o;
@@ -891,7 +891,7 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
 
     meta.innerHTML = `<span class="badge">第 ${qzCur + 1} / ${qzOrder.length} 题</span><span class="badge">Ch.0${q.ch}</span><span class="badge">${esc(q.type === "简答" ? "简答 · 分析" : q.type)}</span>` +
       (rec ? (rec.correct ? `<span class="badge badge-ok">${rec.self ? "已掌握" : "已答对"}</span>` : `<span class="badge badge-bad">${rec.self ? "没掌握" : "答错了"}</span>`) : "");
-    stem.innerHTML = esc(q.stem).replace(/\n/g, "<br>");
+    stem.innerHTML = esc(q.stem).replace(/\n/g, "<br>") + kpBadge(q.kp);
 
     if (qzIsObj(q)) {
       opts.innerHTML = Object.keys(q.options || {}).map(k => {
@@ -1270,7 +1270,7 @@ body.qz-ov-open .qz-ov-fab { opacity: 0; pointer-events: none; }
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.17" defer></script>
+<script src="./assets/site-search.js?v=1.18" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
@@ -1493,5 +1493,17 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
+<script>
+/* 考点徽章：交给 kp-card.js 增强成可展开的速览卡 */
+function kpBadge(kp) {
+  if (!kp) return "";
+  var code = typeof kp === "string" ? kp : (kp.code || "");
+  if (!code) return "";
+  var title = typeof kp === "string" ? "" : (kp.title || "");
+  return '<div class="qb-kp" data-kp="' + code + '"><span class="qb-kp-code">考点 ' + code +
+    '</span><span class="qb-kp-title">' + title + "</span></div>";
+}
+</script>
+<script src="assets/kp-card.js?v=1.18" defer></script>
 </body>
 </html>
