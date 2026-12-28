@@ -49,3 +49,10 @@
   .kpc-panel { max-height: 54vh; padding: 11px 12px; }
   .kpc-bullets { font-size: 13px; }
 }
+
+/* v1.22 设计小修（与 assets/theme.css 同步）：小字下限/触控44 */
+.kpc-meta { font-size: 12.5px; }
+.kpc-tag { font-size: 11px; }
+.kpc-tip { font-size: 12px; }
+.qb-kp-caret { font-size: 12px; }
+.qb-kp-btn { min-height: 44px; }
