@@ -1248,7 +1248,7 @@ html.view-list .cf-sig-gallery { display: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="./assets/theme.css?v=1.25">
+  <link rel="stylesheet" href="./assets/theme.css?v=1.26">
 <style id="wf-rb-style">
 .wf-rb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 13px;background:#fdf6ec;
   border:1px solid #eadfce;border-left:3px solid #cc785c;border-radius:8px;font-size:12.8px;color:#6c6a64;
@@ -1266,7 +1266,7 @@ html.view-list .cf-sig-gallery { display: none; }
 </style>
 <!-- font-scale-widget v1.21: 全站字号调整 A-/A/A+ -->
 <style>
-#fs-widget{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.94);border:1px solid #d6ccc0;border-radius:999px;box-shadow:0 4px 16px rgba(46,41,37,.16);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#fs-widget{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.94);border:1px solid #d6ccc0;border-radius:999px;box-shadow:0 4px 16px rgba(46,41,37,.16);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
 #fs-widget button{min-width:44px;min-height:44px;padding:0 8px;border:0;background:transparent;color:#2e2925;font-size:15px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #fs-widget button:active{background:rgba(204,120,92,.18)}
 #fs-widget button:disabled{opacity:.35;cursor:default}
@@ -2327,11 +2327,11 @@ html.view-list .cf-sig-gallery { display: none; }
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.25" defer></script>
+<script src="./assets/site-search.js?v=1.26" defer></script>
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
-  z-index: 1200; display: flex; align-items: center; gap: 8px; width: max-content;
+  z-index: 1300; pointer-events: auto; display: flex; align-items: center; gap: 8px; width: max-content;
   max-width: calc(100vw - 24px); box-sizing: border-box;
   background: #141413; color: #FAF9F5; border-radius: 999px; padding: 8px 8px 8px 16px;
   font-size: 13px; box-shadow: 0 10px 30px rgba(20,20,19,.24); transition: transform .28s ease; }
@@ -2341,7 +2341,7 @@ body.ux-focus .ux-toast { bottom: 84px; }
 .ux-toast button { flex: 0 0 auto; border: none; background: #CC785C; color: #fff; border-radius: 999px;
   padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .ux-toast .ux-x { background: transparent; color: #C9C3B8; font-weight: 400; font-size: 18px;
-  line-height: 1; min-width: 34px; min-height: 34px; padding: 0; display: inline-flex;
+  line-height: 1; min-width: 44px; min-height: 44px; padding: 0; display: inline-flex;
   align-items: center; justify-content: center; }
 
 /* ===== 3. 备份提醒 ===== */
@@ -2352,7 +2352,7 @@ body.ux-focus .ux-toast { bottom: 84px; }
 .ux-tip button { border: 1px solid rgba(169,88,62,.4); background: #fff; color: #a9583e;
   border-radius: 6px; padding: 4px 10px; font-size: 12.5px; cursor: pointer; }
 .ux-tip .ux-tip-x { margin-left: auto; border: none; background: transparent; color: #8a7b70;
-  min-width: 34px; min-height: 34px; font-size: 17px; line-height: 1; padding: 0;
+  min-width: 44px; min-height: 44px; font-size: 17px; line-height: 1; padding: 0;
   display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
 
 /* ===== 4. 单题模式（手机友好） ===== */
@@ -2383,22 +2383,25 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.25";
+    var SITE_VERSION = "1.26";
     var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
     var box = document.createElement("div");
     box.className = "ux-toast";
     box.innerHTML = '<span class="ux-msg">站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
       '<button type="button" class="ux-x" aria-label="关闭提示">×</button>';
     document.body.appendChild(box);
-    var msgEl = box.querySelector(".ux-msg");
-    function hide() { box.classList.remove("show"); }
+    var msgEl = box.querySelector(".ux-msg"); var pendingVer = null;
+    function ack(v){ try{ if(v) localStorage.setItem(KEY_ACK, v); }catch(e){} }
+    function hide() { box.classList.remove("show"); box.style.display = "none"; }
     box.querySelector(".ux-x").addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
-      hide();
+      ack(pendingVer); hide();
     });
     box.querySelector(".ux-go").addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
-      location.reload();
+      ack(pendingVer); hide();
+      var u = new URL(location.href); u.searchParams.set("v", pendingVer || SITE_VERSION);
+      location.replace(u.toString());
     });
 
     function base() {
@@ -2412,10 +2415,12 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
           if (!d || !d.v) return;
-          if (d.v === SITE_VERSION) return;                      // 本地页面已是最新
+          var cmp = (function(a,b){var x=String(a).split("."),y=String(b).split(".");
+            for(var i=0;i<Math.max(x.length,y.length);i++){var n=(parseInt(x[i],10)||0)-(parseInt(y[i],10)||0);if(n)return n;}return 0;})(d.v, SITE_VERSION);
+          if (cmp <= 0) { ack(SITE_VERSION); hide(); return; }   // 版本一致/更旧：不提示
           if (!allowPrompt) return;                              // 刚打开就发现新旧混搭：静默，不弹
           if (localStorage.getItem(KEY_ACK) === d.v) return;     // 这个版本提示过一次，永久不再弹
-          localStorage.setItem(KEY_ACK, d.v);
+          pendingVer = d.v; ack(d.v);
           msgEl.textContent = "站点有新版本";
           box.title = "当前页面 " + SITE_VERSION + " · 线上 " + d.v;
           box.classList.add("show");
@@ -2669,6 +2674,6 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
-<script src="assets/ultimate.js?v=1.25" defer></script>
+<script src="assets/ultimate.js?v=1.26" defer></script>
 </body>
 </html>
