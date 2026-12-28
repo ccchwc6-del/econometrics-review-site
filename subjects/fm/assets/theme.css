@@ -90,3 +90,28 @@ body.page-leaving{opacity:0;transition:opacity .16s ease-in}
   body{animation:none}
   body.page-leaving{opacity:1;transition:none}
 }
+
+/* ===== v1.25 考点卡底部抽屉（两科 theme.css 同步） ===== */
+.kpc-backdrop{position:fixed;inset:0;z-index:2000;background:rgba(30,25,20,.45);
+ opacity:0;transition:opacity .22s ease}
+.kpc-backdrop.is-in{opacity:1}
+.kpc-backdrop:not(.is-in){pointer-events:none}
+.kpc-backdrop[hidden],.kpc-panel[hidden]{display:none!important}
+.kpc-panel.kpc-sheet{position:fixed;left:0;right:0;bottom:0;margin:0 auto;z-index:2001;
+ max-width:720px;max-height:78dvh;overflow:auto;overscroll-behavior:contain;
+ border-radius:16px 16px 0 0;padding:6px 18px calc(16px + env(safe-area-inset-bottom,0px));
+ box-shadow:0 -12px 40px rgba(0,0,0,.22);animation:none;
+ transform:translateY(105%);transition:transform .26s cubic-bezier(.32,.72,.24,1)}
+.kpc-panel.kpc-sheet.is-in{transform:translateY(0)}
+.kpc-panel.kpc-sheet.is-drag{transition:none}
+.kpc-panel.kpc-sheet:not(.is-in){pointer-events:none}
+.kpc-panel.kpc-sheet:focus{outline:none}
+.kpc-grab{height:22px;margin:0 -18px 2px;cursor:grab;touch-action:none;position:relative}
+.kpc-grab::before{content:"";position:absolute;left:50%;top:8px;width:40px;height:5px;
+ margin-left:-20px;border-radius:999px;background:rgba(140,130,118,.45)}
+.kpc-sheet .kpc-head{touch-action:none}
+.kpc-sheet .kpc-jump{display:inline-flex;align-items:center;min-height:44px}
+@media (prefers-reduced-motion: reduce){
+ .kpc-backdrop,.kpc-panel.kpc-sheet{transition:none}
+}
+.wf-flash-h{background:#fff3c4!important;transition:background .45s ease}
