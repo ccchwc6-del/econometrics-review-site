@@ -1248,7 +1248,7 @@ html.view-list .cf-sig-gallery { display: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="./assets/theme.css?v=1.28">
+  <link rel="stylesheet" href="./assets/theme.css?v=1.30">
 <style id="wf-rb-style">
 .wf-rb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 13px;background:#fdf6ec;
   border:1px solid #eadfce;border-left:3px solid #cc785c;border-radius:8px;font-size:12.8px;color:#6c6a64;
@@ -1264,7 +1264,7 @@ html.view-list .cf-sig-gallery { display: none; }
   .wf-rb .wf-rb-tag{display:none}
 }
 </style>
-<!-- font-scale-widget v1.28: 全站字号调整，默认收起为小A图标 -->
+<!-- font-scale-widget v1.29: 全站字号调整，默认收起为小A图标 -->
 <style>
 #fs-widget{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.88);border:1px solid rgba(214,204,192,.8);border-radius:999px;box-shadow:0 2px 10px rgba(46,41,37,.10);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transition:box-shadow .2s ease,background .2s ease}
 #fs-widget.fs-open{background:rgba(250,249,245,.96);box-shadow:0 4px 16px rgba(46,41,37,.16)}
@@ -2343,7 +2343,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.28" defer></script>
+<script src="./assets/site-search.js?v=1.30" defer></script>
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
@@ -2399,46 +2399,100 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.28";
-    var KEY_ACK = "ux_ack_ver";          // 已经提示/确认过的远端版本（只增不减，避免反复弹）
+    var SITE_VERSION = "1.30";
+    var KEY_ACK = "ux_ack_ver";
+    var dismissed = false;
+    try { dismissed = sessionStorage.getItem("ux_dismissed_ver") === SITE_VERSION; } catch (e) {}
+    document.querySelectorAll(".ux-toast").forEach(function (el) { el.remove(); });
     var box = document.createElement("div");
     box.className = "ux-toast";
     box.innerHTML = '<span class="ux-msg">站点有新版本</span><button type="button" class="ux-go">立即刷新</button>' +
       '<button type="button" class="ux-x" aria-label="关闭提示">×</button>';
     document.body.appendChild(box);
     var msgEl = box.querySelector(".ux-msg"); var pendingVer = null;
-    function ack(v){ try{ if(v) localStorage.setItem(KEY_ACK, v); }catch(e){} }
-    function hide() { box.classList.remove("show"); box.style.display = "none"; }
+    function cmpVer(a, b) {
+      var x = String(a).split("."), y = String(b).split(".");
+      for (var i = 0; i < Math.max(x.length, y.length); i++) {
+        var n = (parseInt(x[i], 10) || 0) - (parseInt(y[i], 10) || 0);
+        if (n) return n;
+      }
+      return 0;
+    }
+    function ack(v) {
+      if (!v) return;
+      try {
+        var cur = localStorage.getItem(KEY_ACK);
+        if (!cur || cmpVer(v, cur) > 0) localStorage.setItem(KEY_ACK, v);
+      } catch (e) {}
+    }
+    function hide() { dismissed = true; box.classList.remove("show"); box.remove(); }
+    function dismiss() {
+      ack(pendingVer || SITE_VERSION);
+      try { sessionStorage.setItem("ux_dismissed_ver", pendingVer || SITE_VERSION); } catch (e) {}
+      hide();
+    }
     box.querySelector(".ux-x").addEventListener("click", function (e) {
-      e.preventDefault(); e.stopPropagation();
-      ack(pendingVer); hide();
+      e.preventDefault(); e.stopPropagation(); dismiss();
     });
     box.querySelector(".ux-go").addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation();
-      ack(pendingVer); hide();
-      var u = new URL(location.href); u.searchParams.set("v", pendingVer || SITE_VERSION);
-      location.replace(u.toString());
+      var target = pendingVer || SITE_VERSION;
+      ack(target);
+      try { sessionStorage.setItem("ux_dismissed_ver", target); } catch (err) {}
+      hide();
+      var u = new URL(location.href); u.searchParams.set("v", target);
+      var go = function () { location.replace(u.toString()); };
+      // 清旧缓存再刷新，避免旧 SW/HTTP 缓存把旧页面又送回来
+      var done = false, finish = function () { if (!done) { done = true; go(); } };
+      setTimeout(finish, 900);
+      try {
+        var jobs = [];
+        if (window.caches) jobs.push(caches.keys().then(function (ks) {
+          return Promise.all(ks.map(function (k) { return caches.delete(k); }));
+        }));
+        if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+          jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) {
+            return Promise.all(rs.map(function (r) { return r.update().catch(function () {}); }));
+          }));
+        }
+        Promise.all(jobs).then(finish).catch(finish);
+      } catch (err) { finish(); }
     });
-
     function base() {
-      return location.pathname.indexOf("/chapters/") !== -1 ? "../" : "./";
+      var p = location.pathname;
+      if (p.indexOf("/subjects/fm/chapters/") !== -1) return "../../../";
+      if (p.indexOf("/subjects/fm/") !== -1) return "../../";
+      if (p.indexOf("/chapters/") !== -1) return "../";
+      return "./";
     }
-    // allowPrompt=false：仅用于「刚加载页面」时探测——页面本身是缓存的旧 HTML 也先不打扰，
-    // 因为用户下次打开自然就是新版；只有「页面已经开着、期间线上发了新版」才值得提醒。
+    // URL 带 ?v= 且本站已是该版本：清参数、记 ack，不再弹
+    try {
+      var qv = new URL(location.href).searchParams.get("v");
+      if (qv && cmpVer(SITE_VERSION, qv) >= 0) {
+        ack(SITE_VERSION);
+        var clean = new URL(location.href); clean.searchParams.delete("v");
+        history.replaceState(null, "", clean.toString());
+      }
+    } catch (e) {}
     function check(allowPrompt) {
+      if (dismissed) return;
       if (!/^https?:$/.test(location.protocol)) return;
       fetch(base() + "version.json?t=" + Date.now(), { cache: "no-store" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (d) {
-          if (!d || !d.v) return;
-          var cmp = (function(a,b){var x=String(a).split("."),y=String(b).split(".");
-            for(var i=0;i<Math.max(x.length,y.length);i++){var n=(parseInt(x[i],10)||0)-(parseInt(y[i],10)||0);if(n)return n;}return 0;})(d.v, SITE_VERSION);
-          if (cmp <= 0) { ack(SITE_VERSION); hide(); return; }   // 版本一致/更旧：不提示
-          if (!allowPrompt) return;                              // 刚打开就发现新旧混搭：静默，不弹
-          if (localStorage.getItem(KEY_ACK) === d.v) return;     // 这个版本提示过一次，永久不再弹
+          if (!d || !d.v || dismissed) return;
+          if (cmpVer(d.v, SITE_VERSION) <= 0) { ack(SITE_VERSION); hide(); return; }
+          if (!allowPrompt) return;
+          var acked = null;
+          try { acked = localStorage.getItem(KEY_ACK); } catch (e) {}
+          if (acked && cmpVer(acked, d.v) >= 0) return;
+          try {
+            if (sessionStorage.getItem("ux_dismissed_ver") === d.v) return;
+          } catch (e) {}
           pendingVer = d.v; ack(d.v);
           msgEl.textContent = "站点有新版本";
           box.title = "当前页面 " + SITE_VERSION + " · 线上 " + d.v;
+          if (!box.isConnected) document.body.appendChild(box);
           box.classList.add("show");
         })
         .catch(function () {});
@@ -2446,8 +2500,8 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     check(false);
     var last = Date.now();
     document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState !== "visible") return;
-      if (Date.now() - last < REVISIT_MS) return;   // 节流
+      if (document.visibilityState !== "visible" || dismissed) return;
+      if (Date.now() - last < REVISIT_MS) return;
       last = Date.now();
       check(true);
     });
@@ -2690,6 +2744,6 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
-<script src="assets/ultimate.js?v=1.28" defer></script>
+<script src="assets/ultimate.js?v=1.30" defer></script>
 </body>
 </html>
