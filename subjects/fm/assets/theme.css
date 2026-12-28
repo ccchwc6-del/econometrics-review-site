@@ -116,7 +116,7 @@ body.page-leaving{opacity:0;transition:opacity .16s ease-in}
 }
 .wf-flash-h{background:#fff3c4!important;transition:background .45s ease}
 
-/* ===== v1.28 夜览修复：全变量深色 + 硬编码浅底兜底（浅色不变） ===== */
+/* ===== v1.29 夜览修复：全变量深色 + 硬编码浅底兜底（浅色不变） ===== */
 html[data-theme="dark"]{
  color-scheme:dark;
  --canvas:#171512;--stone:#171512;--paper:#221f1a;--bg:#171512;
@@ -187,3 +187,30 @@ html[data-theme="dark"] code,html[data-theme="dark"] pre{background:#100e0c!impo
 html[data-theme="dark"] ::placeholder{color:#a89f92!important}
 html[data-theme="dark"] .edge-ticks,html[data-theme="dark"] .edge-ticks *{color:#beb5a6!important}
 html[data-theme="dark"] .edge-ticks .active{color:#f0b08f!important}
+
+/* ===== v1.29 banner + gallery bottom overlap fix ===== */
+.ux-toast{pointer-events:auto!important;touch-action:manipulation}
+.ux-toast button{pointer-events:auto!important;touch-action:manipulation;cursor:pointer}
+.gallery-info{max-height:calc(100dvh - 215px);overflow-y:auto;overscroll-behavior:contain;
+ scrollbar-width:none;padding-bottom:6px}
+.gallery-info::-webkit-scrollbar{display:none}
+.gallery-footer{left:72px;bottom:16px;width:min(40vw,420px);box-sizing:border-box;
+ padding:8px 12px 8px 4px;border-radius:10px;
+ background:color-mix(in srgb,var(--paper,#faf9f5) 88%,transparent);
+ -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.total-prog-line{flex-wrap:wrap;row-gap:2px;line-height:1.5}
+.gallery-hint-row{flex-wrap:wrap;row-gap:4px;line-height:1.6}
+.gallery-hint{flex:1 1 180px;min-width:0}
+.g-stats-line,.type-legend{row-gap:4px;line-height:1.6}
+.g-progress{line-height:1.6}
+@media (max-height:780px){
+ .gallery-info{top:44%;max-height:calc(100dvh - 200px)}
+ .g-num{font-size:40px}.g-title{font-size:22px}
+ .g-summary{margin-bottom:12px}.g-progress{margin-top:10px}.g-cta{margin-top:12px}
+}
+@media (max-width:819px){
+ .gallery-info{bottom:132px;max-height:calc(100dvh - 260px)}
+ .gallery-footer{left:64px;right:12px;bottom:10px;width:auto;padding-right:8px}
+ .gallery-hint-row{display:flex!important}
+ .gallery-hint{flex-basis:140px;font-size:11px}
+}
