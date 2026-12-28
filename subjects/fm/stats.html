@@ -119,7 +119,7 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
   .exam-row { grid-template-columns: 1fr 74px 54px; grid-template-areas: "date bar score" ". total time"; }
 }
 </style>
-  <link rel="stylesheet" href="../../assets/theme.css?v=1.22">
+  <link rel="stylesheet" href="../../assets/theme.css?v=1.23">
 <!-- font-scale-widget v1.21: 全站字号调整 A-/A/A+ -->
 <style>
 #fs-widget{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.94);border:1px solid #d6ccc0;border-radius:999px;box-shadow:0 4px 16px rgba(46,41,37,.16);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -207,6 +207,11 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
     <div>数据来源：<code>wf_fm_qb_chN</code> · <code>wf_fm_mistake_meta_v1</code> · <code>wf_fm_exam_history_v1</code></div>
     <span data-wf-sig="author">— 我的学习站</span>
   </footer>
+<section class="card" id="ultTiming"><h2>答题计时</h2><div id="ultTimingBody">暂无复习卷计时记录，去刷一组今日复习后这里会显示平均每题用时。</div></section>
+<script>(function(){try{var k=location.pathname.indexOf("/fm/")>=0?"wf_fm_review_log_v1":"warmfolio_review_log_v1";
+var log=JSON.parse(localStorage.getItem(k)||"[]");if(log.length){var secs=log.reduce(function(s,x){return s+(x.secs||x.seconds||0)},0);
+var n=log.reduce(function(s,x){return s+(x.total||x.count||20)},0);
+document.getElementById("ultTimingBody").textContent="最近 "+log.length+" 组复习卷总用时 "+Math.round(secs/60)+" 分钟，平均每题 "+Math.round(secs/Math.max(1,n))+" 秒。";}}catch(e){}})();</script>
 </main>
 
 <script>
@@ -390,7 +395,7 @@ footer.cf { margin-top: 26px; border-top: 1px solid var(--hairline); padding-top
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.22" defer></script>
+<script src="./assets/site-search.js?v=1.23" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
@@ -613,5 +618,6 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
+<script src="../../assets/ultimate.js?v=1.23" defer></script>
 </body>
 </html>

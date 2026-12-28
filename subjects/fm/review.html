@@ -79,7 +79,7 @@ header .back{display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:560px){main{padding:16px 12px calc(90px + env(safe-area-inset-bottom,0px))}header{padding:8px 12px}.card{padding:16px 14px}h2{font-size:17px}}
 @media (max-width:420px){.plan{grid-template-columns:repeat(2,1fr)}.stem{font-size:15.5px}.opt{padding:12px}.row{flex-wrap:wrap}}
 </style>
-  <link rel="stylesheet" href="../../assets/theme.css?v=1.22">
+  <link rel="stylesheet" href="../../assets/theme.css?v=1.23">
 <!-- font-scale-widget v1.21: 全站字号调整 A-/A/A+ -->
 <style>
 #fs-widget{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.94);border:1px solid #d6ccc0;border-radius:999px;box-shadow:0 4px 16px rgba(46,41,37,.16);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -135,12 +135,15 @@ header .back{display:inline-flex;align-items:center;min-height:44px}
       <div><b id="nWrong">–</b><span>答错待二刷</span></div>
       <div><b id="nWeak">–</b><span>薄弱考点</span></div>
       <div><b id="nFresh">–</b><span>还没做过</span></div>
+      <div><b id="nFav">–</b><span>收藏标记</span></div>
     </div>
     <button class="btn" id="btnStart">开始复习（20 题）</button>
     <div class="row">
       <button class="btn ghost" id="btnResume" hidden>继续上次</button>
       <a class="btn ghost" href="./heatmap.html" style="text-decoration:none">考点热力图</a>
       <a class="btn ghost" href="./mistakes.html" style="text-decoration:none">错题本</a>
+      <a class="btn ghost" href="./review.html?mode=weak" style="text-decoration:none">薄弱考点专卷</a>
+      <a class="btn ghost" href="./review.html?mode=fav" style="text-decoration:none">收藏专卷</a>
     </div>
     <p class="hint" id="introHint">做完会顺手更新章节进度和下次复习时间。</p>
   </section>
@@ -185,7 +188,7 @@ function kpBadge(kp) {
 </script>
 <script>
 (function () {
-  var DAY = 86400000, GAP_DAYS = 3, TOTAL = 20;
+  var DAY = 86400000, LADDER = [1,2,4,7,15,30], TOTAL = 20; // 艾宾浩斯阶梯(天)
   var BANK = window.__REVIEW_BANK || { qs: [] };
   var QS = BANK.qs || [];
   var BYKEY = {};
@@ -218,13 +221,14 @@ function kpBadge(kp) {
   /* ---------- 组卷 ---------- */
   function analyse() {
     var ans = allAnswers(), meta = loadMeta().items, now = Date.now();
-    var due = [], wrong = [], fresh = [], kpStat = {};
+    var due = [], wrong = [], fresh = [], fav = [], kpStat = {}; var MODE = new URLSearchParams(location.search).get("mode") || "";
     QS.forEach(function (q) {
       var key = q.ch + ":" + q.id, rec = ans[key], m = meta[key];
       if (rec && typeof rec.correct === "boolean") {
         var s = kpStat[q.ch + "|" + q.kp] || (kpStat[q.ch + "|" + q.kp] = { done: 0, ok: 0 });
         s.done++; if (rec.correct) s.ok++;
       }
+      try{var _st=JSON.parse(ls((META_KEY.indexOf("fm")>=0?"wf_fm_qb_ch":"warmfolio_qb_ch")+q.ch)||"{}"); if(_st.flagged&&_st.flagged[q.id]) fav.push(q);}catch(e){}
       if (m && !m.mastered && Number(m.due || 0) <= now) { due.push(q); return; }
       if (rec && rec.correct === false) { wrong.push(q); return; }
       if (!rec) fresh.push(q);
@@ -259,9 +263,11 @@ function kpBadge(kp) {
     if (plan.length < TOTAL) {
       push(QS.filter(function (q) { return !used[q.ch + ":" + q.id]; }), TOTAL - plan.length);
     }
+    if (MODE==="weak") { var wp=[]; weakKp.forEach(function(k){var pp=k.split("|"); QS.forEach(function(q){if(q.ch===Number(pp[0])&&q.kp===pp[1]&&wp.length<TOTAL)wp.push(q);});}); plan=wp; }
+    if (MODE==="fav") plan=fav.slice(0,TOTAL);
     return {
       plan: plan.slice(0, TOTAL),
-      stats: { due: due.length, wrong: wrong.length, weak: weakKp.length, fresh: fresh.length }
+      stats: { due: due.length, wrong: wrong.length, weak: weakKp.length, fresh: fresh.length, fav: fav.length }
     };
   }
 
@@ -313,10 +319,10 @@ function kpBadge(kp) {
     var meta = loadMeta(), key = q.ch + ":" + q.id;
     var it = meta.items[key] || { streak: 0, mastered: false };
     var streak = ok ? Number(it.streak || 0) + 1 : 0;
-    var mastered = ok && streak >= 2;
+    var mastered = ok && streak >= LADDER.length;
     meta.items[key] = {
       streak: streak, mastered: mastered,
-      due: mastered ? null : (ok ? startOfToday() + GAP_DAYS * DAY : Date.now()),
+      due: mastered ? null : (ok ? startOfToday() + LADDER[Math.min(streak-1,LADDER.length-1)] * DAY : Date.now()),
       lastTs: Date.now(), lastOk: ok
     };
     saveMeta(meta);
@@ -335,6 +341,7 @@ function kpBadge(kp) {
     document.getElementById("nWrong").textContent = a.stats.wrong;
     document.getElementById("nWeak").textContent = a.stats.weak;
     document.getElementById("nFresh").textContent = a.stats.fresh;
+    var nf=document.getElementById("nFav"); if(nf) nf.textContent=a.stats.fav;
     var saved = null;
     try { saved = JSON.parse(ls(SESSION_KEY) || "null"); } catch (e) {}
     var btn = document.getElementById("btnResume");
@@ -378,7 +385,7 @@ function kpBadge(kp) {
     fb.hidden = true; fb.className = "fb"; fb.innerHTML = "";
     document.getElementById("btnNext").hidden = true;
     document.getElementById("btnSubmitMulti").hidden = q.type !== "多选";
-    document.getElementById("timer").textContent = fmt(Math.floor((Date.now() - S.started) / 1000));
+    S.qStart = Date.now(); document.getElementById("timer").textContent = fmt(Math.floor((Date.now() - S.started) / 1000));
   }
 
   function onPick(q, k, btn) {
@@ -414,7 +421,7 @@ function kpBadge(kp) {
       (q.type === "判断" ? (judgeLetter(q) + "（" + (q.options[judgeLetter(q)] || "") + "）") : String(q.answer).split("").join("")) +
       "</div>" + (q.analysis || "暂无解析");
 
-    S.rec[q.ch + ":" + q.id] = { chosen: chosen, ok: ok };
+    S.rec[q.ch + ":" + q.id] = { chosen: chosen, ok: ok, secs: Math.round((Date.now()-(S.qStart||Date.now()))/1000) };
     if (ok) S.score++;
     record(q, ok, chosen);
     saveSession();
@@ -441,7 +448,7 @@ function kpBadge(kp) {
     var secs = Math.round((Date.now() - S.started) / 1000);
     document.getElementById("sc").textContent = S.score;
     document.getElementById("scTotal").textContent = S.plan.length;
-    document.getElementById("doneSub").textContent = "用时 " + fmt(secs) + " · 答错 " + (S.plan.length - S.score) + " 题，已按 3 天间隔排进下次复习";
+    document.getElementById("doneSub").textContent = "用时 " + fmt(secs) + "（平均每题 " + Math.round(secs/Math.max(1,S.plan.length)) + " 秒）· 答错 " + (S.plan.length - S.score) + " 题，已按艾宾浩斯阶梯（1/2/4/7/15/30 天）排进下次复习";
     var wrongs = S.plan.filter(function (item) {
       var r = S.rec[item.key || (item.ch + ":" + item.id)];
       return r && !r.ok;
@@ -511,6 +518,7 @@ function kpBadge(kp) {
   }
 })();
 </script>
-<script src="assets/kp-card.js?v=1.22" defer></script>
+<script src="assets/kp-card.js?v=1.23" defer></script>
+<script src="../../assets/ultimate.js?v=1.23" defer></script>
 </body>
 </html>
