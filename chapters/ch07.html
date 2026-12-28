@@ -1761,7 +1761,45 @@ body.qb-ov-open .qb-ov-fab { opacity: 0; pointer-events: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="../manifest.json">
 <link rel="apple-touch-icon" href="../icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="../assets/theme.css?v=1.19">
+  <link rel="stylesheet" href="../assets/theme.css?v=1.20">
+<!-- font-scale-widget v1.20: 全站字号调整 A-/A/A+ -->
+<style>
+#fs-widget{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.94);border:1px solid #d6ccc0;border-radius:999px;box-shadow:0 4px 16px rgba(46,41,37,.16);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#fs-widget button{min-width:44px;min-height:44px;padding:0 8px;border:0;background:transparent;color:#2e2925;font-size:15px;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#fs-widget button:active{background:rgba(204,120,92,.18)}
+#fs-widget button:disabled{opacity:.35;cursor:default}
+#fs-widget #fs-reset{font-size:12px;min-width:52px;border-left:1px solid #e6dfd8;border-right:1px solid #e6dfd8;color:#665650}
+@media print{#fs-widget{display:none}}
+</style>
+<script>
+(function(){
+  var KEY="review_site_font_scale", LEVELS=[0.9,1,1.1,1.25,1.4], idx=1;
+  try{var v=parseFloat(localStorage.getItem(KEY));var i=LEVELS.indexOf(v);if(i>=0)idx=i;}catch(e){}
+  function apply(save){
+    var s=LEVELS[idx];
+    document.documentElement.style.zoom=s;
+    var w=document.getElementById("fs-widget");
+    if(w){w.style.zoom=1/s;
+      document.getElementById("fs-reset").textContent=Math.round(s*100)+"%";
+      document.getElementById("fs-minus").disabled=idx<=0;
+      document.getElementById("fs-plus").disabled=idx>=LEVELS.length-1;}
+    if(save){try{localStorage.setItem(KEY,String(s));}catch(e){}}
+  }
+  apply(false);
+  function mount(){
+    if(document.getElementById("fs-widget"))return;
+    var w=document.createElement("div");w.id="fs-widget";w.setAttribute("role","group");w.setAttribute("aria-label","字号调整");
+    w.innerHTML='<button type="button" id="fs-minus" aria-label="减小字号">A-</button><button type="button" id="fs-reset" aria-label="恢复默认字号">100%</button><button type="button" id="fs-plus" aria-label="增大字号">A+</button>';
+    document.body.appendChild(w);
+    document.getElementById("fs-minus").addEventListener("click",function(){if(idx>0){idx--;apply(true);}});
+    document.getElementById("fs-plus").addEventListener("click",function(){if(idx<LEVELS.length-1){idx++;apply(true);}});
+    document.getElementById("fs-reset").addEventListener("click",function(){idx=1;apply(true);});
+    apply(false);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount);else mount();
+})();
+</script>
+<!-- /font-scale-widget -->
 </head>
 <body>
 <header class="topbar">
@@ -3774,7 +3812,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 
 <!-- UX1-START -->
 <script src="../assets/search-index.js" defer></script>
-<script src="../assets/site-search.js?v=1.19" defer></script>
+<script src="../assets/site-search.js?v=1.20" defer></script>
 <style>
 /* ===== 3. 备份提醒 ===== */
 .ux-tip { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 16px;
@@ -4080,6 +4118,6 @@ body.mode-qb .qb-jump{display:flex}
 })();
 </script>
 <!-- UX3-END -->
-<script src="../assets/kp-card.js?v=1.19" defer></script>
+<script src="../assets/kp-card.js?v=1.20" defer></script>
 </body>
 </html>
