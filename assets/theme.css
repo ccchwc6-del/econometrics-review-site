@@ -209,10 +209,32 @@ body { font-family: var(--font-sans); }
 /* ===== v1.19 手机/竖屏头部：去掉副标题，科目切换器完整可见 ===== */
 @media (max-width: 819px) {
   /* 一行放下「科目名 + 切换器」：允许换行，禁止被裁切 */
-  .brand-row { flex-wrap: wrap; row-gap: 6px; column-gap: 12px; width: 100%; }
+  .brand-row { flex-wrap: wrap; row-gap: 6px; column-gap: 12px; }
   /* 切换器左边那串 Offline Study Station · 第 1-7 章已就绪 · 综合应用已就绪 竖屏无用，直接不显示 */
   .brand-sub { display: none !important; }
   .wordmark { flex: 0 0 auto; }
   .subject-switch { margin-left: auto; flex: 0 0 auto; max-width: 100%; }
   .subject-switch a { min-height: 26px; padding: 0 12px; font-size: 12px; }
 }
+
+/* ===== v1.22 设计小修 1+2+6：触控44 / 小字下限 / 选项节奏 ===== */
+:root { --tap: 44px; }
+.qb-chip, .chip, .tab-btn, .backup-trigger, .btn-quiet { min-height: 44px; }
+/* 科目切换器：视觉高度不变，伪元素扩热区到44px（26+9+9），不撑高头部 */
+.subject-switch a { position: relative; font-size: 12.5px; }
+.subject-switch a::after { content: ""; position: absolute; left: 0; right: 0; top: -9px; bottom: -9px; }
+@media (max-width: 819px) { .subject-switch a { font-size: 12.5px; } }
+/* 小字下限：正文类12.5px，纯装饰/编号11px */
+.cell { font-size: 12.5px; }
+.cell .dot { font-size: 11px; }
+.qb-kp { font-size: 12.5px; }
+.kpc-meta { font-size: 12.5px; }
+.kpc-tag { font-size: 11px; }
+.kpc-tip { font-size: 12px; }
+.qb-kp-caret { font-size: 12px; }
+.qb-kp-btn { min-height: 44px; }
+/* 题卡节奏：选项最小高44，解析与选项拉开间距，考点标签权重再降 */
+.qb-opt { min-height: 44px; }
+.qb-options { margin-bottom: 16px; }
+.qb-feedback { margin-top: 4px; }
+.qb-kp-code { font-size: 11.5px; }
