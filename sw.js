@@ -1,56 +1,21 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
-// econfolio-v25 · 2026-12-26 财管子站灌入 680 题，预缓存换成本地真实资产
-const CACHE_NAME = "econfolio-v26";
+// econfolio-v1.20 · 2026-12-26 财管子站灌入 680 题，预缓存换成本地真实资产
+const CACHE_NAME = "econfolio-v1.20";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
-  "./mistakes.html",
-  "./exam.html",
-  "./stats.html",
   "./review.html",
   "./assets/review-bank.js",
-  "./heatmap.html",
-  "./assets/kp-index.js",
-  "./assets/kp-card.js?v=1.19",
-  "./assets/kp-notes.js?v=1.19",
-  "./assets/theme.css?v=1.19",
-  "./chapters/ch01.html",
-  "./chapters/ch02.html",
-  "./chapters/ch03.html",
-  "./chapters/ch04.html",
-  "./chapters/ch05.html",
-  "./chapters/ch06.html",
-  "./chapters/ch07.html",
-  "./chapters/ch08.html",
-  "./subjects/fm/index.html",
-  "./subjects/fm/assets/review-bank.js",
-  "./subjects/fm/assets/kp-index.js",
-  "./subjects/fm/assets/kp-card.js?v=1.19",
-  "./subjects/fm/assets/kp-notes.js?v=1.19",
-  "./subjects/fm/assets/search-index.js",
-  "./subjects/fm/assets/site-search.js",
-  "./subjects/fm/assets/favicon.svg",
-  "./subjects/fm/assets/theme.css?v=1.19",
-  "./subjects/fm/review.html",
-  "./subjects/fm/exam.html",
-  "./subjects/fm/mistakes.html",
-  "./subjects/fm/stats.html",
-  "./subjects/fm/heatmap.html",
-  "./subjects/fm/chapters/ch01.html",
-  "./subjects/fm/chapters/ch02.html",
-  "./subjects/fm/chapters/ch03.html",
-  "./subjects/fm/chapters/ch04.html",
-  "./subjects/fm/chapters/ch05.html",
-  "./subjects/fm/chapters/ch06.html",
-  "./subjects/fm/chapters/ch07.html",
-  "./assets/claude-note-theme.css",
-  "./assets/site-search.js",
-  "./assets/search-index.js",
+  "./assets/kp-card.js?v=1.20",
+  "./assets/theme.css?v=1.20",
+  "./assets/site-search.js?v=1.20",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon-180.png"
 ];
+// 章节页、财管子站、exam/mistakes 大页不预缓存：fetch 处理器已做运行时缓存，
+// 在线打开过一次即离线可用，避免首次打开全量下载约 8.75MB。
 
 self.addEventListener("install", (event) => {
   // 新版本直接接管（等待中的 worker 不会长期滞留），页面通过 controllerchange 提示「已更新，点此刷新」
