@@ -79,8 +79,18 @@ main{max-width:760px; margin:0 auto; padding:18px 14px 120px}
 .acts .btn{flex:1; min-width:130px}
 .mask{position:fixed; inset:0; background:rgba(20,20,19,.28); z-index:39}
 .tip{margin-top:10px; font-size:12px; color:var(--muted-soft)}
+
+/* v1.22 设计小修3 */
+.sum span{font-size:12.5px}.legend{font-size:12.5px}.ch-head .n{font-size:12.5px}
+.cell{font-size:12.5px;min-height:44px}.cell .dot{font-size:11px}
+.chip{min-height:44px}.tip{font-size:12.5px}.sheet .code{font-size:12.5px}
+.qrow-h .st{font-size:12px}.qrow-h .t{font-size:12.5px}
+header .back{display:inline-flex;align-items:center;min-height:44px}
+.sheet{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+@media (max-width:560px){main{padding:14px 10px calc(120px + env(safe-area-inset-bottom,0px))}header{padding:8px 12px}.card,.ch{padding:12px}.grid{grid-template-columns:repeat(auto-fill,minmax(52px,1fr))}}
+@media (max-width:420px){.sum{grid-template-columns:repeat(2,1fr)}.sheet{padding:14px 12px calc(24px + env(safe-area-inset-bottom,0px))}.acts .btn{min-width:120px}}
 </style>
-  <link rel="stylesheet" href="../../assets/theme.css?v=1.21">
+  <link rel="stylesheet" href="../../assets/theme.css?v=1.22">
 <!-- font-scale-widget v1.21: 全站字号调整 A-/A/A+ -->
 <style>
 #fs-widget{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.94);border:1px solid #d6ccc0;border-radius:999px;box-shadow:0 4px 16px rgba(46,41,37,.16);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -257,6 +267,7 @@ main{max-width:760px; margin:0 auto; padding:18px 14px 120px}
         b.setAttribute("data-ch", k.ch);
         b.setAttribute("data-code", k.code);
         b.title = k.code + " " + k.title;
+        b.setAttribute("aria-label", "考点 " + k.code + " " + k.title + "，" + ({g:"已掌握",y:"待巩固",r:"薄弱",n:"还没做"}[k.status] || "") + (k.total ? (k.done ? "，正确率 " + Math.round(k.acc*100) + "%" : "，未做") : "，简答题"));
         b.innerHTML = k.code + '<span class="dot">' +
           (k.total ? (k.done ? Math.round(k.acc * 100) + "%" : "未做") : "简答") + "</span>";
         b.addEventListener("click", function () { openSheet(k); });

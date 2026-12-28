@@ -71,8 +71,15 @@ h2{font-size:18px; margin:0 0 6px; color:var(--ink)}
 .wrong-item{display:block; padding:10px 0; border-top:1px solid var(--hairline); font-size:13.5px; text-decoration:none; color:var(--body)}
 .wrong-item b{color:var(--ink)}
 .empty{color:var(--muted); font-size:13.5px}
+
+/* v1.22 设计小修3+6 */
+.plan span{font-size:12.5px}.meta{font-size:12.5px}.hint{font-size:13px}
+.opt{min-height:44px}.fb{margin-top:18px}
+header .back{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:560px){main{padding:16px 12px calc(90px + env(safe-area-inset-bottom,0px))}header{padding:8px 12px}.card{padding:16px 14px}h2{font-size:17px}}
+@media (max-width:420px){.plan{grid-template-columns:repeat(2,1fr)}.stem{font-size:15.5px}.opt{padding:12px}.row{flex-wrap:wrap}}
 </style>
-  <link rel="stylesheet" href="../../assets/theme.css?v=1.21">
+  <link rel="stylesheet" href="../../assets/theme.css?v=1.22">
 <!-- font-scale-widget v1.21: 全站字号调整 A-/A/A+ -->
 <style>
 #fs-widget{position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:1000;display:flex;align-items:stretch;gap:0;background:rgba(250,249,245,.94);border:1px solid #d6ccc0;border-radius:999px;box-shadow:0 4px 16px rgba(46,41,37,.16);overflow:hidden;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -504,6 +511,6 @@ function kpBadge(kp) {
   }
 })();
 </script>
-<script src="assets/kp-card.js?v=1.21" defer></script>
+<script src="assets/kp-card.js?v=1.22" defer></script>
 </body>
 </html>
