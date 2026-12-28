@@ -81,3 +81,12 @@ html[data-theme="dark"] .opt,html[data-theme="dark"] .qb-opt,html[data-theme="da
 {background:#26221d;color:#ece7dd;border-color:#4a443b}
 html[data-theme="dark"] a{color:#e0a184}
 html[data-theme="dark"] .stem,html[data-theme="dark"] .qb-stem,html[data-theme="dark"] .m-stem{color:#ece7dd}
+
+/* v1.24 page transition fade */
+@keyframes pageFadeIn{from{opacity:0}to{opacity:1}}
+body{animation:pageFadeIn .18s ease-out}
+body.page-leaving{opacity:0;transition:opacity .16s ease-in}
+@media (prefers-reduced-motion: reduce){
+  body{animation:none}
+  body.page-leaving{opacity:1;transition:none}
+}
