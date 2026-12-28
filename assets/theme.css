@@ -209,7 +209,7 @@ body { font-family: var(--font-sans); }
 /* ===== v1.19 手机/竖屏头部：去掉副标题，科目切换器完整可见 ===== */
 @media (max-width: 819px) {
   /* 一行放下「科目名 + 切换器」：允许换行，禁止被裁切 */
-  .brand-row { flex-wrap: wrap; row-gap: 6px; column-gap: 12px; }
+  .brand-row { flex-wrap: wrap; row-gap: 6px; column-gap: 12px; width: 100%; }
   /* 切换器左边那串 Offline Study Station · 第 1-7 章已就绪 · 综合应用已就绪 竖屏无用，直接不显示 */
   .brand-sub { display: none !important; }
   .wordmark { flex: 0 0 auto; }
