@@ -7,11 +7,11 @@ var page=location.pathname.split('/').pop()||'index.html';
 function days(d){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)}
 function el(html){var d=document.createElement('div');d.innerHTML=html;return d.firstElementChild}
 var css=document.createElement('style');css.textContent=
-'#v133-count{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;padding:10px 12px;background:#fdf6ec;border:1px solid #eadfce;border-radius:10px;font-size:13px;color:#6c6a64}'+
+'#v133-topwrap{position:relative;z-index:15;padding:2px 36px 0;pointer-events:auto}'+'@media(max-width:819px){#v133-topwrap{padding:2px 18px 0}}'+'html.v133-has-top.view-list #listView{padding-top:20px}'+'#v133-count{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:10px 12px;background:#fdf6ec;border:1px solid #eadfce;border-radius:10px;font-size:13px;color:#6c6a64}'+
 '#v133-count b{color:#a8532f;font-size:16px}#v133-count a{color:#cc785c;font-weight:600;text-decoration:none}'+
 '#v133-nav{display:none}@media(max-width:819px){#v133-nav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(250,249,245,.97);border-top:1px solid #e6dfd8;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}'+
 '#v133-nav a{flex:1;text-align:center;font-size:12px;color:#665650;text-decoration:none;padding:6px 0;border-radius:8px}#v133-nav a.on{color:#a8532f;font-weight:700;background:#faf0e3}body{padding-bottom:64px}}'+
-'#v133-bar{margin:8px 0;padding:9px 12px;background:#fff;border:1px solid #e6dfd8;border-radius:10px;font-size:13px;color:#6c6a64;display:flex;gap:10px;flex-wrap:wrap;align-items:center}'+
+'#v133-bar{margin:0 0 8px;padding:9px 12px;background:#fff;border:1px solid #e6dfd8;border-radius:10px;font-size:13px;color:#6c6a64;display:flex;gap:10px;flex-wrap:wrap;align-items:center}'+
 '#v133-bar button{border:1px solid #cc785c;background:#cc785c;color:#fff;border-radius:6px;padding:5px 12px;font-size:12.5px;cursor:pointer}'+
 '#v133-bar a{color:#cc785c;font-weight:600;text-decoration:none}'+
 '.v133-tag{border:1px solid #e2cfc2;background:#fff;color:#a8532f;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;margin:2px}'+
@@ -21,7 +21,7 @@ document.head.appendChild(css);
 
 function exportBackup(){
   var data={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);data[k]=localStorage.getItem(k)}}catch(e){}
-  var blob=new Blob([JSON.stringify({v:'1.34',date:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
+  var blob=new Blob([JSON.stringify({v:'1.35',date:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='复习总站进度备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();
   try{localStorage.setItem('wf_last_backup',String(Date.now()))}catch(e){}
 }
@@ -29,12 +29,27 @@ window.__v133Export=exportBackup;
 
 function mount(){
   var main=document.querySelector('main')||document.body;
+  var mast=document.querySelector('.masthead'),wrap=null;
+  function layoutTop(){
+    if(!mast||!wrap)return;
+    wrap.style.marginTop=mast.offsetHeight+'px';
+    var g=document.getElementById('galleryView');
+    if(g)g.style.height=Math.max(320,window.innerHeight-mast.offsetHeight-wrap.offsetHeight)+'px';
+  }
+  function topInsert(node){
+    if(mast){
+      if(!wrap){wrap=document.createElement('div');wrap.id='v133-topwrap';mast.after(wrap);
+        document.documentElement.classList.add('v133-has-top');
+        window.addEventListener('resize',layoutTop);setTimeout(layoutTop,300);}
+      wrap.appendChild(node);layoutTop();
+    }else main.insertBefore(node,main.firstChild);
+  }
   /* 继续上次：记录位置 */
   try{
     var last=JSON.parse(localStorage.getItem('wf_last_pos')||'null');
     if(page==='index.html'&&last&&last.url&&last.url!==location.href&&Date.now()-last.t<7*864e5){
       var bar=el('<div id="v133-bar"><span>继续上次：'+last.title+'</span><a href="'+last.url+'">接着学 →</a></div>');
-      main.insertBefore(bar,main.firstChild);
+      topInsert(bar);
     }
     if(page!=='index.html')localStorage.setItem('wf_last_pos',JSON.stringify({url:location.href,title:document.title.replace('复习总站 · ',''),t:Date.now()}));
   }catch(e){}
@@ -43,13 +58,13 @@ function mount(){
     var fm=days('2027-01-08'),ec=days('2027-01-11');
     var c=el('<div id="v133-count"><span>财务管理考试剩 <b>'+fm+'</b> 天</span><span>计量经济学考试剩 <b>'+ec+'</b> 天</span>'+
       '<span>今日任务：<a href="'+root+'sprint.html">冲刺卷/简答自测</a> · <a href="review.html">今日复习20题</a> · <a href="mistakes.html">清错题</a></span></div>');
-    main.insertBefore(c,main.firstChild);
+    topInsert(c);
     var lastB=0;try{lastB=+localStorage.getItem('wf_last_backup')||0}catch(e){}
     var bd=lastB?Math.floor((Date.now()-lastB)/864e5):null;
     if(bd===null||bd>=3){
       var b=el('<div id="v133-bar"><span>⚠️ 进度只存本机，'+(bd===null?'还没备份过':'已 '+bd+' 天没备份')+'，换手机/清缓存会丢。</span><button type="button">一键导出备份</button></div>');
       b.querySelector('button').onclick=exportBackup;
-      c.after(b);
+      topInsert(b);
     }
     /* 默认列表视图（记住选择） */
     try{
