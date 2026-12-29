@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>复习总站 · 考前冲刺</title>
+<meta name="author" content="Beria & Wesley">
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./assets/theme.css?v=1.33">
+<style>
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#faf9f5;color:#2e2925;margin:0;padding:16px 14px 80px}
+.wrap{max-width:760px;margin:0 auto}h1{font-size:22px;margin:6px 0}.sub{color:#6c6a64;font-size:13px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.tabs button,.btn{border:1px solid #e2cfc2;background:#fff;color:#a8532f;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:40px}
+.tabs button.on,.btn.primary{background:#cc785c;color:#fff;border-color:#cc785c}
+.card{background:#fff;border:1px solid #e6dfd8;border-radius:12px;padding:16px;margin:12px 0}
+.opt{display:block;width:100%;text-align:left;border:1px solid #e6dfd8;background:#fff;border-radius:9px;padding:11px 13px;margin:7px 0;font-size:15px;cursor:pointer;min-height:44px}
+.opt.sel{border-color:#cc785c;background:#faf0e3}
+.meta{color:#6c6a64;font-size:12.5px}.ans{background:#fdf6ec;border-radius:9px;padding:12px;white-space:pre-wrap;font-size:14px;line-height:1.7}
+select{font-size:15px;padding:8px;border-radius:8px;border:1px solid #e2cfc2}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #eee;padding:8px 6px;text-align:left}
+.f{font-family:Georgia,serif;background:#fdf6ec;border-radius:7px;padding:8px 11px;margin:6px 0;font-size:14.5px;overflow-x:auto;white-space:nowrap}
+#timer{font-weight:700;color:#a8532f}
+@media print{.tabs,.btn{display:none}}
+</style></head><body><div class="wrap">
+<a href="./index.html" style="color:#cc785c;text-decoration:none;font-size:13px">← 复习总站</a>
+<h1>考前冲刺</h1><div class="sub">创作者：Beria &amp; Wesley · 财管 <span id="dFm"></span> 天 · 计量 <span id="dEc"></span> 天</div>
+<div class="tabs">
+<button data-tab="sprint" class="on">冲刺卷</button><button data-tab="short">简答自测</button>
+<button data-tab="formula">公式速查</button><button data-tab="board">双科看板</button>
+</div>
+<div id="pane"></div>
+</div>
+<script src="./assets/review-bank.js"></script>
+<script>window.__BANK_EC=window.__REVIEW_BANK;window.__REVIEW_BANK=null;</script>
+<script src="./subjects/fm/assets/review-bank.js"></script>
+<script>window.__BANK_FM=window.__REVIEW_BANK;</script>
+<script>
+"use strict";
+var BANKS={ec:{name:'计量经济学',bank:window.__BANK_EC},fm:{name:'财务管理',bank:window.__BANK_FM}};
+function days(d){var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(d+'T00:00:00')-t)/864e5)}
+document.getElementById('dFm').textContent=days('2027-01-08');
+document.getElementById('dEc').textContent=days('2027-01-11');
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+var pane=document.getElementById('pane'),timerId=null;
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+function viewSprint(){
+ stopTimer();
+ pane.innerHTML='<div class="card"><p>整卷：单选20 · 多选10 · 判断10 · 简答4（自评），限时120分钟，交卷出分+薄弱考点。</p>'+
+ '<label>科目 <select id="subj"><option value="fm">财务管理</option><option value="ec">计量经济学</option></select></label> '+
+ '<button class="btn primary" id="start">开始冲刺卷</button></div>';
+ document.getElementById('start').onclick=function(){runSprint(document.getElementById('subj').value)};
+}
+function runSprint(subj){
+ var qs=BANKS[subj].bank.qs,plan=[];
+ [['单选',20],['多选',10],['判断',10],['简答',4]].forEach(function(p){
+   plan=plan.concat(shuffle(qs.filter(function(q){return q.type===p[0]&&(p[0]==='简答'||Object.keys(q.options||{}).length>=2)})).slice(0,p[1]));
+ });
+ var idx=0,answers={},selfScore={},left=120*60;
+ function render(){
+  var q=plan[idx];
+  var opts=Object.keys(q.options||{}).map(function(k){
+    var sel=(answers[idx]||'').indexOf(k)>=0;
+    return '<button class="opt'+(sel?' sel':'')+'" data-k="'+k+'">'+k+'. '+esc(q.options[k])+'</button>'}).join('');
+  var short=q.type==='简答'?'<button class="btn" id="showA">默想完了，看要点</button><div id="ansBox"></div>':'';
+  pane.innerHTML='<div class="card"><div class="meta">'+BANKS[subj].name+' · 第 '+(idx+1)+' / '+plan.length+' 题 · '+q.type+' · 考点 '+esc(q.kp||'')+' · 剩余 <span id="timer"></span></div>'+
+   '<p style="font-size:16px;line-height:1.7">'+esc(q.stem)+'</p>'+opts+short+
+   '<div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">'+
+   (idx>0?'<button class="btn" id="prev">上一题</button>':'')+
+   (idx<plan.length-1?'<button class="btn primary" id="next">下一题</button>':'<button class="btn primary" id="submit">交卷</button>')+
+   '<button class="btn" id="quit">放弃</button></div></div>';
+  tick();
+  pane.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){
+    var k=b.dataset.k;
+    if(q.type==='多选'){var cur=answers[idx]||'';answers[idx]=cur.indexOf(k)>=0?cur.replace(k,''):(cur+k).split('').sort().join('')}
+    else answers[idx]=k;
+    render();
+  }});
+  var sa=document.getElementById('showA');
+  if(sa)sa.onclick=function(){
+    document.getElementById('ansBox').innerHTML='<div class="ans">'+esc(q.answer)+'</div>'+
+    '<p class="meta">自评：</p><button class="btn" data-s="1">掌握</button> <button class="btn" data-s="0.5">半会</button> <button class="btn" data-s="0">不会</button>';
+    pane.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){selfScore[idx]=+b.dataset.s;b.classList.add('primary')}});
+  };
+  var pv=document.getElementById('prev');if(pv)pv.onclick=function(){idx--;render()};
+  var nx=document.getElementById('next');if(nx)nx.onclick=function(){idx++;render()};
+  var sb=document.getElementById('submit');if(sb)sb.onclick=finish;
+  document.getElementById('quit').onclick=viewSprint;
+ }
+ function tick(){var t=document.getElementById('timer');if(t)t.textContent=Math.floor(left/60)+'分'+String(left%60).padStart(2,'0')+'秒'}
+ stopTimer();timerId=setInterval(function(){left--;if(left<=0){finish()}else tick()},1000);
+ function finish(){
+  stopTimer();
+  var score=0,total=0,weak={};
+  plan.forEach(function(q,i){
+    var pts=q.type==='简答'?10:(q.type==='多选'?3:2);total+=pts;
+    var ok=q.type==='简答'?(selfScore[i]||0):((answers[i]||'')===String(q.answer).split('').sort().join('')?1:0);
+    score+=pts*ok;
+    if(ok<1)weak[q.kp||('第'+q.ch+'章')]=(weak[q.kp||('第'+q.ch+'章')]||0)+1;
+  });
+  var weakList=Object.keys(weak).sort(function(a,b){return weak[b]-weak[a]}).slice(0,8);
+  pane.innerHTML='<div class="card"><h2>'+BANKS[subj].name+'冲刺卷得分 '+Math.round(score)+' / '+total+'</h2>'+
+   '<p class="meta">客观题自动判分，简答按自评（掌握10/半会5/不会0）。</p>'+
+   '<h3>薄弱考点</h3>'+(weakList.length?weakList.map(function(k){return '<p>考点 '+esc(k)+' · 错/半会 '+weak[k]+' 题</p>'}).join(''):'<p>全对，状态很好。</p>')+
+   '<button class="btn primary" onclick="location.reload()">再来一套</button></div>';
+  try{var hist=JSON.parse(localStorage.getItem('wf_sprint_hist')||'[]');hist.push({subj:subj,score:Math.round(score),total:total,t:Date.now()});localStorage.setItem('wf_sprint_hist',JSON.stringify(hist))}catch(e){}
+ }
+ render();
+}
+function viewShort(){
+ stopTimer();
+ pane.innerHTML='<div class="card"><label>科目 <select id="subj2"><option value="fm">财务管理</option><option value="ec">计量经济学</option></select></label> '+
+ '<button class="btn primary" id="goShort">抽一道简答</button><div id="shortBox"></div></div>';
+ document.getElementById('goShort').onclick=function(){
+  var subj=document.getElementById('subj2').value;
+  var pool=BANKS[subj].bank.qs.filter(function(q){return q.type==='简答'});
+  var q=pool[Math.floor(Math.random()*pool.length)];
+  var box=document.getElementById('shortBox');
+  box.innerHTML='<p class="meta">'+BANKS[subj].name+' · 第'+q.ch+'章 · 考点 '+esc(q.kp||'')+'</p><p style="font-size:16px;line-height:1.7">'+esc(q.stem)+'</p>'+
+   '<button class="btn" id="showShort">默想完了，看要点</button><div id="shortAns"></div>';
+  document.getElementById('showShort').onclick=function(){
+    document.getElementById('shortAns').innerHTML='<div class="ans">'+esc(q.answer)+'</div>'+
+    (q.analysis?'<p class="meta">'+esc(q.analysis)+'</p>':'')+
+    '<button class="btn" data-r="掌握">掌握</button> <button class="btn" data-r="待复习">待复习</button>';
+    box.querySelectorAll('[data-r]').forEach(function(b){b.onclick=function(){
+      try{var log=JSON.parse(localStorage.getItem('wf_short_log')||'[]');log.push({subj:subj,ch:q.ch,id:q.id,r:b.dataset.r,t:Date.now()});localStorage.setItem('wf_short_log',JSON.stringify(log))}catch(e){}
+      b.classList.add('primary');
+    }});
+  };
+ };
+}
+var FORMULAS={
+'财务管理':[
+ ['复利终值/现值','F = P(1+i)^n ； P = F/(1+i)^n'],
+ ['年金现值','P = A × [1-(1+i)^-n]/i'],
+ ['年金终值','F = A × [(1+i)^n-1]/i'],
+ ['实际利率','i = (1+r/m)^m - 1'],
+ ['资本资产定价','E(Ri) = Rf + βi × (Rm - Rf)'],
+ ['β系数','β = Cov(Ri,Rm)/Var(Rm)'],
+ ['债券价值','V = Σ I/(1+K)^t + M/(1+K)^n'],
+ ['股票价值（固定增长）','V = D1/(Rs - g)'],
+ ['加权平均资本成本','WACC = Σ Wj × Kj'],
+ ['经营杠杆','DOL = (ΔEBIT/EBIT)/(ΔQ/Q) = (S-VC)/(S-VC-F)'],
+ ['财务杠杆','DFL = (ΔEPS/EPS)/(ΔEBIT/EBIT) = EBIT/(EBIT-I)'],
+ ['总杠杆','DTL = DOL × DFL'],
+ ['净现值','NPV = Σ NCFt/(1+K)^t - 初始投资'],
+ ['获利指数','PI = 未来现金流量现值 / 初始投资'],
+ ['存货经济订货量','EOQ = √(2KD/Kc)'],
+ ['现金周转期','存货周转期 + 应收账款周转期 - 应付账款周转期'],
+ ['流动比率/速动比率','流动资产/流动负债 ； (流动资产-存货)/流动负债'],
+ ['杜邦分析','ROE = 销售净利率 × 总资产周转率 × 权益乘数']
+],
+'计量经济学':[
+ ['一元回归 OLS 斜率','β̂1 = Σ(xi-x̄)(yi-ȳ) / Σ(xi-x̄)²'],
+ ['截距','β̂0 = ȳ - β̂1x̄'],
+ ['拟合优度','R² = ESS/TSS = 1 - RSS/TSS'],
+ ['调整 R²','R̄² = 1 - (1-R²)(n-1)/(n-k-1)'],
+ ['t 统计量','t = (β̂j - βj) / se(β̂j)'],
+ ['F 统计量','F = [(RSSr-RSSu)/q] / [RSSu/(n-k-1)]'],
+ ['DW 统计量','DW = Σ(et-et-1)² / Σet² ，≈ 2(1-ρ̂)'],
+ ['VIF','VIFj = 1/(1-Rj²)'],
+ ['怀特检验','nR² ~ χ²（辅助回归）'],
+ ['对数模型弹性','lnY = β0 + β1lnX + u ，β1 为弹性'],
+ ['虚拟变量','m 个类别引入 m-1 个虚拟变量'],
+ ['工具变量估计','β̂IV = Cov(z,y)/Cov(z,x)'],
+ ['差分估计','Δy = β1Δx + Δu（消除固定效应）']
+]};
+function viewFormula(){
+ stopTimer();
+ pane.innerHTML=Object.keys(FORMULAS).map(function(s){
+  return '<div class="card"><h3>'+s+'</h3>'+FORMULAS[s].map(function(f){
+   return '<p class="meta" style="margin:10px 0 2px">'+esc(f[0])+'</p><div class="f">'+esc(f[1])+'</div>'}).join('')+'</div>'}).join('')+
+  '<button class="btn" onclick="window.print()">打印/截图保存</button>';
+}
+function viewBoard(){
+ stopTimer();
+ var hist=[],shortLog=[];
+ try{hist=JSON.parse(localStorage.getItem('wf_sprint_hist')||'[]')}catch(e){}
+ try{shortLog=JSON.parse(localStorage.getItem('wf_short_log')||'[]')}catch(e){}
+ function row(subj,exam){
+  var bank=BANKS[subj].bank,total=bank.qs.length;
+  var obj=bank.qs.filter(function(q){return q.type!=='简答'}).length;
+  var h=hist.filter(function(x){return x.subj===subj});
+  var last=h.length?h[h.length-1].score+'/'+h[h.length-1].total:'未做';
+  var sl=shortLog.filter(function(x){return x.subj===subj});
+  var mastered=sl.filter(function(x){return x.r==='掌握'}).length;
+  return '<tr><td><b>'+BANKS[subj].name+'</b></td><td>剩 '+days(exam)+' 天</td><td>'+total+' 题（客观 '+obj+'）</td><td>冲刺卷最近 '+last+'（共 '+h.length+' 次）</td><td>简答自测 '+sl.length+' 道，掌握 '+mastered+'</td></tr>';
+ }
+ pane.innerHTML='<div class="card"><h3>双科总看板</h3><table><tr><th>科目</th><th>倒计时</th><th>题库</th><th>冲刺卷</th><th>简答自测</th></tr>'+
+  row('fm','2027-01-08')+row('ec','2027-01-11')+'</table>'+
+  '<p class="meta">计量第8章综合应用以简答为主（客观题很少），别用客观正确率误判该章掌握度，多用简答自测。</p>'+
+  '<p><a href="./index.html">计量章节</a> · <a href="./subjects/fm/index.html">财管章节</a> · <a href="./mistakes.html">错题本</a> · <a href="./stats.html">学习看板</a></p></div>';
+}
+var VIEWS={sprint:viewSprint,short:viewShort,formula:viewFormula,board:viewBoard};
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){
+ document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');VIEWS[b.dataset.tab]();
+}});
+viewSprint();
+</script>
+<script src="./assets/v133.js?v=1.33"></script>
+</body></html>
