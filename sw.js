@@ -1,14 +1,14 @@
 /* Econ Folio Service Worker — offline cache for the econometrics study site */
-// econfolio-v1.31 · 2026-12-26 财管子站灌入 680 题，预缓存换成本地真实资产
-const CACHE_NAME = "econfolio-v1.31";
+// econfolio-v1.32 · 2026-12-26 财管子站灌入 680 题，预缓存换成本地真实资产
+const CACHE_NAME = "econfolio-v1.32";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./review.html",
   "./assets/review-bank.js",
-  "./assets/kp-card.js?v=1.31",
-  "./assets/theme.css?v=1.31","./assets/ultimate.js?v=1.31",
-  "./assets/site-search.js?v=1.31",
+  "./assets/kp-card.js?v=1.32",
+  "./assets/theme.css?v=1.32","./assets/ultimate.js?v=1.32",
+  "./assets/site-search.js?v=1.32",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
