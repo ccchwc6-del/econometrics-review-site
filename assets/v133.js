@@ -16,12 +16,19 @@ var css=document.createElement('style');css.textContent=
 '#v133-bar a{color:#cc785c;font-weight:600;text-decoration:none}'+
 '.v133-tag{border:1px solid #e2cfc2;background:#fff;color:#a8532f;border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;margin:2px}'+
 '.v133-tag.on{background:#cc785c;color:#fff}'+
-'@media print{#v133-nav,#v133-count,#v133-bar{display:none!important}}';
+'#v136-strip{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:0 0 10px;padding:7px 14px;background:linear-gradient(90deg,#fdf6ec,#fffaf2);border:1px solid #eadfce;border-radius:999px;font-size:12.5px;line-height:1.5;color:#8a7a6a;box-shadow:0 1px 4px rgba(168,83,47,.05)}'+
+'#v136-strip b{color:#a8532f;font-size:14px}#v136-strip a{color:#cc785c;font-weight:600;text-decoration:none;white-space:nowrap}#v136-strip a:hover{text-decoration:underline}'+
+'#v136-strip .sep{color:#e2cfc2}#v136-strip .last{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'+
+'#v136-strip .bk{margin-left:auto;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}'+
+'#v136-strip .bk button{border:0;background:none;color:#b09a86;font-size:12px;cursor:pointer;padding:2px 4px;border-radius:6px}'+
+'#v136-strip .bk button:hover{color:#a8532f;background:#faf0e3}'+
+'@media(max-width:819px){#v136-strip{border-radius:14px;padding:7px 12px;gap:4px 10px;font-size:12px}#v136-strip .last{max-width:150px}#v136-strip .bk{margin-left:0}}'+
+'@media print{#v133-nav,#v133-count,#v133-bar,#v136-strip{display:none!important}}';
 document.head.appendChild(css);
 
 function exportBackup(){
   var data={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);data[k]=localStorage.getItem(k)}}catch(e){}
-  var blob=new Blob([JSON.stringify({v:'1.35',date:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
+  var blob=new Blob([JSON.stringify({v:'1.36',date:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='复习总站进度备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();
   try{localStorage.setItem('wf_last_backup',String(Date.now()))}catch(e){}
 }
@@ -44,28 +51,29 @@ function mount(){
       wrap.appendChild(node);layoutTop();
     }else main.insertBefore(node,main.firstChild);
   }
-  /* 继续上次：记录位置 */
+  /* 继续上次：记录位置（首页合并进顶部信息条，不再单独一条） */
+  var lastPos=null;
   try{
     var last=JSON.parse(localStorage.getItem('wf_last_pos')||'null');
-    if(page==='index.html'&&last&&last.url&&last.url!==location.href&&Date.now()-last.t<7*864e5){
-      var bar=el('<div id="v133-bar"><span>继续上次：'+last.title+'</span><a href="'+last.url+'">接着学 →</a></div>');
-      topInsert(bar);
-    }
+    if(page==='index.html'&&last&&last.url&&last.url!==location.href&&Date.now()-last.t<7*864e5)lastPos=last;
     if(page!=='index.html')localStorage.setItem('wf_last_pos',JSON.stringify({url:location.href,title:document.title.replace('复习总站 · ',''),t:Date.now()}));
   }catch(e){}
-  /* 首页：倒计时+今日任务+备份提醒 */
+  /* 首页：一条紧凑信息条 = 倒计时 + 今日任务 + 继续上次 + 备份小入口（可关闭） */
   if(page==='index.html'){
     var fm=days('2027-01-08'),ec=days('2027-01-11');
-    var c=el('<div id="v133-count"><span>财务管理考试剩 <b>'+fm+'</b> 天</span><span>计量经济学考试剩 <b>'+ec+'</b> 天</span>'+
-      '<span>今日任务：<a href="'+root+'sprint.html">冲刺卷/简答自测</a> · <a href="review.html">今日复习20题</a> · <a href="mistakes.html">清错题</a></span></div>');
-    topInsert(c);
-    var lastB=0;try{lastB=+localStorage.getItem('wf_last_backup')||0}catch(e){}
+    var html='<span>财管剩 <b>'+fm+'</b> 天 · 计量剩 <b>'+ec+'</b> 天</span><span class="sep">|</span>'+
+      '<span>今日 <a href="'+root+'sprint.html">冲刺卷</a> · <a href="review.html">复习20题</a> · <a href="mistakes.html">清错题</a></span>';
+    if(lastPos)html+='<span class="sep">|</span><span class="last" title="'+lastPos.title+'">继续上次 '+lastPos.title+'</span><a href="'+lastPos.url+'">接着学 →</a>';
+    var lastB=0,bkOff=0;try{lastB=+localStorage.getItem('wf_last_backup')||0;bkOff=+localStorage.getItem('wf_backup_dismiss')||0}catch(e){}
     var bd=lastB?Math.floor((Date.now()-lastB)/864e5):null;
-    if(bd===null||bd>=3){
-      var b=el('<div id="v133-bar"><span>⚠️ 进度只存本机，'+(bd===null?'还没备份过':'已 '+bd+' 天没备份')+'，换手机/清缓存会丢。</span><button type="button">一键导出备份</button></div>');
-      b.querySelector('button').onclick=exportBackup;
-      topInsert(b);
+    var showBk=(bd===null||bd>=3)&&Date.now()-bkOff>3*864e5;
+    if(showBk)html+='<span class="bk" title="进度只存本机，'+(bd===null?'还没备份过':'已 '+bd+' 天没备份')+'，换手机/清缓存会丢"><button type="button" class="bk-go">⬇ 备份进度</button><button type="button" class="bk-x" aria-label="关闭备份提醒">×</button></span>';
+    var c=el('<div id="v136-strip">'+html+'</div>');
+    if(showBk){
+      c.querySelector('.bk-go').onclick=function(){exportBackup();var s=c.querySelector('.bk');if(s)s.remove();layoutTop()};
+      c.querySelector('.bk-x').onclick=function(){try{localStorage.setItem('wf_backup_dismiss',String(Date.now()))}catch(e){}var s=c.querySelector('.bk');if(s)s.remove();layoutTop()};
     }
+    topInsert(c);
     /* 默认列表视图（记住选择） */
     try{
       var pref=localStorage.getItem('wf_home_view');
