@@ -1251,7 +1251,7 @@ html.view-list .cf-sig-gallery { display: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="../../manifest.json">
 <link rel="apple-touch-icon" href="../../icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="../../assets/theme.css?v=1.33">
+  <link rel="stylesheet" href="../../assets/theme.css?v=1.34">
 <style id="wf-rb-style">
 .wf-rb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 13px;background:#fdf6ec;
   border:1px solid #eadfce;border-left:3px solid #cc785c;border-radius:8px;font-size:12.8px;color:#6c6a64;
@@ -2347,7 +2347,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="../../assets/site-search.js?v=1.33" defer></script>
+<script src="../../assets/site-search.js?v=1.34" defer></script>
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
@@ -2403,7 +2403,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 
   /* ---------- 1. 新版本提示（以站点版本号为准） ---------- */
   function mountVersion() {
-    var SITE_VERSION = "1.30";
+    var SITE_VERSION = "1.34";
     var KEY_ACK = "ux_ack_ver";
     var dismissed = false;
     try { dismissed = sessionStorage.getItem("ux_dismissed_ver") === SITE_VERSION; } catch (e) {}
@@ -2432,7 +2432,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
     function hide() { dismissed = true; box.classList.remove("show"); box.remove(); }
     function dismiss() {
       ack(pendingVer || SITE_VERSION);
-      try { sessionStorage.setItem("ux_dismissed_ver", pendingVer || SITE_VERSION); } catch (e) {}
+      try { sessionStorage.setItem("ux_dismissed_ver", pendingVer || SITE_VERSION); localStorage.setItem("ux_dismissed_ver", pendingVer || SITE_VERSION); } catch (e) {}
       hide();
     }
     box.querySelector(".ux-x").addEventListener("click", function (e) {
@@ -2442,7 +2442,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
       e.preventDefault(); e.stopPropagation();
       var target = pendingVer || SITE_VERSION;
       ack(target);
-      try { sessionStorage.setItem("ux_dismissed_ver", target); } catch (err) {}
+      try { sessionStorage.setItem("ux_dismissed_ver", target); localStorage.setItem("ux_dismissed_ver", target); } catch (err) {}
       hide();
       var u = new URL(location.href); u.searchParams.set("v", target);
       var go = function () { location.replace(u.toString()); };
@@ -2492,6 +2492,8 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
           if (acked && cmpVer(acked, d.v) >= 0) return;
           try {
             if (sessionStorage.getItem("ux_dismissed_ver") === d.v) return;
+            var dis = localStorage.getItem("ux_dismissed_ver");
+            if (dis && cmpVer(dis, d.v) >= 0) return;
           } catch (e) {}
           pendingVer = d.v; ack(d.v);
           msgEl.textContent = "站点有新版本";
@@ -2748,7 +2750,7 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
-<script src="../../assets/ultimate.js?v=1.33" defer></script>
-<script src="../assets/v133.js?v=1.33"></script>
+<script src="../../assets/ultimate.js?v=1.34" defer></script>
+<script src="../../assets/v133.js?v=1.34"></script>
 </body>
 </html>
