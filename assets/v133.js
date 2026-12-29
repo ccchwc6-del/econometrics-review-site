@@ -21,7 +21,7 @@ document.head.appendChild(css);
 
 function exportBackup(){
   var data={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);data[k]=localStorage.getItem(k)}}catch(e){}
-  var blob=new Blob([JSON.stringify({v:'1.33',date:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
+  var blob=new Blob([JSON.stringify({v:'1.34',date:new Date().toISOString(),data:data},null,1)],{type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='复习总站进度备份-'+new Date().toISOString().slice(0,10)+'.json';a.click();
   try{localStorage.setItem('wf_last_backup',String(Date.now()))}catch(e){}
 }
