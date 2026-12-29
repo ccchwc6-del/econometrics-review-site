@@ -117,6 +117,9 @@ html.view-list .masthead {
   letter-spacing: 0.02em;
   white-space: nowrap;
 }
+.creator-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border:1.5px solid var(--accent);border-radius:999px;background:rgba(204,120,92,.12);color:var(--accent-dark);font-size:13px;font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:auto}
+.creator-badge b{font-family:var(--font-serif);font-size:14px;letter-spacing:.06em}
+@media(max-width:640px){.creator-badge{font-size:11.5px;padding:3px 9px}.creator-badge b{font-size:12.5px}}
 .serif-mix {
   font-family: var(--font-serif);
   font-style: normal;
@@ -1248,7 +1251,7 @@ html.view-list .cf-sig-gallery { display: none; }
 <meta name="theme-color" content="#F5F0E8">
 <link rel="manifest" href="./manifest.json">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon-180.png">
-  <link rel="stylesheet" href="./assets/theme.css?v=1.30">
+  <link rel="stylesheet" href="./assets/theme.css?v=1.31">
 <style id="wf-rb-style">
 .wf-rb{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding:9px 13px;background:#fdf6ec;
   border:1px solid #eadfce;border-left:3px solid #cc785c;border-radius:8px;font-size:12.8px;color:#6c6a64;
@@ -1325,6 +1328,7 @@ html.view-list .cf-sig-gallery { display: none; }
   <div class="brand-row">
     <a class="wordmark" href="./index.html">计量经济学</a>
     <span class="brand-sub"><span class="serif-mix">Offline Study Station ·</span> 第 1–7 章已就绪 · 综合应用已就绪</span>
+    <span class="creator-badge">创作者：<b>Beria &amp; Wesley</b></span>
     <div class="subject-switch" role="group" aria-label="科目切换">
       <a href="./index.html" data-subject="econ" aria-current="true">计量经济学</a>
       <a href="./subjects/fm/index.html" data-subject="fm">财务管理</a>
@@ -1381,7 +1385,7 @@ html.view-list .cf-sig-gallery { display: none; }
       <button type="button" class="backup-trigger" data-open-backup="1">导出 / 导入进度</button>
     </div>
   </footer>
-  <div class="cf-sig cf-sig-gallery" data-wf-sig="author" aria-hidden="true">— 我的学习站</div>
+  <div class="cf-sig cf-sig-gallery" data-wf-sig="author" aria-hidden="true">创作者：Beria &amp; Wesley</div>
 </main>
 
 <!-- VIEW 2: EDITORIAL FLAT LIST + A4 PRINT -->
@@ -1403,7 +1407,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
   <footer class="list-footer cf-sig-footer">
     <div class="cf-footer-copy">本站已灌入第 1 章「导论」（115 题）、第 2 章「简单线性回归」（155 题）、第 3 章「多元线性回归」（125 题）与第 4 章「虚拟变量回归」（73 题）与第 5 章「多重共线性」（122 题）的真实题库、第 6 章「异方差」（128 题）的真实题库、第 7 章「自相关」（98 题）与第 8 章「综合应用」（8 题）的真实题库，逐题配答案、解析与考点思维导图；全 8 张卡片的题库均已就绪；刷题进度按章保存在本机浏览器 <code>localStorage</code>（前缀 <code>warmfolio_</code>）。</div>
-    <span class="cf-sig cf-sig-list" data-wf-sig="author">— 我的学习站</span>
+    <span class="cf-sig cf-sig-list" data-wf-sig="author">创作者：Beria &amp; Wesley</span>
   </footer>
 </section>
 
@@ -2343,7 +2347,7 @@ html.view-list .cf-sig-gallery { display: none; }
 
 <!-- UX1-START -->
 <script src="./assets/search-index.js" defer></script>
-<script src="./assets/site-search.js?v=1.30" defer></script>
+<script src="./assets/site-search.js?v=1.31" defer></script>
 <style>
 /* ===== 1. 新版本提示 ===== */
 .ux-toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%) translateY(140%);
@@ -2744,6 +2748,6 @@ body.ux-focus.mode-qb .ux-bar { display: flex; }
 })();
 </script>
 <!-- UX1-END -->
-<script src="assets/ultimate.js?v=1.30" defer></script>
+<script src="assets/ultimate.js?v=1.31" defer></script>
 </body>
 </html>
